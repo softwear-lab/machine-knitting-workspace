@@ -5,6 +5,7 @@ Zero generative AI: every glyph pixel is copied verbatim from the source 1-bit b
 verified bit-for-bit after composition.
 
 Subcommands:
+  - list-fonts: List bundled built-in font presets available via --font.
   - inspect: Detect row bands, baselines, and glyph bounding boxes; print ASCII map + JSON metadata.
   - compose: Typeset a word or multi-line text into exact 1-bit PNG(s), numbered stitch charts,
              knitted gauge preview, SVG grid, and KH-930 float analysis.
@@ -14,7 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
+import unicodedata
 from collections import Counter
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
@@ -24,6 +25,85 @@ from PIL import Image, ImageDraw
 
 KH930_MAX_NEEDLES = 200
 DESCENDER_CHARS = set("fgjpqy,;()[]{}")
+SHEET_FILENAMES = ("sheet.pbm", "sheet.png", "sheet.bmp")
+
+
+def discover_font_roots() -> List[Path]:
+    """Return candidate directories where built-in font presets may live."""
+    here = Path(__file__).resolve().parent
+    candidates = [
+        here.parent / "assets" / "fonts",
+        here / "fonts",
+        here.parent / ".agents" / "skills" / "bitmap-alphabet-chart" / "assets" / "fonts",
+        Path.home() / ".gemini" / "skills" / "bitmap-alphabet-chart" / "assets" / "fonts",
+    ]
+    roots: List[Path] = []
+    seen = set()
+    for cand in candidates:
+        resolved = cand.resolve()
+        if resolved not in seen and resolved.is_dir():
+            seen.add(resolved)
+            roots.append(resolved)
+    return roots
+
+
+def list_available_fonts() -> Dict[str, Dict]:
+    """Discover all valid built-in font presets across font roots."""
+    fonts: Dict[str, Dict] = {}
+    for root in discover_font_roots():
+        for entry in sorted(root.iterdir()):
+            if not entry.is_dir():
+                continue
+            name = entry.name
+            if name in fonts:
+                continue
+            boxes_path = entry / "glyph_boxes.json"
+            sheet_path = next((entry / fn for fn in SHEET_FILENAMES if (entry / fn).is_file()), None)
+            if sheet_path is None:
+                continue
+            meta: Dict = {}
+            glyph_chars: List[str] = []
+            composite_chars: List[str] = []
+            if boxes_path.is_file():
+                spec = json.loads(boxes_path.read_text(encoding="utf-8"))
+                meta = spec.get("_meta", {}) if isinstance(spec.get("_meta"), dict) else {}
+                composites = spec.get("_composites", {}) if isinstance(spec.get("_composites"), dict) else {}
+                glyph_chars = [k for k in spec.keys() if not k.startswith("_")]
+                composite_chars = list(composites.keys())
+            fonts[name] = {
+                "name": name,
+                "sheet_path": str(sheet_path),
+                "glyph_boxes_path": str(boxes_path) if boxes_path.is_file() else None,
+                "glyph_count": len(glyph_chars),
+                "composite_count": len(composite_chars),
+                "characters": "".join(glyph_chars),
+                "composites": "".join(composite_chars),
+                "meta": meta,
+            }
+    return fonts
+
+
+def resolve_source_args(args: argparse.Namespace) -> Tuple[Path, Optional[Path]]:
+    """Resolve (image_path, glyph_boxes_path) from --font or explicit --image/--glyph-boxes."""
+    font_name = getattr(args, "font", None)
+    image_arg = getattr(args, "image", None)
+    boxes_arg = getattr(args, "glyph_boxes", None)
+
+    if font_name:
+        fonts = list_available_fonts()
+        if font_name not in fonts:
+            avail = ", ".join(sorted(fonts.keys())) or "(none)"
+            raise ValueError(f"Unknown built-in font {font_name!r}. Available fonts: {avail}")
+        info = fonts[font_name]
+        img_path = Path(image_arg) if image_arg else Path(info["sheet_path"])
+        boxes_path = Path(boxes_arg) if boxes_arg else (
+            Path(info["glyph_boxes_path"]) if info["glyph_boxes_path"] else None
+        )
+        return img_path, boxes_path
+
+    if not image_arg:
+        raise ValueError("Provide either --image <path> or --font <preset_name> (see `list-fonts`).")
+    return Path(image_arg), (Path(boxes_arg) if boxes_arg else None)
 
 
 def load_binary_source(
@@ -172,6 +252,67 @@ def parse_row_labels(rows_arg: Optional[str], bands_items: List[List[Dict]]) -> 
     )
 
 
+def build_composite_glyph(
+    fg: np.ndarray, base_glyph: Dict, comp_spec: Dict
+) -> Dict:
+    """Build a composite glyph (e.g., diacritic like 'ż') from a base glyph and overlay pixels."""
+    overlays = comp_spec.get("overlays", [])
+    base_bmp = base_glyph["bmp"]
+    bh, bw = base_bmp.shape
+    base_top = base_glyph["top_rel"]
+    base_bot = base_glyph["bot_rel"]
+
+    min_x = 0
+    max_x = bw - 1
+    min_y = base_top
+    max_y = base_bot
+    for ov in overlays:
+        dx = int(ov["dx"])
+        y_rel = int(ov["y_rel"])
+        min_x = min(min_x, dx)
+        max_x = max(max_x, dx)
+        min_y = min(min_y, y_rel)
+        max_y = max(max_y, y_rel)
+
+    out_w = max_x - min_x + 1
+    out_h = max_y - min_y + 1
+    bmp = np.zeros((out_h, out_w), dtype=bool)
+    base_x_off = -min_x
+    base_y_off = base_top - min_y
+    bmp[base_y_off : base_y_off + bh, base_x_off : base_x_off + bw] = base_bmp
+
+    resolved_overlays: List[Dict] = []
+    for ov in overlays:
+        dx = int(ov["dx"])
+        y_rel = int(ov["y_rel"])
+        sx, sy = int(ov["src_pixel"][0]), int(ov["src_pixel"][1])
+        val = bool(fg[sy, sx])
+        if not val:
+            raise ValueError(f"Overlay src_pixel ({sx}, {sy}) is not foreground in source bitmap.")
+        bmp[y_rel - min_y, dx - min_x] = val
+        resolved_overlays.append(
+            {"local_x": dx - min_x, "local_y": y_rel - min_y, "src_pixel": (sx, sy)}
+        )
+
+    return {
+        "bmp": bmp,
+        "top_rel": min_y,
+        "bot_rel": max_y,
+        "w": out_w,
+        "h": out_h,
+        "src_box": base_glyph["src_box"],
+        "baseline": base_glyph["baseline"],
+        "composite": {
+            "base": comp_spec["base"],
+            "base_x_off": base_x_off,
+            "base_y_off": base_y_off,
+            "base_w": bw,
+            "base_h": bh,
+            "overlays": resolved_overlays,
+        },
+    }
+
+
 def build_glyph_map(
     fg: np.ndarray,
     rows_arg: Optional[str] = None,
@@ -185,6 +326,8 @@ def build_glyph_map(
         spec = json.loads(glyph_boxes_path.read_text(encoding="utf-8"))
         glyphs: Dict[str, Dict] = {}
         for ch, entry in spec.items():
+            if ch.startswith("_"):
+                continue
             x0, y0, x1, y1 = (int(entry["x0"]), int(entry["y0"]), int(entry["x1"]), int(entry["y1"]))
             baseline = int(entry.get("baseline", y1))
             glyphs[ch] = {
@@ -196,6 +339,13 @@ def build_glyph_map(
                 "src_box": (x0, y0, x1, y1),
                 "baseline": baseline,
             }
+        composites = spec.get("_composites", {})
+        if isinstance(composites, dict):
+            for ch, comp_spec in composites.items():
+                base_ch = comp_spec["base"]
+                if base_ch not in glyphs:
+                    raise KeyError(f"Composite glyph {ch!r} references missing base glyph {base_ch!r}.")
+                glyphs[ch] = build_composite_glyph(fg, glyphs[base_ch], comp_spec)
         return glyphs, []
 
     bands = detect_row_bands(fg, min_band_gap=min_band_gap)
@@ -352,7 +502,17 @@ def compose_line(
             )
             cur_x += pair_gap
         y = g["top_rel"] - min_y
-        placements.append({"char": ch, "x": cur_x, "y": y, "w": g["w"], "h": g["h"], "src_box": g["src_box"]})
+        placement = {
+            "char": ch,
+            "x": cur_x,
+            "y": y,
+            "w": g["w"],
+            "h": g["h"],
+            "src_box": g["src_box"],
+        }
+        if "composite" in g:
+            placement["composite"] = g["composite"]
+        placements.append(placement)
         cur_x += g["w"]
         prev_ch = ch
 
@@ -446,9 +606,22 @@ def verify_bit_exact(
         sx0, sy0, sx1, sy1 = p["src_box"]
         src_slice = src_fg[sy0 : sy1 + 1, sx0 : sx1 + 1].astype(np.uint8)
         dst_slice = out_grid[p["y"] : p["y"] + p["h"], p["x"] : p["x"] + p["w"]]
-        if not np.array_equal(src_slice, dst_slice):
-            raise AssertionError(f"Bit-exact verification failed for glyph {p['char']!r}!")
-        expected_fg += int(src_slice.sum())
+        if "composite" in p:
+            comp = p["composite"]
+            expected_bmp = np.zeros((p["h"], p["w"]), dtype=np.uint8)
+            bx, by = comp["base_x_off"], comp["base_y_off"]
+            bw, bh = comp["base_w"], comp["base_h"]
+            expected_bmp[by : by + bh, bx : bx + bw] = src_slice
+            for ov in comp["overlays"]:
+                os_x, os_y = ov["src_pixel"]
+                expected_bmp[ov["local_y"], ov["local_x"]] = int(bool(src_fg[os_y, os_x]))
+            if not np.array_equal(expected_bmp, dst_slice):
+                raise AssertionError(f"Bit-exact verification failed for composite glyph {p['char']!r}!")
+            expected_fg += int(expected_bmp.sum())
+        else:
+            if not np.array_equal(src_slice, dst_slice):
+                raise AssertionError(f"Bit-exact verification failed for glyph {p['char']!r}!")
+            expected_fg += int(src_slice.sum())
     actual_fg = int(out_grid.sum())
     if actual_fg != expected_fg:
         raise AssertionError(
@@ -500,6 +673,12 @@ def analyze_floats(grid: np.ndarray) -> Dict:
     }
 
 
+def ascii_safe_label(text: str) -> str:
+    """Transliterate non-ASCII characters for Pillow's built-in ASCII bitmap title font."""
+    norm = unicodedata.normalize("NFKD", text)
+    return norm.encode("ascii", "ignore").decode("ascii") or text.encode("ascii", "replace").decode("ascii")
+
+
 def save_1bit_png(grid: np.ndarray, out_path: Path, invert_output: bool = False) -> None:
     """Save binary grid (1=black foreground, 0=white background) as strict 1-bit PNG."""
     arr = (1 - grid) if not invert_output else grid
@@ -525,7 +704,7 @@ def save_numbered_chart_png(
     draw = ImageDraw.Draw(img)
 
     if title:
-        draw.text((ml, 10), title, fill=(30, 30, 30))
+        draw.text((ml, 10), ascii_safe_label(title), fill=(30, 30, 30))
 
     for y in range(h):
         for x in range(w):
@@ -635,13 +814,21 @@ def parse_kern_arg(kern_arg: Optional[str]) -> Dict[str, int]:
     return out
 
 
+def cmd_list_fonts(_args: argparse.Namespace) -> int:
+    fonts = list_available_fonts()
+    print(json.dumps({"fonts": list(fonts.values())}, indent=2, ensure_ascii=False))
+    return 0
+
+
 def cmd_inspect(args: argparse.Namespace) -> int:
-    fg, inverted = load_binary_source(Path(args.image), args.threshold, args.invert_source)
+    src_path, _boxes_path = resolve_source_args(args)
+    fg, inverted = load_binary_source(src_path, args.threshold, args.invert_source)
     bands = detect_row_bands(fg, min_band_gap=args.min_band_gap)
     bands_items = [segment_band_glyphs(fg, y0, y1, min_col_gap=args.min_col_gap) for (y0, y1) in bands]
 
     info = {
-        "image": str(args.image),
+        "image": str(src_path),
+        "font": args.font,
         "size": [int(fg.shape[1]), int(fg.shape[0])],
         "foreground_pixels": int(fg.sum()),
         "source_inverted": inverted,
@@ -673,7 +860,7 @@ def cmd_inspect(args: argparse.Namespace) -> int:
 
 
 def cmd_compose(args: argparse.Namespace) -> int:
-    src_path = Path(args.image)
+    src_path, boxes_path = resolve_source_args(args)
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -684,7 +871,7 @@ def cmd_compose(args: argparse.Namespace) -> int:
         baselines_arg=args.baselines,
         min_band_gap=args.min_band_gap,
         min_col_gap=args.min_col_gap,
-        glyph_boxes_path=Path(args.glyph_boxes) if args.glyph_boxes else None,
+        glyph_boxes_path=boxes_path,
     )
 
     manual_kern = parse_kern_arg(args.kern)
@@ -705,7 +892,8 @@ def cmd_compose(args: argparse.Namespace) -> int:
 
     verified_fg = verify_bit_exact(fg, grid, placements)
     h, w = grid.shape
-    stem = args.stem or "".join(c if c.isalnum() else "_" for c in text.strip()).strip("_") or "word"
+    raw_stem = args.stem or ascii_safe_label(text.strip())
+    stem = "".join(c if c.isalnum() else "_" for c in raw_stem).strip("_") or "word"
 
     bmp_path = out_dir / f"{stem}_{w}x{h}_1bit.png"
     mir_path = out_dir / f"{stem}_{w}x{h}_1bit_mirrored.png"
@@ -746,6 +934,7 @@ def cmd_compose(args: argparse.Namespace) -> int:
     stats = analyze_floats(grid if not args.invert_output else (1 - grid))
     result = {
         "text": text,
+        "font": args.font,
         "source_image": str(src_path),
         "source_inverted": inverted,
         "verified_bit_exact": True,
@@ -771,7 +960,7 @@ def cmd_compose(args: argparse.Namespace) -> int:
             "chart_svg": str(svg_path),
         },
     }
-    print(json.dumps(result, indent=2))
+    print(json.dumps(result, indent=2, ensure_ascii=False))
     if args.ascii:
         print("\n=== Verified Binary Map (bottom-up knit rows) ===")
         print(format_ascii_map(grid if not args.invert_output else (1 - grid)))
@@ -784,8 +973,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sub = p.add_subparsers(dest="cmd", required=True)
 
+    pl = sub.add_parser("list-fonts", help="List built-in saved alphabet font presets")
+    pl.set_defaults(func=cmd_list_fonts)
+
     pi = sub.add_parser("inspect", help="Inspect alphabet sheet bands, baselines, and glyph spans")
-    pi.add_argument("--image", required=True, help="Path to 1-bit monochrome alphabet PNG/BMP")
+    pi.add_argument("--image", help="Path to 1-bit monochrome alphabet PNG/BMP/PBM")
+    pi.add_argument("--font", help="Name of a built-in font preset (see `list-fonts`)")
     pi.add_argument("--threshold", type=int, default=128)
     pi.add_argument("--invert-source", action="store_true", default=None, help="Force light-on-dark source")
     pi.add_argument("--min-band-gap", type=int, default=2, help="Minimum empty rows between alphabet rows")
@@ -794,7 +987,8 @@ def build_parser() -> argparse.ArgumentParser:
     pi.set_defaults(func=cmd_inspect)
 
     pc = sub.add_parser("compose", help="Typeset a word/phrase into verified 1-bit binary charts")
-    pc.add_argument("--image", required=True, help="Path to 1-bit monochrome alphabet PNG/BMP")
+    pc.add_argument("--image", help="Path to 1-bit monochrome alphabet PNG/BMP/PBM")
+    pc.add_argument("--font", help="Name of a built-in font preset (see `list-fonts`)")
     pc.add_argument("--text", required=True, help="Word or multi-line text (use \\n for line breaks)")
     pc.add_argument("--out-dir", required=True, help="Output directory")
     pc.add_argument("--stem", help="Output filename prefix (default: sanitized text)")
