@@ -1,0 +1,9 @@
+pymupdf
+pytesseract
+pillow
+numpy
+matplotlib
+opencv-python-headless
+scikit-image
+svgwrite
+knit-script

@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Cloned third-party KH-930 reference repos (installed by .agents/environment.json)
+tools/kh930-ref/
+
+# Local private configuration & downloaded reference PDFs
+.env
+.env.*
+*.pdf
+KM_BOOKS_INDEX.md
+
+# OS / temporary artifacts
+.DS_Store
+Thumbs.db
+tmp/

@@ -1,0 +1,57 @@
+# Machine Knitting Workspace (Brother KH-930 + KR-850)
+
+A workbench of CLI tools, AI agent skills, and cloud environment setup for machine knitting with a **Brother KH-930** main bed and **Brother KR-850** ribber.
+
+- **Original electronics first**: Workflows prioritize native KH-930 console features (555 Stitch World I ROM patterns, user memory `901`–`998`, variation keys, `KRC` mode, and `img2track` / BrotherLink / PDD1 floppy emulation).
+- **AYAB as optional fallback**: Supported when specifically needed for patterns exceeding KH-930 track memory or live row-by-row computer control.
+
+## Repository Contents
+
+### CLI Tools (`tools/`)
+- `tools/kh930_chart_prep.py` — Analyze image dimensions against KH-930's 200-needle bed, detect Fair Isle floats > 5 stitches, convert/dither (Atkinson or Floyd-Steinberg), mirror, tile, export 1-bit PNG/BMP + gauge-aspect preview PNG + Brother-style numbered SVG stitch charts, and generate 2–4 color Double-Bed Jacquard (DBJ) separations for the KR-850 (`krc`, `pairs`, `single`).
+- `tools/garment_shaping.py` — Calculate swatch gauge & stitch aspect ratio, generate Brother row-by-row taper schedules (sleeves, waist/hip, raglan, V-neck), short-row sloped shoulder Holding (`H`) schedules, and curved armhole/neckline schedules.
+- `tools/km_book_index.py` — Parallel OCR scanner (`pymupdf` + `tesseract`) for extracting page counts and Tables of Contents from scanned machine-knitting PDF manuals and Stitch World books.
+
+### Agent Skills (`.agents/skills/`)
+- `brother-kh930-kr850` — Hardware profile, original-electronics-first conventions, and reference library workflow.
+- `kh930-chart-prep` — Pattern preparation, float validation, mirroring reminders, and KR-850 DBJ color-separation workflows.
+- `garment-shaping-calc` — Gauge conversion and Brother Row Counter (`RC`) shaping workflows.
+- `km-book-index` — Fast lookup workflow for scanned reference PDFs using a cached `KM_BOOKS_INDEX.md` index (bring your own Google Drive folder/file IDs).
+
+### Environment Setup (`.agents/environment.json`)
+Automatically installs:
+- **System tools**: `poppler-utils`, `tesseract-ocr`
+- **Python packages** (`requirements.txt`): `pymupdf`, `pytesseract`, `pillow`, `numpy`, `matplotlib`, `opencv-python-headless`, `scikit-image`, `svgwrite`, and `knit-script` (including `knit-graphs`, `virtual-knitting-machine`, `knitout-interpreter`)
+- **KH-930/940 format reference clones** (gitignored under `tools/kh930-ref/`): `adafruit/knitting_machine` and `stg/knittington`
+
+## Quick Start
+
+```bash
+# Install system dependencies (Ubuntu/Debian)
+sudo apt-get update && sudo apt-get install -y poppler-utils tesseract-ocr
+
+# Install Python dependencies
+pip install -r requirements.txt
+
+# Analyze a pattern image
+python3 tools/kh930_chart_prep.py analyze motif.png
+
+# Prepare a 1-bit KH-930 chart with gauge preview and SVG grid
+python3 tools/kh930_chart_prep.py prep photo.jpg \
+  -o kh930_pattern.png --width 120 --aspect-compensate 1.35 \
+  --dither atkinson --mirror --preview preview.png --svg chart.svg
+
+# Calculate sleeve taper schedule
+python3 tools/garment_shaping.py taper \
+  --sts-per-10cm 32 --rows-per-10cm 44 \
+  --start-sts 64 --end-sts 112 --total-rows 160 --both-sides
+```
+
+## Connecting Your Own Reference Book Library
+
+Personal Google Drive folder and file IDs are intentionally omitted from this public repository. To wire up your own scanned Brother manuals or Stitch World PDFs, set these environment variables in your private project setup or local shell (e.g., `~/.bashrc` or project-scoped `env-setup.sh`):
+
+```bash
+export KM_DRIVE_FOLDER_ID="<your-gdrive-folder-id>"
+export KM_BOOKS_INDEX_ID="<your-KM_BOOKS_INDEX.md-file-id>"
+```
