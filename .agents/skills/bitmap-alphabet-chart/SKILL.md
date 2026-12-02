@@ -1,6 +1,6 @@
 ---
 name: bitmap-alphabet-chart
-description: Deterministically segments a 1-bit monochrome alphabet bitmap image (or uses a saved built-in font preset such as `script-italic-11`) and typesets words or multi-line text into bit-exact 1-bit PNG stitch charts, horizontally mirrored KH-930 transfer bitmaps, numbered Brother-style PNG/SVG grids, and knitted gauge-aspect previews without using generative image AI. Use whenever the user asks to compose a word, name, label, or phrase into a binary map or knitting/cross-stitch chart — either from a user-provided 1-bit binary alphabet image or using a saved font preset.
+description: Deterministically segments a 1-bit monochrome alphabet bitmap image (or uses a saved built-in font preset such as `script-italic-11` or `crossbar-lower-11`) and typesets words or multi-line text into bit-exact 1-bit PNG stitch charts, horizontally mirrored KH-930 transfer bitmaps, numbered Brother-style PNG/SVG grids, and knitted gauge-aspect previews without using generative image AI. Use whenever the user asks to compose a word, name, label, or phrase into a binary map or knitting/cross-stitch chart — either from a user-provided 1-bit binary alphabet image or using a saved font preset.
 ---
 
 # Bitmap Alphabet Chart Typesetter
@@ -11,6 +11,7 @@ Use `tools/bitmap_alphabet_chart.py` (also on `PATH` as `bitmap_alphabet_chart.p
 
 ## Saved Built-in Fonts (`tools/fonts/`)
 
+- **`crossbar-lower-11`** (`tools/fonts/crossbar-lower-11/sheet.pbm` + `glyph_boxes.json`): Decorative lowercase pixel alphabet (`80×57` source sheet) with all `26` verbatim glyphs (`a–z`) featuring distinctive 3-pixel horizontal stroke crossbars and looped ascenders/descenders (`7`-row x-height, `11`-row ascender height / `12`-row looped `l`, `6`-row max descender depth).
 - **`script-italic-11`** (`tools/fonts/script-italic-11/sheet.pbm` + `glyph_boxes.json`): Ornate italic script pixel alphabet (`149×89` source sheet) with all `62` verbatim glyphs (`a–z`, `A–Z`, `0–9`) plus all `18` composite Polish diacritics (`ą ć ę ł ń ó ś ź ż` and `Ą Ć Ę Ł Ń Ó Ś Ź Ż`; `6`-row x-height, `11`-row cap/ascender height, `5`-row descender depth, `7`-row digits).
 
 Run `python3 tools/bitmap_alphabet_chart.py list-fonts` to list all saved presets and their available characters.
@@ -20,14 +21,14 @@ Run `python3 tools/bitmap_alphabet_chart.py list-fonts` to list all saved preset
 ### 1. Confirm Inputs
 
 1. **Alphabet source**:
-   - **Built-in font preset**: If the user asks to use a saved font (e.g., `script-italic-11`, "the italic script font", or "the saved font") or doesn't attach a custom alphabet sheet, run `list-fonts` and use `--font <name>` (e.g., `--font script-italic-11`).
+   - **Built-in font preset**: If the user asks to use a saved font (e.g., `crossbar-lower-11`, `script-italic-11`, "the crossbar lowercase font", "the italic script font", or "the saved font") or doesn't attach a custom alphabet sheet, run `list-fonts` and use `--font <name>` (e.g., `--font crossbar-lower-11` or `--font script-italic-11`).
    - **User-provided alphabet bitmap**: Locate the user's 1-bit monochrome alphabet PNG/BMP/PBM (e.g., `/home/antigravity/upload/<filename>` or a workspace path).
    - If the user provided a **camera photo or scanned book page** instead of a clean 1-bit bitmap, digitize it first with the `punchcard-chart-scanner` skill.
 2. **Target text**: Confirm the exact word, phrase, or multi-line text to typeset (and any capitalization, diacritics, spacing, width, padding, or inversion preferences).
 
 ### 2. Inspect & Visually Verify Custom Alphabet Sheets
 
-*(Skip to Step 3 when using a pre-verified built-in preset such as `--font script-italic-11`.)*
+*(Skip to Step 3 when using a pre-verified built-in preset such as `--font crossbar-lower-11` or `--font script-italic-11`.)*
 
 Always inspect a new user-provided source image **both visually and programmatically** before composing:
 
