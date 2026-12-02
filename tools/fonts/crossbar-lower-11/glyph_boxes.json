@@ -124,23 +124,7 @@
       "overlays": [
         {
           "dx": -1,
-          "y_rel": -7,
-          "src_pixel": [
-            74,
-            2
-          ]
-        },
-        {
-          "dx": 0,
-          "y_rel": -7,
-          "src_pixel": [
-            74,
-            2
-          ]
-        },
-        {
-          "dx": 2,
-          "y_rel": -8,
+          "y_rel": -2,
           "src_pixel": [
             74,
             2
@@ -148,7 +132,7 @@
         },
         {
           "dx": 3,
-          "y_rel": -8,
+          "y_rel": -4,
           "src_pixel": [
             74,
             2
@@ -156,7 +140,7 @@
         },
         {
           "dx": 4,
-          "y_rel": -9,
+          "y_rel": -4,
           "src_pixel": [
             74,
             2
@@ -164,22 +148,14 @@
         },
         {
           "dx": 5,
-          "y_rel": -9,
-          "src_pixel": [
-            74,
-            2
-          ]
-        },
-        {
-          "dx": 7,
-          "y_rel": -10,
+          "y_rel": -5,
           "src_pixel": [
             74,
             2
           ]
         }
       ],
-      "note": "l + upper-loop slanted Polish stroke"
+      "note": "l + crossbar-extended diagonal Polish stroke (L4)"
     },
     "ń": {
       "base": "n",
@@ -311,9 +287,33 @@
             74,
             2
           ]
+        },
+        {
+          "dx": 4,
+          "y_rel": -9,
+          "src_pixel": [
+            74,
+            2
+          ]
+        },
+        {
+          "dx": 3,
+          "y_rel": -8,
+          "src_pixel": [
+            74,
+            2
+          ]
+        },
+        {
+          "dx": 4,
+          "y_rel": -8,
+          "src_pixel": [
+            74,
+            2
+          ]
         }
       ],
-      "note": "z + 1px overdot matching i/j dot height"
+      "note": "z + 2x2 centered square overdot (Z5)"
     }
   },
   "a": {
