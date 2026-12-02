@@ -1,7 +1,7 @@
 {
   "_meta": {
     "name": "crossbar-lower-11",
-    "description": "Decorative lowercase pixel alphabet (a-z) with 3-pixel horizontal stroke crossbars and looped ascenders/descenders: 7-row x-height, 11-row ascender height (12-row looped l), 6-row max descender depth.",
+    "description": "Decorative lowercase pixel alphabet (a-z, plus all 9 lowercase Polish diacritics ą ć ę ł ń ó ś ź ż) with 3-pixel horizontal stroke crossbars and looped ascenders/descenders: 7-row x-height, 11-row ascender height (12-row looped l), 6-row max descender depth.",
     "source_image": "digitized_grid_80x57.png",
     "sheet_size": [
       80,
@@ -11,6 +11,310 @@
     "ascender_height": 11,
     "max_ascender_height": 12,
     "descender_depth": 6
+  },
+  "_composites": {
+    "ą": {
+      "base": "a",
+      "overlays": [
+        {
+          "dx": 6,
+          "y_rel": 1,
+          "src_pixel": [
+            74,
+            2
+          ]
+        },
+        {
+          "dx": 5,
+          "y_rel": 2,
+          "src_pixel": [
+            74,
+            2
+          ]
+        },
+        {
+          "dx": 6,
+          "y_rel": 3,
+          "src_pixel": [
+            74,
+            2
+          ]
+        },
+        {
+          "dx": 7,
+          "y_rel": 3,
+          "src_pixel": [
+            74,
+            2
+          ]
+        }
+      ],
+      "note": "a + calligraphic ogonek"
+    },
+    "ć": {
+      "base": "c",
+      "overlays": [
+        {
+          "dx": 3,
+          "y_rel": -8,
+          "src_pixel": [
+            74,
+            2
+          ]
+        },
+        {
+          "dx": 4,
+          "y_rel": -9,
+          "src_pixel": [
+            74,
+            2
+          ]
+        },
+        {
+          "dx": 5,
+          "y_rel": -10,
+          "src_pixel": [
+            74,
+            2
+          ]
+        }
+      ],
+      "note": "c + 3px diagonal acute"
+    },
+    "ę": {
+      "base": "e",
+      "overlays": [
+        {
+          "dx": 4,
+          "y_rel": 1,
+          "src_pixel": [
+            74,
+            2
+          ]
+        },
+        {
+          "dx": 3,
+          "y_rel": 2,
+          "src_pixel": [
+            74,
+            2
+          ]
+        },
+        {
+          "dx": 4,
+          "y_rel": 3,
+          "src_pixel": [
+            74,
+            2
+          ]
+        },
+        {
+          "dx": 5,
+          "y_rel": 3,
+          "src_pixel": [
+            74,
+            2
+          ]
+        }
+      ],
+      "note": "e + calligraphic ogonek"
+    },
+    "ł": {
+      "base": "l",
+      "overlays": [
+        {
+          "dx": -1,
+          "y_rel": -7,
+          "src_pixel": [
+            74,
+            2
+          ]
+        },
+        {
+          "dx": 0,
+          "y_rel": -7,
+          "src_pixel": [
+            74,
+            2
+          ]
+        },
+        {
+          "dx": 2,
+          "y_rel": -8,
+          "src_pixel": [
+            74,
+            2
+          ]
+        },
+        {
+          "dx": 3,
+          "y_rel": -8,
+          "src_pixel": [
+            74,
+            2
+          ]
+        },
+        {
+          "dx": 4,
+          "y_rel": -9,
+          "src_pixel": [
+            74,
+            2
+          ]
+        },
+        {
+          "dx": 5,
+          "y_rel": -9,
+          "src_pixel": [
+            74,
+            2
+          ]
+        },
+        {
+          "dx": 7,
+          "y_rel": -10,
+          "src_pixel": [
+            74,
+            2
+          ]
+        }
+      ],
+      "note": "l + upper-loop slanted Polish stroke"
+    },
+    "ń": {
+      "base": "n",
+      "overlays": [
+        {
+          "dx": 2,
+          "y_rel": -8,
+          "src_pixel": [
+            74,
+            2
+          ]
+        },
+        {
+          "dx": 3,
+          "y_rel": -9,
+          "src_pixel": [
+            74,
+            2
+          ]
+        },
+        {
+          "dx": 4,
+          "y_rel": -10,
+          "src_pixel": [
+            74,
+            2
+          ]
+        }
+      ],
+      "note": "n + 3px diagonal acute"
+    },
+    "ó": {
+      "base": "o",
+      "overlays": [
+        {
+          "dx": 2,
+          "y_rel": -8,
+          "src_pixel": [
+            74,
+            2
+          ]
+        },
+        {
+          "dx": 3,
+          "y_rel": -9,
+          "src_pixel": [
+            74,
+            2
+          ]
+        },
+        {
+          "dx": 4,
+          "y_rel": -10,
+          "src_pixel": [
+            74,
+            2
+          ]
+        }
+      ],
+      "note": "o + 3px diagonal acute"
+    },
+    "ś": {
+      "base": "s",
+      "overlays": [
+        {
+          "dx": 3,
+          "y_rel": -8,
+          "src_pixel": [
+            74,
+            2
+          ]
+        },
+        {
+          "dx": 4,
+          "y_rel": -9,
+          "src_pixel": [
+            74,
+            2
+          ]
+        },
+        {
+          "dx": 5,
+          "y_rel": -10,
+          "src_pixel": [
+            74,
+            2
+          ]
+        }
+      ],
+      "note": "s + 3px diagonal acute"
+    },
+    "ź": {
+      "base": "z",
+      "overlays": [
+        {
+          "dx": 3,
+          "y_rel": -8,
+          "src_pixel": [
+            74,
+            2
+          ]
+        },
+        {
+          "dx": 4,
+          "y_rel": -9,
+          "src_pixel": [
+            74,
+            2
+          ]
+        },
+        {
+          "dx": 5,
+          "y_rel": -10,
+          "src_pixel": [
+            74,
+            2
+          ]
+        }
+      ],
+      "note": "z + 3px diagonal acute"
+    },
+    "ż": {
+      "base": "z",
+      "overlays": [
+        {
+          "dx": 3,
+          "y_rel": -9,
+          "src_pixel": [
+            74,
+            2
+          ]
+        }
+      ],
+      "note": "z + 1px overdot matching i/j dot height"
+    }
   },
   "a": {
     "x0": 1,

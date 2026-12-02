@@ -11,7 +11,7 @@ Use `tools/bitmap_alphabet_chart.py` (also on `PATH` as `bitmap_alphabet_chart.p
 
 ## Saved Built-in Fonts (`tools/fonts/`)
 
-- **`crossbar-lower-11`** (`tools/fonts/crossbar-lower-11/sheet.pbm` + `glyph_boxes.json`): Decorative lowercase pixel alphabet (`80×57` source sheet) with all `26` verbatim glyphs (`a–z`) featuring distinctive 3-pixel horizontal stroke crossbars and looped ascenders/descenders (`7`-row x-height, `11`-row ascender height / `12`-row looped `l`, `6`-row max descender depth).
+- **`crossbar-lower-11`** (`tools/fonts/crossbar-lower-11/sheet.pbm` + `glyph_boxes.json`): Decorative lowercase pixel alphabet (`80×57` source sheet) with all `26` verbatim glyphs (`a–z`) plus all `9` composite lowercase Polish diacritics (`ą ć ę ł ń ó ś ź ż`, with automatic uppercase fallback `Ą Ć Ę Ł Ń Ó Ś Ź Ż`), featuring distinctive 3-pixel horizontal stroke crossbars and looped ascenders/descenders (`7`-row x-height, `11`-row ascender height / `12`-row looped `l`, `6`-row max descender depth).
 - **`script-italic-11`** (`tools/fonts/script-italic-11/sheet.pbm` + `glyph_boxes.json`): Ornate italic script pixel alphabet (`149×89` source sheet) with all `62` verbatim glyphs (`a–z`, `A–Z`, `0–9`) plus all `18` composite Polish diacritics (`ą ć ę ł ń ó ś ź ż` and `Ą Ć Ę Ł Ń Ó Ś Ź Ż`; `6`-row x-height, `11`-row cap/ascender height, `5`-row descender depth, `7`-row digits).
 
 Run `python3 tools/bitmap_alphabet_chart.py list-fonts` to list all saved presets and their available characters.
