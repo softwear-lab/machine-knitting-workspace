@@ -5,8 +5,9 @@ __pycache__/
 .venv/
 venv/
 
-# Cloned third-party KH-930 reference repos (installed by .agents/environment.json)
+# Cloned third-party KH-930 & Softwear Lab repos (installed by .agents/environment.json)
 tools/kh930-ref/
+tools/punchcard-scanner/
 
 # Local private configuration & downloaded reference PDFs
 .env
