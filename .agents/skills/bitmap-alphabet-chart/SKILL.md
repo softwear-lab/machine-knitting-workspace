@@ -11,7 +11,7 @@ Use `tools/bitmap_alphabet_chart.py` (also on `PATH` as `bitmap_alphabet_chart.p
 
 ## Saved Built-in Fonts (`tools/fonts/`)
 
-- **`script-italic-11`** (`tools/fonts/script-italic-11/sheet.pbm` + `glyph_boxes.json`): Ornate italic script pixel alphabet (`149×89` source sheet) with all `62` verbatim glyphs (`a–z`, `A–Z`, `0–9`) plus composite Polish `ż`/`Ż` (`6`-row x-height, `11`-row cap/ascender height, `5`-row descender depth, `7`-row digits).
+- **`script-italic-11`** (`tools/fonts/script-italic-11/sheet.pbm` + `glyph_boxes.json`): Ornate italic script pixel alphabet (`149×89` source sheet) with all `62` verbatim glyphs (`a–z`, `A–Z`, `0–9`) plus all `18` composite Polish diacritics (`ą ć ę ł ń ó ś ź ż` and `Ą Ć Ę Ł Ń Ó Ś Ź Ż`; `6`-row x-height, `11`-row cap/ascender height, `5`-row descender depth, `7`-row digits).
 
 Run `python3 tools/bitmap_alphabet_chart.py list-fonts` to list all saved presets and their available characters.
 
