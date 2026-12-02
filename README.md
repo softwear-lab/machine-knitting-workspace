@@ -9,6 +9,7 @@ A workbench of CLI tools, AI agent skills, and cloud environment setup for machi
 
 ### CLI Tools (`tools/`)
 - `tools/punchcard_chart_scanner.py` — Headless CLI wrapper for [softwear-lab/punchcard-scanner](https://github.com/softwear-lab/punchcard-scanner) that scans photos of punchcards, cross-stitch charts, or crochet filet patterns into exact 1-to-1 pixel binary PNGs (auto-detecting corners, rows/columns, and optimal sliders by default, with optional `--auto-enhance` contrast normalization).
+- `tools/bitmap_alphabet_chart.py` — Deterministically segment a 1-bit monochrome alphabet bitmap image (auto-detecting row bands, baselines, and glyphs) and typeset words or multi-line text into bit-exact 1-bit PNGs (readable + horizontally mirrored for KH-930), numbered Brother-style PNG/SVG stitch charts, knitted gauge previews, and float reports without generative AI.
 - `tools/kh930_chart_prep.py` — Analyze image dimensions against KH-930's 200-needle bed, detect Fair Isle floats > 5 stitches, convert/dither (Atkinson or Floyd-Steinberg), mirror, tile, export 1-bit PNG/BMP + gauge-aspect preview PNG + Brother-style numbered SVG stitch charts, and generate 2–4 color Double-Bed Jacquard (DBJ) separations for the KR-850 (`krc`, `pairs`, `single`).
 - `tools/garment_shaping.py` — Calculate swatch gauge & stitch aspect ratio, generate Brother row-by-row taper schedules (sleeves, waist/hip, raglan, V-neck), short-row sloped shoulder Holding (`H`) schedules, and curved armhole/neckline schedules.
 - `tools/km_book_index.py` — Parallel OCR scanner (`pymupdf` + `tesseract`) for extracting page counts and Tables of Contents from scanned machine-knitting PDF manuals and Stitch World books.
@@ -16,6 +17,7 @@ A workbench of CLI tools, AI agent skills, and cloud environment setup for machi
 ### Agent Skills (`.agents/skills/`)
 - `brother-kh930-kr850` — Hardware profile, original-electronics-first conventions, and reference library workflow.
 - `punchcard-chart-scanner` — Scan physical punchcards, cross-stitch charts, or crochet filet patterns into 1-to-1 pixel binary PNGs using the Punchcard Scanner CV pipeline (auto-detect + auto-adjust sliders by default, optional Auto-Enhance Contrast).
+- `bitmap-alphabet-chart` — Deterministically extract glyphs from a 1-bit monochrome alphabet bitmap and typeset words or multi-line text into verified 1-bit stitch charts, mirrored KH-930 bitmaps, numbered grids, and gauge previews.
 - `kh930-chart-prep` — Pattern preparation, float validation, mirroring reminders, and KR-850 DBJ color-separation workflows.
 - `garment-shaping-calc` — Gauge conversion and Brother Row Counter (`RC`) shaping workflows.
 - `km-book-index` — Fast lookup workflow for scanned reference PDFs using a cached `KM_BOOKS_INDEX.md` index (bring your own Google Drive folder/file IDs).
@@ -38,6 +40,10 @@ playwright install chromium
 
 # Scan a punchcard, cross-stitch, or crochet filet photo into a 1-to-1 binary PNG
 python3 tools/punchcard_chart_scanner.py --image chart.jpg --type filet
+
+# Typeset a word from a 1-bit monochrome alphabet bitmap into KH-930 stitch charts
+python3 tools/bitmap_alphabet_chart.py compose \
+  --image alphabet_1bit.png --text "fragile" --out-dir out/ --ascii
 
 # Analyze a pattern image
 python3 tools/kh930_chart_prep.py analyze motif.png
