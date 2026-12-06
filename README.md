@@ -22,6 +22,35 @@ A workbench of CLI tools, AI agent skills, and cloud environment setup for machi
 - `garment-shaping-calc` — Gauge conversion and Brother Row Counter (`RC`) shaping workflows.
 - `km-book-index` — Fast lookup workflow for scanned reference PDFs using a cached `KM_BOOKS_INDEX.md` index (bring your own Google Drive folder/file IDs).
 
+### Built-in Bitmap Fonts (`tools/fonts/`)
+
+Used with `tools/bitmap_alphabet_chart.py --font <name>` (run `python3 tools/bitmap_alphabet_chart.py list-fonts` to inspect all presets):
+
+| Font Preset | Character Set | Polish Diacritics | Metrics (`x-height` / `ascender` / `descender`) |
+| --- | --- | --- | --- |
+| `crossbar-lower-11` | `a–z` (26 lowercase; auto-lowercases uppercase input) | `ą ć ę ł ń ó ś ź ż` (9) | `7` / `11` (`12` looped `l`) / `6` rows |
+| `script-italic-11` | `a–z`, `A–Z`, `0–9` (62 glyphs) | `ą ć ę ł ń ó ś ź ż` & `Ą Ć Ę Ł Ń Ó Ś Ź Ż` (18) | `6` / `11` / `5` rows (`7`-row digits) |
+
+#### `crossbar-lower-11`
+Decorative lowercase pixel alphabet with 3-pixel horizontal stroke crossbars, looped ascenders/descenders, and Polish diacritics:
+
+![crossbar-lower-11 font specimen](tools/fonts/crossbar-lower-11/preview.png)
+
+```bash
+python3 tools/bitmap_alphabet_chart.py compose \
+  --font crossbar-lower-11 --text "zażółć gęślą jaźń" --out-dir out/ --ascii
+```
+
+#### `script-italic-11`
+Ornate italic script alphabet with uppercase, lowercase, digits, and full uppercase/lowercase Polish diacritics:
+
+![script-italic-11 font specimen](tools/fonts/script-italic-11/preview.png)
+
+```bash
+python3 tools/bitmap_alphabet_chart.py compose \
+  --font script-italic-11 --text "Zażółć gęślą jaźń 1984" --out-dir out/ --ascii
+```
+
 ### Environment Setup (`.agents/environment.json`)
 Automatically installs:
 - **System tools**: `poppler-utils`, `tesseract-ocr`
@@ -41,7 +70,12 @@ playwright install chromium
 # Scan a punchcard, cross-stitch, or crochet filet photo into a 1-to-1 binary PNG
 python3 tools/punchcard_chart_scanner.py --image chart.jpg --type filet
 
-# Typeset a word from a 1-bit monochrome alphabet bitmap into KH-930 stitch charts
+# List built-in bitmap font presets and typeset a word into KH-930 stitch charts
+python3 tools/bitmap_alphabet_chart.py list-fonts
+python3 tools/bitmap_alphabet_chart.py compose \
+  --font crossbar-lower-11 --text "fragile" --out-dir out/ --ascii
+
+# Or typeset from your own 1-bit monochrome alphabet bitmap image
 python3 tools/bitmap_alphabet_chart.py compose \
   --image alphabet_1bit.png --text "fragile" --out-dir out/ --ascii
 
