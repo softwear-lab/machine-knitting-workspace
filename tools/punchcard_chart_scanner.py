@@ -704,15 +704,30 @@ def run_scan(args) -> dict:
             page.goto(f"http://127.0.0.1:{port}/index.html", wait_until="networkidle")
 
             # 1. Select pattern type before upload so auto-detect uses the right strategy
-            page.click(f'label.pattern-type-option[data-type="{pattern_type}"]')
+            empty_pill = page.locator(f'.empty-pattern-pill[data-type="{pattern_type}"]')
+            if empty_pill.count() > 0 and empty_pill.is_visible():
+                empty_pill.click()
+            else:
+                page.click(f'label.pattern-type-option[data-type="{pattern_type}"]')
 
             # 2. Configure optional pre-scan flags (Auto-Enhance Contrast is OFF by default)
-            if effective_invert:
-                page.check("#chk-invert")
-            if args.auto_enhance:
-                page.check("#chk-auto-enhance")
+            if effective_invert or args.auto_enhance:
+                page.evaluate(
+                    """([inv, enh]) => {
+                        const setChk = (id, val) => {
+                            const el = document.getElementById(id);
+                            if (el && el.checked !== val) {
+                                el.checked = val;
+                                el.dispatchEvent(new Event('change', { bubbles: true }));
+                            }
+                        };
+                        if (inv) setChk('chk-invert', true);
+                        if (enh) setChk('chk-auto-enhance', true);
+                    }""",
+                    [effective_invert, args.auto_enhance],
+                )
 
-            # 3. Upload image -> automatically triggers detectCorners() + estimateGridDimensions() + digitize()
+            # 3. Upload image -> automatically triggers detectCorners() + estimateGridDimensions() + autoAdjustSliders()
             page.set_input_files("#digitizer-file-input", str(scan_input_path))
             page.wait_for_function(
                 """() => {
@@ -756,6 +771,12 @@ def run_scan(args) -> dict:
                 page.dispatch_event("#digi-rows", "input")
             if target_cols is not None or target_rows is not None:
                 page.wait_for_timeout(200)
+
+            # Ensure Fine-Tune drawer is expanded before interacting with tuning buttons/sliders
+            page.evaluate("""() => {
+                const d = document.getElementById('fine-tune-details');
+                if (d) d.open = true;
+            }""")
 
             # 5. Auto-Adjust Sliders by default (unless --no-auto-tune)
             auto_tune_toast = None
