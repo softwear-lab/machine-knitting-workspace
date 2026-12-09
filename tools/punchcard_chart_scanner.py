@@ -541,28 +541,59 @@ def drag_corner_pins_to_rect(page, img_w: int, img_h: int, targets_img: list[tup
             const ctx = c.getContext('2d');
             const img = ctx.getImageData(0, 0, c.width, c.height).data;
             const W = c.width, H = c.height;
-            const quads = [
-                [0, W / 2, 0, H / 2],
-                [W / 2, W, 0, H / 2],
-                [0, W / 2, H / 2, H],
-                [W / 2, W, H / 2, H],
-            ];
-            return quads.map(([x0, x1, y0, y1]) => {
-                let sx = 0, sy = 0, n = 0;
-                for (let y = Math.floor(y0); y < Math.floor(y1); y++) {
-                    for (let x = Math.floor(x0); x < Math.floor(x1); x++) {
-                        const i = (y * W + x) * 4;
-                        const r = img[i], g = img[i + 1], b = img[i + 2];
-                        // Exact handle fill colors: light theme #0969da or dark theme #38bdf8
-                        const isLightPin = (r < 25 && g >= 85 && g <= 125 && b >= 200);
-                        const isDarkPin = (r >= 40 && r <= 75 && g >= 175 && g <= 205 && b >= 235);
-                        if (isLightPin || isDarkPin) {
-                            sx += x; sy += y; n++;
-                        }
+            const mask = new Uint8Array(W * H);
+            for (let y = 0; y < H; y++) {
+                for (let x = 0; x < W; x++) {
+                    const i = (y * W + x) * 4;
+                    const r = img[i], g = img[i + 1], b = img[i + 2];
+                    // Electric Blossom theme (#c81e6c light / #f472b6 dark) or legacy blue (#0969da / #38bdf8)
+                    const isBlossomLight = (Math.abs(r - 200) <= 22 && Math.abs(g - 30) <= 22 && Math.abs(b - 108) <= 22);
+                    const isBlossomDark = (Math.abs(r - 244) <= 22 && Math.abs(g - 114) <= 22 && Math.abs(b - 182) <= 22);
+                    const isBlueLight = (r < 25 && g >= 85 && g <= 125 && b >= 200);
+                    const isBlueDark = (r >= 40 && r <= 75 && g >= 175 && g <= 205 && b >= 235);
+                    if (isBlossomLight || isBlossomDark || isBlueLight || isBlueDark) {
+                        mask[y * W + x] = 1;
                     }
                 }
-                return n > 0 ? { x: sx / n, y: sy / n } : null;
-            });
+            }
+            const visited = new Uint8Array(W * H);
+            const blobs = [];
+            const stack = [];
+            for (let y = 0; y < H; y++) {
+                for (let x = 0; x < W; x++) {
+                    const idx = y * W + x;
+                    if (!mask[idx] || visited[idx]) continue;
+                    visited[idx] = 1;
+                    stack.length = 0;
+                    stack.push(idx);
+                    let sx = 0, sy = 0, n = 0;
+                    while (stack.length) {
+                        const cur = stack.pop();
+                        const cx = cur % W, cy = (cur - cx) / W;
+                        sx += cx; sy += cy; n++;
+                        const nbrs = [
+                            cx > 0 ? cur - 1 : -1,
+                            cx + 1 < W ? cur + 1 : -1,
+                            cy > 0 ? cur - W : -1,
+                            cy + 1 < H ? cur + W : -1,
+                        ];
+                        for (const nb of nbrs) {
+                            if (nb >= 0 && mask[nb] && !visited[nb]) {
+                                visited[nb] = 1;
+                                stack.push(nb);
+                            }
+                        }
+                    }
+                    if (n >= 40) blobs.push({ x: sx / n, y: sy / n, n });
+                }
+            }
+            if (blobs.length < 4) return [null, null, null, null];
+            blobs.sort((a, b) => b.n - a.n);
+            const top4 = blobs.slice(0, 4);
+            top4.sort((a, b) => a.y - b.y);
+            const topRow = top4.slice(0, 2).sort((a, b) => a.x - b.x);
+            const botRow = top4.slice(2, 4).sort((a, b) => a.x - b.x);
+            return [topRow[0], topRow[1], botRow[0], botRow[1]];
         }"""
     )
     box = page.locator("#canvas-digitizer-source").bounding_box()

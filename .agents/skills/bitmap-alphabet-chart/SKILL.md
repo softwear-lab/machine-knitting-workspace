@@ -11,8 +11,13 @@ Use `tools/bitmap_alphabet_chart.py` (also on `PATH` as `bitmap_alphabet_chart.p
 
 ## Saved Built-in Fonts (`tools/fonts/`)
 
-- **`crossbar-lower-11`** (`tools/fonts/crossbar-lower-11/sheet.pbm` + `glyph_boxes.json`): Decorative lowercase pixel alphabet (`80×57` source sheet) with all `26` verbatim glyphs (`a–z`) plus all `9` composite lowercase Polish diacritics (`ą ć ę ł ń ó ś ź ż`, with automatic uppercase fallback `Ą Ć Ę Ł Ń Ó Ś Ź Ż`), featuring distinctive 3-pixel horizontal stroke crossbars and looped ascenders/descenders (`7`-row x-height, `11`-row ascender height / `12`-row looped `l`, `6`-row max descender depth).
 - **`script-italic-11`** (`tools/fonts/script-italic-11/sheet.pbm` + `glyph_boxes.json`): Ornate italic script pixel alphabet (`149×89` source sheet) with all `62` verbatim glyphs (`a–z`, `A–Z`, `0–9`) plus all `18` composite Polish diacritics (`ą ć ę ł ń ó ś ź ż` and `Ą Ć Ę Ł Ń Ó Ś Ź Ż`; `6`-row x-height, `11`-row cap/ascender height, `5`-row descender depth, `7`-row digits).
+- **`crossbar-lower-11`** (`tools/fonts/crossbar-lower-11/sheet.pbm` + `glyph_boxes.json`): Decorative lowercase pixel alphabet (`80×57` source sheet) with all `26` verbatim glyphs (`a–z`) plus all `9` composite lowercase Polish diacritics (`ą ć ę ł ń ó ś ź ż`, with automatic uppercase fallback), featuring 3-pixel horizontal stroke crossbars (`7`-row x-height, `11`-row ascender height / `12`-row looped `l`, `6`-row max descender depth).
+- **`priscilla-script-lower-7`** (`tools/fonts/priscilla-script-lower-7/`): *Priscilla Juniors' Cross Stitch Book* (p. 30) Small Script Alphabet (`a–z`, `.`, plus `9` lowercase Polish diacritics; `4`-row x-height, `7`-row ascender height, `4`-row descender depth).
+- **`priscilla-block-lower-7`** (`tools/fonts/priscilla-block-lower-7/`): *Priscilla Juniors' Cross Stitch Book* (p. 30) Small Block Alphabet (`a–z`, `.`, plus `9` lowercase Polish diacritics; `5`-row x-height, `7`-row ascender height, `3`-row descender depth).
+- **`priscilla-simple-caps-7`** (`tools/fonts/priscilla-simple-caps-7/`): *Priscilla Juniors' Cross Stitch Book* (p. 31) A Simple Alphabet (`A–Z`, `.`, plus `9` uppercase Polish diacritics; delicate `7`-row eyelet-serif capitals, automatic lowercase fallback).
+- **`priscilla-block-caps-8`** (`tools/fonts/priscilla-block-caps-8/`): *Priscilla Juniors' Cross Stitch Book* (p. 31) Capital Block Alphabet (`A–Z`, `.`, plus `9` uppercase Polish diacritics; bold `8`-row slab-serif capitals, automatic lowercase fallback).
+- **`priscilla-eleven-mesh-11`** (`tools/fonts/priscilla-eleven-mesh-11/`): *Priscilla Juniors' Cross Stitch Book* (p. 32) Eleven-Mesh Alphabet (`A–Z` merged from `A–N` + `O–Z` "Suitable for Towels", plus `9` uppercase Polish diacritics; ornate `11`-row notched-serif capitals, automatic lowercase fallback).
 
 Run `python3 tools/bitmap_alphabet_chart.py list-fonts` to list all saved presets and their available characters.
 
@@ -21,7 +26,7 @@ Run `python3 tools/bitmap_alphabet_chart.py list-fonts` to list all saved preset
 ### 1. Confirm Inputs
 
 1. **Alphabet source**:
-   - **Built-in font preset**: If the user asks to use a saved font (e.g., `crossbar-lower-11`, `script-italic-11`, "the crossbar lowercase font", "the italic script font", or "the saved font") or doesn't attach a custom alphabet sheet, run `list-fonts` and use `--font <name>` (e.g., `--font crossbar-lower-11` or `--font script-italic-11`).
+   - **Built-in font preset**: If the user asks to use a saved font (e.g., `script-italic-11`, `crossbar-lower-11`, `priscilla-script-lower-7`, `priscilla-block-lower-7`, `priscilla-simple-caps-7`, `priscilla-block-caps-8`, `priscilla-eleven-mesh-11`, or "the saved font") or doesn't attach a custom alphabet sheet, run `list-fonts` and use `--font <name>`.
    - **User-provided alphabet bitmap**: Locate the user's 1-bit monochrome alphabet PNG/BMP/PBM (e.g., `/home/antigravity/upload/<filename>` or a workspace path).
    - If the user provided a **camera photo or scanned book page** instead of a clean 1-bit bitmap, digitize it first with the `punchcard-chart-scanner` skill.
 2. **Target text**: Confirm the exact word, phrase, or multi-line text to typeset (and any capitalization, diacritics, spacing, width, padding, or inversion preferences).
