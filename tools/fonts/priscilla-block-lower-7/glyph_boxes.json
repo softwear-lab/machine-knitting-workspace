@@ -7,9 +7,12 @@
     "descender_depth": 3,
     "name": "priscilla-block-lower-7",
     "sheet_size": [
-      50,
+      52,
       48
-    ]
+    ],
+    "source_publication": "Priscilla Juniors' Cross Stitch Book (The Priscilla Publishing Co., Boston, 1914)",
+    "source_url": "https://archive.org/details/PriscillaJuniorsCrossStitchBook",
+    "license": "Public Domain (1914 original book charts); digitized sheets & Polish diacritics CC0-1.0"
   },
   "_composites": {
     "ą": {
@@ -313,63 +316,63 @@
   "m": {
     "x0": 33,
     "y0": 16,
-    "x1": 40,
+    "x1": 41,
     "y1": 20,
     "baseline": 20
   },
   "n": {
-    "x0": 43,
+    "x0": 44,
     "y0": 16,
-    "x1": 47,
+    "x1": 49,
     "y1": 20,
     "baseline": 20
   },
   "o": {
     "x0": 2,
     "y0": 28,
-    "x1": 4,
+    "x1": 5,
     "y1": 32,
     "baseline": 32
   },
   "p": {
-    "x0": 7,
+    "x0": 8,
     "y0": 28,
-    "x1": 10,
+    "x1": 12,
     "y1": 34,
     "baseline": 32
   },
   "q": {
-    "x0": 13,
+    "x0": 15,
     "y0": 28,
-    "x1": 16,
+    "x1": 19,
     "y1": 34,
     "baseline": 32
   },
   "r": {
-    "x0": 19,
+    "x0": 22,
     "y0": 28,
-    "x1": 23,
+    "x1": 26,
     "y1": 32,
     "baseline": 32
   },
   "s": {
-    "x0": 26,
+    "x0": 29,
     "y0": 28,
-    "x1": 29,
+    "x1": 32,
     "y1": 32,
     "baseline": 32
   },
   "t": {
-    "x0": 32,
+    "x0": 35,
     "y0": 27,
-    "x1": 34,
+    "x1": 37,
     "y1": 32,
     "baseline": 32
   },
   "u": {
-    "x0": 37,
+    "x0": 40,
     "y0": 28,
-    "x1": 41,
+    "x1": 44,
     "y1": 32,
     "baseline": 32
   },

@@ -26,10 +26,15 @@ A workbench of CLI tools, AI agent skills, and cloud environment setup for machi
 
 Used with `tools/bitmap_alphabet_chart.py --font <name>` (run `python3 tools/bitmap_alphabet_chart.py list-fonts` to inspect all presets):
 
-| Font Preset | Character Set | Polish Diacritics | Metrics (`x-height` / `ascender` / `descender`) |
+| Font Preset | Character Set | Polish Diacritics | Metrics (`x-height` / `cap` or `ascender` / `descender`) |
 | --- | --- | --- | --- |
 | `crossbar-lower-11` | `a–z` (26 lowercase; auto-lowercases uppercase input) | `ą ć ę ł ń ó ś ź ż` (9) | `7` / `11` (`12` looped `l`) / `6` rows |
 | `script-italic-11` | `a–z`, `A–Z`, `0–9` (62 glyphs) | `ą ć ę ł ń ó ś ź ż` & `Ą Ć Ę Ł Ń Ó Ś Ź Ż` (18) | `6` / `11` / `5` rows (`7`-row digits) |
+| `priscilla-script-lower-7` | `a–z`, `.` (27 lowercase; *Priscilla* p. 30) | `ą ć ę ł ń ó ś ź ż` (9) | `4` / `7` / `4` rows |
+| `priscilla-block-lower-7` | `a–z`, `.` (27 lowercase; *Priscilla* p. 30) | `ą ć ę ł ń ó ś ź ż` (9) | `5` / `7` / `3` rows |
+| `priscilla-simple-caps-7` | `A–Z`, `.` (27 uppercase; *Priscilla* p. 31) | `Ą Ć Ę Ł Ń Ó Ś Ź Ż` (9) | `7`-row cap height |
+| `priscilla-block-caps-8` | `A–Z`, `.` (27 uppercase; *Priscilla* p. 31) | `Ą Ć Ę Ł Ń Ó Ś Ź Ż` (9) | `8`-row cap height |
+| `priscilla-eleven-mesh-11` | `A–Z` (26 uppercase; *Priscilla* p. 32 Towels) | `Ą Ć Ę Ł Ń Ó Ś Ź Ż` (9) | `11`-row cap height |
 
 #### `crossbar-lower-11`
 Decorative lowercase pixel alphabet with 3-pixel horizontal stroke crossbars, looped ascenders/descenders, and Polish diacritics:
@@ -50,6 +55,60 @@ Ornate italic script alphabet with uppercase, lowercase, digits, and full upperc
 python3 tools/bitmap_alphabet_chart.py compose \
   --font script-italic-11 --text "Zażółć gęślą jaźń 1984" --out-dir out/ --ascii
 ```
+
+#### `priscilla-script-lower-7`
+[*Priscilla Juniors' Cross Stitch Book*](https://archive.org/details/PriscillaJuniorsCrossStitchBook) (1914, p. 30) **Small Script Alphabet** — slanted lowercase italic script (`a–z`, `.`) with 9 matching lowercase Polish diacritics:
+
+![priscilla-script-lower-7 font specimen](tools/fonts/priscilla-script-lower-7/preview.png)
+
+```bash
+python3 tools/bitmap_alphabet_chart.py compose \
+  --font priscilla-script-lower-7 --text "zażółć gęślą jaźń" --out-dir out/ --ascii
+```
+
+#### `priscilla-block-lower-7`
+[*Priscilla Juniors' Cross Stitch Book*](https://archive.org/details/PriscillaJuniorsCrossStitchBook) (1914, p. 30) **Small Block Alphabet** — compact serifed lowercase block letters (`a–z`, `.`) with 9 matching lowercase Polish diacritics:
+
+![priscilla-block-lower-7 font specimen](tools/fonts/priscilla-block-lower-7/preview.png)
+
+```bash
+python3 tools/bitmap_alphabet_chart.py compose \
+  --font priscilla-block-lower-7 --text "zażółć gęślą jaźń" --out-dir out/ --ascii
+```
+
+#### `priscilla-simple-caps-7`
+[*Priscilla Juniors' Cross Stitch Book*](https://archive.org/details/PriscillaJuniorsCrossStitchBook) (1914, p. 31) **A Simple Alphabet** — delicate 7-row eyelet-serif capitals (`A–Z`, `.`) with 9 matching uppercase Polish diacritics (auto-uppercases lowercase input):
+
+![priscilla-simple-caps-7 font specimen](tools/fonts/priscilla-simple-caps-7/preview.png)
+
+```bash
+python3 tools/bitmap_alphabet_chart.py compose \
+  --font priscilla-simple-caps-7 --text "ZAŻÓŁĆ GĘŚLĄ JAŹŃ" --out-dir out/ --ascii
+```
+
+#### `priscilla-block-caps-8`
+[*Priscilla Juniors' Cross Stitch Book*](https://archive.org/details/PriscillaJuniorsCrossStitchBook) (1914, p. 31) **Capital Block Alphabet** — bold 8-row slab-serif capitals (`A–Z`, `.`) with 9 matching uppercase Polish diacritics (auto-uppercases lowercase input):
+
+![priscilla-block-caps-8 font specimen](tools/fonts/priscilla-block-caps-8/preview.png)
+
+```bash
+python3 tools/bitmap_alphabet_chart.py compose \
+  --font priscilla-block-caps-8 --text "ZAŻÓŁĆ GĘŚLĄ JAŹŃ" --out-dir out/ --ascii
+```
+
+#### `priscilla-eleven-mesh-11`
+[*Priscilla Juniors' Cross Stitch Book*](https://archive.org/details/PriscillaJuniorsCrossStitchBook) (1914, p. 32) **Eleven-Mesh Alphabet (Suitable for Towels)** — ornate 11-row notched-serif capitals (`A–Z`) with 9 matching uppercase Polish diacritics (auto-uppercases lowercase input):
+
+![priscilla-eleven-mesh-11 font specimen](tools/fonts/priscilla-eleven-mesh-11/preview.png)
+
+```bash
+python3 tools/bitmap_alphabet_chart.py compose \
+  --font priscilla-eleven-mesh-11 --text "ZAŻÓŁĆ GĘŚLĄ JAŹŃ" --out-dir out/ --ascii
+```
+
+#### Font Sources & License
+- **Priscilla font presets (`priscilla-*`)**: Digitized from cross-stitch charts on pages 30–32 of [*Priscilla Juniors' Cross Stitch Book*](https://archive.org/details/PriscillaJuniorsCrossStitchBook) (The Priscilla Publishing Company, Boston, 1914), archived on the Internet Archive.
+- **License**: The original 1914 printed cross-stitch charts are in the **Public Domain** (published prior to 1929 in the United States; no known copyright restrictions). The digitized 1-bit bitmap sheets (`sheet.pbm`), glyph bounding-box definitions (`glyph_boxes.json`), specimen previews, and added Polish diacritic composites are dedicated to the public domain under [**CC0 1.0 Universal**](https://creativecommons.org/publicdomain/zero/1.0/).
 
 ### Environment Setup (`.agents/environment.json`)
 Automatically installs:
