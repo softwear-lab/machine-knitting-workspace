@@ -18,6 +18,12 @@ Use `tools/bitmap_alphabet_chart.py` (also on `PATH` as `bitmap_alphabet_chart.p
 - **`priscilla-simple-caps-7`** (`tools/fonts/priscilla-simple-caps-7/`): *Priscilla Juniors' Cross Stitch Book* (p. 31) A Simple Alphabet (`A–Z`, `.`, plus `9` uppercase Polish diacritics; delicate `7`-row eyelet-serif capitals, automatic lowercase fallback).
 - **`priscilla-block-caps-8`** (`tools/fonts/priscilla-block-caps-8/`): *Priscilla Juniors' Cross Stitch Book* (p. 31) Capital Block Alphabet (`A–Z`, `.`, plus `9` uppercase Polish diacritics; bold `8`-row slab-serif capitals, automatic lowercase fallback).
 - **`priscilla-eleven-mesh-11`** (`tools/fonts/priscilla-eleven-mesh-11/`): *Priscilla Juniors' Cross Stitch Book* (p. 32) Eleven-Mesh Alphabet (`A–Z` merged from `A–N` + `O–Z` "Suitable for Towels", plus `9` uppercase Polish diacritics; ornate `11`-row notched-serif capitals, automatic lowercase fallback).
+- **`brooks-numerals-6`** (`tools/fonts/brooks-numerals-6/`): *Patterns for Cross Stitch* (Jenny Brooks Co., 1910, Plate 1) Cross-Stitch Numerals (`0–9`; `6`-row digit height).
+- **`brooks-floral-caps-10`** (`tools/fonts/brooks-floral-caps-10/`): *Patterns for Cross Stitch* (Jenny Brooks Co., 1910, Plate 4) Floral Cross-Stitch Capitals (`A–Z`; `10`-row cap height with centered rosette flourishes).
+- **`dmc-couture-caps-7`** (`tools/fonts/dmc-couture-caps-7/`): *L'ABC de la Couture* (DMC, p. 15) Eyelet-Serif Capitals & Numerals (`A–Z`, `0–9`, plus `9` uppercase Polish diacritics; `7`-row cap/digit height).
+- **`dillmont-script-caps-26`** (`tools/fonts/dillmont-script-caps-26/`): *Alphabete für die Stickerin* (Th. de Dillmont, ca. 1900, Tafeln 2–3) Calligraphic Script Capitals (`A–Z`, `&`; `26`-row cap height).
+- **`dillmont-baroque-caps-28`** (`tools/fonts/dillmont-baroque-caps-28/`): *Alphabete für die Stickerin* (Th. de Dillmont, ca. 1900, Tafeln 4–5) Baroque Scrolled Capitals (`A–Z`; `28`-row cap height, `3`-row descender on `Q`).
+- **`dillmont-rococo-caps-35`** (`tools/fonts/dillmont-rococo-caps-35/`): *Alphabete für die Stickerin* (Th. de Dillmont, ca. 1900, Tafeln 6–8) Rococo Leaf-Medallion Capitals (`A–Z` with `J` aliased to `I` and matching composite `Y`; `35`-row cap height).
 
 Run `python3 tools/bitmap_alphabet_chart.py list-fonts` to list all saved presets and their available characters.
 
@@ -28,7 +34,7 @@ Run `python3 tools/bitmap_alphabet_chart.py list-fonts` to list all saved preset
 1. **Alphabet source**:
    - **Built-in font preset**: If the user asks to use a saved font (e.g., `script-italic-11`, `crossbar-lower-11`, `priscilla-script-lower-7`, `priscilla-block-lower-7`, `priscilla-simple-caps-7`, `priscilla-block-caps-8`, `priscilla-eleven-mesh-11`, or "the saved font") or doesn't attach a custom alphabet sheet, run `list-fonts` and use `--font <name>`.
    - **User-provided alphabet bitmap**: Locate the user's 1-bit monochrome alphabet PNG/BMP/PBM (e.g., `/home/antigravity/upload/<filename>` or a workspace path).
-   - If the user provided a **camera photo or scanned book page** instead of a clean 1-bit bitmap, digitize it first with the `punchcard-chart-scanner` skill.
+   - If the user provided a **camera photo or scanned book page** instead of a clean 1-bit bitmap, digitize it first with the `punchcard-chart-scanner` skill (or use `bitmap-font-digitizer` to turn scanned vintage alphabet plates into a reusable built-in preset).
 2. **Target text**: Confirm the exact word, phrase, or multi-line text to typeset (and any capitalization, diacritics, spacing, width, padding, or inversion preferences).
 
 ### 2. Inspect & Visually Verify Custom Alphabet Sheets
