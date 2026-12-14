@@ -1,0 +1,197 @@
+{
+  "_meta": {
+    "name": "dillmont-rococo-caps-35",
+    "description": "Alphabete f\u00fcr die Stickerin (Bibliothek D\u00b7M\u00b7C, Th. de Dillmont, ca. 1900, Tafeln 6\u20138) Rococo Leaf-Medallion Capitals (A-Z): ornate 35-row cross-stitch monogram capitals with J aliased to I and matching Y.",
+    "source_image": "alphabetefrdiest00dill__p010__c01_t06_alpha.png + p011_t07 + p012_t08",
+    "sheet_size": [
+      437,
+      123
+    ],
+    "cap_height": 35,
+    "source_publication": "Alphabete f\u00fcr die Stickerin (Bibliothek D\u00b7M\u00b7C, Th\u00e9r\u00e8se de Dillmont, Mulhouse, ca. 1900, Tafeln 6\u20138, pp. 10\u201312; Smithsonian Libraries copy, DOI 10.5479/sil.183208.39088003382769)",
+    "source_url": "https://archive.org/details/alphabetefrdiest00dill",
+    "license": "Public Domain / CC0-1.0 (ca. 1900 original, Smithsonian Libraries CC0 1.0; digitized 1-bit bitmap data & matching Y CC0-1.0)"
+  },
+  "A": {
+    "x0": 2,
+    "y0": 2,
+    "x1": 53,
+    "y1": 36,
+    "baseline": 36
+  },
+  "B": {
+    "x0": 58,
+    "y0": 2,
+    "x1": 99,
+    "y1": 36,
+    "baseline": 36
+  },
+  "C": {
+    "x0": 104,
+    "y0": 2,
+    "x1": 136,
+    "y1": 36,
+    "baseline": 36
+  },
+  "D": {
+    "x0": 141,
+    "y0": 2,
+    "x1": 179,
+    "y1": 36,
+    "baseline": 36
+  },
+  "E": {
+    "x0": 184,
+    "y0": 3,
+    "x1": 212,
+    "y1": 36,
+    "baseline": 36
+  },
+  "F": {
+    "x0": 217,
+    "y0": 2,
+    "x1": 261,
+    "y1": 36,
+    "baseline": 36
+  },
+  "G": {
+    "x0": 266,
+    "y0": 2,
+    "x1": 301,
+    "y1": 36,
+    "baseline": 36
+  },
+  "H": {
+    "x0": 306,
+    "y0": 2,
+    "x1": 363,
+    "y1": 36,
+    "baseline": 36
+  },
+  "I": {
+    "x0": 368,
+    "y0": 2,
+    "x1": 410,
+    "y1": 36,
+    "baseline": 36
+  },
+  "J": {
+    "x0": 368,
+    "y0": 2,
+    "x1": 410,
+    "y1": 36,
+    "baseline": 36
+  },
+  "K": {
+    "x0": 2,
+    "y0": 42,
+    "x1": 54,
+    "y1": 75,
+    "baseline": 75
+  },
+  "L": {
+    "x0": 59,
+    "y0": 41,
+    "x1": 103,
+    "y1": 75,
+    "baseline": 75
+  },
+  "M": {
+    "x0": 108,
+    "y0": 41,
+    "x1": 157,
+    "y1": 75,
+    "baseline": 75
+  },
+  "N": {
+    "x0": 162,
+    "y0": 41,
+    "x1": 224,
+    "y1": 75,
+    "baseline": 75
+  },
+  "O": {
+    "x0": 229,
+    "y0": 41,
+    "x1": 261,
+    "y1": 75,
+    "baseline": 75
+  },
+  "P": {
+    "x0": 266,
+    "y0": 42,
+    "x1": 307,
+    "y1": 75,
+    "baseline": 75
+  },
+  "Q": {
+    "x0": 312,
+    "y0": 42,
+    "x1": 345,
+    "y1": 75,
+    "baseline": 75
+  },
+  "R": {
+    "x0": 350,
+    "y0": 41,
+    "x1": 398,
+    "y1": 75,
+    "baseline": 75
+  },
+  "S": {
+    "x0": 403,
+    "y0": 41,
+    "x1": 434,
+    "y1": 75,
+    "baseline": 75
+  },
+  "T": {
+    "x0": 2,
+    "y0": 80,
+    "x1": 45,
+    "y1": 120,
+    "baseline": 120
+  },
+  "U": {
+    "x0": 50,
+    "y0": 86,
+    "x1": 89,
+    "y1": 120,
+    "baseline": 120
+  },
+  "V": {
+    "x0": 94,
+    "y0": 86,
+    "x1": 130,
+    "y1": 120,
+    "baseline": 120
+  },
+  "W": {
+    "x0": 135,
+    "y0": 87,
+    "x1": 188,
+    "y1": 120,
+    "baseline": 120
+  },
+  "X": {
+    "x0": 193,
+    "y0": 87,
+    "x1": 243,
+    "y1": 120,
+    "baseline": 120
+  },
+  "Y": {
+    "x0": 248,
+    "y0": 86,
+    "x1": 287,
+    "y1": 120,
+    "baseline": 120
+  },
+  "Z": {
+    "x0": 292,
+    "y0": 87,
+    "x1": 326,
+    "y1": 120,
+    "baseline": 120
+  }
+}
