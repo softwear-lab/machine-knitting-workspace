@@ -51,9 +51,9 @@ Outputs a smooth stepped bind-off / holding / single-decrease schedule every 2 r
 ```bash
 python3 tools/garment_shaping.py sock --stitches 32 --rows 44 --eu-size 39-40 \
   [--foot-length-cm 25 --foot-circ-cm 23] [--ease 13] [--leg-cm 15] [--cuff-cm 3] \
-  [--heel-side left|right] [--start-from cuff|heel] [--markdown | --json]
+  [--heel-side left|right] [--start-from cuff|toe] [--markdown | --json]
 ```
-Prints N, heel/toe hold counts, the section row counts and the full cumulative RC schedule (cuff-down: cast-on → mock-rib hem → leg → short-row heel → foot → short-row toe → waste yarn → graft → seam; or `--start-from heel`: cast-on all N → heel → foot → toe → waste yarn → graft → rehang ankle → leg → folded cuff → seam).
+Prints N, heel/toe hold counts, the section row counts and the full cumulative RC schedule (cuff-down: cast-on → mock-rib hem → leg → short-row heel → foot → short-row toe → waste yarn → graft → seam; or `--start-from toe` toe-up: cast-on all N → short-row toe → foot → short-row heel → leg → folded cuff → graft starting toe → seam).
 
 **Construction conventions (keep CLI, web app and pattern consistent):**
 - N = foot circumference × (1 − ease) × sts/cm, rounded to a **multiple of 4**. Heel and toe are worked on **one half (N/2)** while the instep half waits in **E** (holding cam lever H).

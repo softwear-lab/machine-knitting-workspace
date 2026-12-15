@@ -128,13 +128,14 @@ The needle in brackets is the one pushed down with it and then **put back to E**
 
 ---
 
-## 6. Optional: Starting from the heel (`--start-from heel`)
-If you prefer to knit the **foot first** (easier to weight and test-fit before knitting the leg):
-1. Cast on **all 64 needles** (`L32–R32`) with waste yarn + 1 row ravel cord.
-2. Push the instep half (`R1–R32`) to **E** (cam lever **H**) and knit the **Heel** short rows (Tables A + B, starting at `RC 000`).
-3. Return `R1–R32` to **B**, knit the **Foot** (`72` rows), then push `R1–R32` back to **E** and knit the **Toe** short rows (`44` rows).
-4. Knit 8 rows waste yarn across all 64 needles, release, and Kitchener-graft the toe.
-5. **Rehang** the 64 live ankle stitches from the starting ravel cord onto `L32–R32`, pull out the ravel cord, knit the **Leg** (`52` rows at T6) and **Cuff** (`26` rows at T3), hang the first T3 row's loops onto the needles to fold the hem, knit 1 loose row (T10) and bind off with the latch tool. Finish with the same side seam.
+## 6. Optional: Toe-up construction (`--start-from toe`)
+If you prefer to knit **toe → cuff** in one continuous piece (no rehanging, and you can adjust leg height to use up the rest of your yarn):
+1. Cast on **all 64 needles** (`L32–R32`) with waste yarn + 1 row ravel cord; carriage on the right (`RC 000`).
+2. Push the instep half (`R1–R32`) to **E** (cam lever **H**) and knit the **Toe** short rows (Tables A + B, `RC 000–043`).
+3. Return `R1–R32` to **B**, knit the **Foot** (`72` rows at T6, `RC 044–115`).
+4. Push `R1–R32` to **E** again and knit the **Heel** short rows (`44` rows, `RC 116–159`).
+5. Return `R1–R32` to **B**, knit the **Leg** (`52` rows at T6, `RC 160–211`) and **Cuff** (`26` rows at T3, `RC 212–237`), hang the loops of the first T3 row onto the needles to fold the hem, knit 1 loose row (T10) and bind off with the latch tool.
+6. Remove the starting ravel cord / waste yarn and **Kitchener-graft the toe** (`L32–L1 ↔ R1–R32`), then mattress-stitch the single side seam from toe to cuff.
 
 ---
 
