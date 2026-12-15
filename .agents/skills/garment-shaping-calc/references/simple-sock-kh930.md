@@ -128,7 +128,17 @@ The needle in brackets is the one pushed down with it and then **put back to E**
 
 ---
 
-## 6. Optional: KR-850 real 1×1 rib cuff
+## 6. Optional: Starting from the heel (`--start-from heel`)
+If you prefer to knit the **foot first** (easier to weight and test-fit before knitting the leg):
+1. Cast on **all 64 needles** (`L32–R32`) with waste yarn + 1 row ravel cord.
+2. Push the instep half (`R1–R32`) to **E** (cam lever **H**) and knit the **Heel** short rows (Tables A + B, starting at `RC 000`).
+3. Return `R1–R32` to **B**, knit the **Foot** (`72` rows), then push `R1–R32` back to **E** and knit the **Toe** short rows (`44` rows).
+4. Knit 8 rows waste yarn across all 64 needles, release, and Kitchener-graft the toe.
+5. **Rehang** the 64 live ankle stitches from the starting ravel cord onto `L32–R32`, pull out the ravel cord, knit the **Leg** (`52` rows at T6) and **Cuff** (`26` rows at T3), hang the first T3 row's loops onto the needles to fold the hem, knit 1 loose row (T10) and bind off with the latch tool. Finish with the same side seam.
+
+---
+
+## 7. Optional: KR-850 real 1×1 rib cuff
 Only if you want a stretchier cuff: set the ribber to 1×1 (half pitch **P**), cast on 32 + 32 needles, knit about 30 rows at T3/T3, then transfer the ribber stitches up to the main bed and continue the leg single bed. Everything else stays the same. See `brother_ribber_techniques.pdf` (circular/finished-edge cast-on, Book p. 75).
 
 ---
