@@ -1,6 +1,6 @@
 ---
 name: garment-shaping-calc
-description: Calculates machine-knitting gauge metrics and Brother KH-930 / KR-850 row-by-row garment shaping schedules (sleeves, waist/hip tapers, raglan/V-neck slopes, short-row shoulders, curved armholes/necklines). Use whenever converting swatch gauge and measurements into Brother needle counts and row-counter schedules.
+description: Calculates machine-knitting gauge metrics and Brother KH-930 / KR-850 row-by-row garment shaping schedules (sleeves, waist/hip tapers, raglan/V-neck slopes, short-row shoulders, curved armholes/necklines) plus complete simple flat single-bed sock patterns (short-row heel/toe, EUR sizes). Use whenever converting swatch gauge and measurements into Brother needle counts and row-counter schedules, or when the user wants to knit socks on the KH-930.
 ---
 
 # Brother KH-930 + KR-850 Garment Gauge & Shaping Calculator
@@ -46,6 +46,23 @@ python3 tools/garment_shaping.py curve \
   --width-cm 5 --height-cm 6 --start-row 120
 ```
 Outputs a smooth stepped bind-off / holding / single-decrease schedule every 2 rows for one side of an armhole or round neck.
+
+### 5. Simple flat socks (single bed, no ribber)
+```bash
+python3 tools/garment_shaping.py sock --stitches 32 --rows 44 --eu-size 39-40 \
+  [--foot-length-cm 25 --foot-circ-cm 23] [--ease 13] [--leg-cm 15] [--cuff-cm 3] \
+  [--heel-side left|right] [--markdown | --json]
+```
+Prints N, heel/toe hold counts, the section row counts and the full cumulative RC schedule (cast-on → mock-rib hem → leg → short-row heel → foot → short-row toe → waste yarn → graft → seam).
+
+**Construction conventions (keep CLI, web app and pattern consistent):**
+- N = foot circumference × (1 − ease) × sts/cm, rounded to a **multiple of 4**. Heel and toe are worked on **one half (N/2)** while the instep half waits in **E** (holding cam lever H).
+- Hold k = round(N/2 ÷ 3) needles per side (centre ≥ 4), using the 1/3 – 1/3 – 1/3 rule from the Fashion Knit Course (Book pp. 138–141 / PDF pp. 161–164). Narrow by 1 needle opposite the carriage every row; widen with **"2 down, 1 up"** (no holes). Heel rows = toe rows = 4k.
+- All plain sections use even row counts so the carriage is always on the **right** at each section start.
+- Foot rows = even((foot length × 0.96 − cup depth × 1.5) × rows/cm), where cup depth = 2k ÷ rows/cm.
+- EUR size table (foot length / ball circumference, cm): 35-36 22.5/20.5 · 37-38 24/21.5 · 39-40 25/23 · 41-42 26.5/24 · 43-44 28/25 · 45-46 29.5/26.
+- The logic is mirrored 1:1 in the web app's `sock.js` (`SockPlan.compute`); change both together.
+- Full printable pattern with tables, troubleshooting, an optional KR-850 cuff and the book's "open" method appendix: [`references/simple-sock-kh930.md`](references/simple-sock-kh930.md).
 
 ## Presentation Tips
 
