@@ -358,8 +358,8 @@ def format_sock_step(s: Dict, plan: Dict) -> str:
         return f"Bring {s['needle']} ({s['edge']} edge, opposite carriage) to E, knit 1 row"
     if kind == "return":
         if s.get("partner"):
-            return (f"Push {s['needle']} + {s['partner']} to D, put {s['partner']} back to E "
-                    f"(2 down, 1 up), knit 1 row")
+            return (f"Push {s['needle']} + {s['partner']} to D, knit 1 row, "
+                    f"put {s['partner']} back to E (2 down, 1 up)")
         return f"Push {s['needle']} to D, knit 1 row"
     if kind == "waste":
         return (f"Push instep needles to D, cam lever N; knit {s['rows']} rows waste yarn on all "

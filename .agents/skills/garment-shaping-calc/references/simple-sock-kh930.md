@@ -70,7 +70,7 @@ All numbers below are for the **example gauge 32 sts × 44 rows / 10 cm** (4-ply
 | Leg | 026 | Knit **52 rows**. | 64 |
 | Heel | 078 | Holding cam lever **H**. Push the instep needles **R1–R32 to E**. Hang claw weights on the heel half. | 32 |
 | Heel ▼ | 078–099 | **Narrowing:** before each row, bring **1 needle on the side opposite the carriage to E**, then knit 1 row (table A). | 32 → 10 |
-| Heel ▲ | 100–121 | **Widening, "2 down, 1 up":** before each row, push the **2 innermost held needles** on the side opposite the carriage back to D, then put the **outer one back to E**; knit 1 row (table B). This wraps the stitch, so no holes form. | 10 → 32 |
+| Heel ▲ | 100–121 | **Widening, "2 down, 1 up":** before each row, push the **2 innermost held needles** on the side opposite the carriage back to D, **knit 1 row**, then put the **outer one back to E** (table B). Knitting it first wraps the stitch automatically, so no holes form. | 10 → 32 |
 | Foot | 122 | Push instep needles **R1–R32 from E back to B**. | 64 |
 | Foot | 122 | Knit **72 rows**. | 64 |
 | Toe | 194 | Instep needles **R1–R32 to E** again (cam lever still H). | 32 |
@@ -96,7 +96,7 @@ All numbers below are for the **example gauge 32 sts × 44 rows / 10 cm** (4-ply
 | 11 | 98 | L22 | 99 | L11 | **10** (L21–L12) |
 
 ### Table B — widening "2 down, 1 up" (heel RC 100–121, toe RC 216–237)
-The needle in brackets is the one pushed down with it and then **put back to E**.
+The needle in brackets is pushed to D with it, knitted on that row, and then **put back to E**.
 
 | Pair | RC (carriage R) | Back to work (re-hold) | RC (carriage L) | Back to work (re-hold) | In work |
 |---:|---:|---|---:|---|---:|
