@@ -38,14 +38,15 @@ def rectify_major_grid(
     gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY).astype(np.float32)
 
     # Coarse-to-fine rotation search maximizing 65th-percentile profile sharpness
-    y_pad = min(50, H // 10)
-    x_pad = min(100, W // 10)
+    y_pad = max(0, min(50, H // 10, (H - 1) // 2))
+    x_pad = max(0, min(100, W // 10, (W - 1) // 2))
     best_ang, best_score = 0.0, -1.0
     for ang in np.linspace(-1.2, 1.2, 49):
         M = cv2.getRotationMatrix2D((W / 2, H / 2), float(ang), 1.0)
         rot = cv2.warpAffine(gray, M, (W, H), borderValue=255)
-        hp = np.percentile(rot[y_pad : H - y_pad, x_pad : W - x_pad], 65, axis=1)
-        vp = np.percentile(rot[x_pad : H - x_pad, y_pad : W - y_pad], 65, axis=0)
+        roi = rot[y_pad : H - y_pad, x_pad : W - x_pad]
+        hp = np.percentile(roi, 65, axis=1)
+        vp = np.percentile(roi, 65, axis=0)
         score = float(hp.std() + vp.std())
         if score > best_score:
             best_score, best_ang = score, float(ang)
@@ -53,8 +54,9 @@ def rectify_major_grid(
     for ang in np.linspace(best_ang - 0.1, best_ang + 0.1, 21):
         M = cv2.getRotationMatrix2D((W / 2, H / 2), float(ang), 1.0)
         rot = cv2.warpAffine(gray, M, (W, H), borderValue=255)
-        hp = np.percentile(rot[y_pad : H - y_pad, x_pad : W - x_pad], 65, axis=1)
-        vp = np.percentile(rot[x_pad : H - x_pad, y_pad : W - y_pad], 65, axis=0)
+        roi = rot[y_pad : H - y_pad, x_pad : W - x_pad]
+        hp = np.percentile(roi, 65, axis=1)
+        vp = np.percentile(roi, 65, axis=0)
         score = float(hp.std() + vp.std())
         if score > best_score:
             best_score, best_ang = score, float(ang)
@@ -69,21 +71,25 @@ def rectify_major_grid(
     vp = np.percentile(rot_g[y_pad : H - y_pad, :], 65, axis=0)
 
     def find_grid_span(prof: np.ndarray, n_cells: int, expected_pitch: float) -> tuple[float, float]:
-        margin_lim = min(90, len(prof) // 6)
+        n_len = len(prof)
+        margin_lim = min(90, max(2, n_len // 6), max(1, n_len - 1))
+        start_lo = min(5, max(1, margin_lim - 1))
         mins_s = [
             i
-            for i in range(5, margin_lim)
+            for i in range(start_lo, margin_lim)
             if prof[i] <= prof[i - 1] and prof[i] <= prof[i + 1] and prof[i] < 230
         ]
         mins_e = [
             i
-            for i in range(len(prof) - margin_lim, len(prof) - 5)
+            for i in range(n_len - margin_lim, n_len - start_lo)
             if prof[i] <= prof[i - 1] and prof[i] <= prof[i + 1] and prof[i] < 230
         ]
         if not mins_s:
-            mins_s = list(range(10, margin_lim, 2))
+            fb_lo = min(10, max(1, margin_lim - 1))
+            mins_s = list(range(fb_lo, margin_lim, 2)) or [0]
         if not mins_e:
-            mins_e = list(range(len(prof) - margin_lim, len(prof) - 10, 2))
+            fb_lo = min(10, max(1, margin_lim - 1))
+            mins_e = list(range(n_len - margin_lim, n_len - fb_lo, 2)) or [max(0, n_len - 1)]
 
         best_val = 1e18
         best_sp = (float(mins_s[0]), float(mins_e[-1]))
@@ -94,7 +100,7 @@ def rectify_major_grid(
                 if not (expected_pitch - pitch_tol <= pitch <= expected_pitch + pitch_tol):
                     continue
                 xs = np.linspace(s, e, n_cells + 1)
-                xi = np.round(xs).astype(int)
+                xi = np.clip(np.round(xs).astype(int), 0, n_len - 1)
                 val = float(prof[xi].mean())
                 if major_step > 0 and n_cells >= major_step:
                     val += 1.5 * float(prof[xi[::major_step]].mean())
@@ -106,7 +112,7 @@ def rectify_major_grid(
         for s in np.linspace(s0 - 1.5, s0 + 1.5, 31):
             for e in np.linspace(e0 - 1.5, e0 + 1.5, 31):
                 xs = np.linspace(s, e, n_cells + 1)
-                xi = np.clip(np.round(xs).astype(int), 0, len(prof) - 1)
+                xi = np.clip(np.round(xs).astype(int), 0, n_len - 1)
                 val = float(prof[xi].mean())
                 if major_step > 0 and n_cells >= major_step:
                     val += 1.5 * float(prof[xi[::major_step]].mean())
@@ -115,8 +121,10 @@ def rectify_major_grid(
                     best_sp = (float(s), float(e))
         return best_sp
 
-    x0, x1 = find_grid_span(vp, cols, (W - 70) / float(cols))
-    y0, y1 = find_grid_span(hp, rows, (H - 70) / float(rows))
+    x_margin_est = min(70, W // 4)
+    y_margin_est = min(70, H // 4)
+    x0, x1 = find_grid_span(vp, cols, max(1.0, (W - x_margin_est) / float(cols)))
+    y0, y1 = find_grid_span(hp, rows, max(1.0, (H - y_margin_est) / float(rows)))
 
     src_pts = np.float32([[x0, y0], [x1, y0], [x1, y1], [x0, y1]])
     dst_pts = np.float32([[0, 0], [cols * 10, 0], [cols * 10, rows * 10], [0, rows * 10]])

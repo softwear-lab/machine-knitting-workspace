@@ -25,20 +25,20 @@ APP_ROOT = Path("/home/antigravity/softwear-lab/bitmap-alphabet-chart")
 
 
 def update_index_html(index_path: Path, preset_id: str, label: str, card_meta: str) -> None:
-    text = index_path.read_text()
+    text = index_path.read_text(encoding="utf-8")
     if f'data-font="{preset_id}"' in text:
         print(f"[index.html] Preset {preset_id} already present, skipping card insert.")
         return
     card = (
         f'              <button type="button" class="font-card" data-font="{preset_id}" aria-pressed="false">\n'
-        f'                <span class="font-card-name">{html.escape(label)}</span>\n'
-        f'                <span class="font-card-meta">{html.escape(card_meta)}</span>\n'
+        f'                <span class="font-card-name">{html.escape(label, quote=False)}</span>\n'
+        f'                <span class="font-card-meta">{html.escape(card_meta, quote=False)}</span>\n'
         f'              </button>\n'
     )
     anchor = '            </div>\n\n            <div class="align-row">'
     if anchor not in text:
         raise RuntimeError("Could not locate font-selector closing anchor in index.html")
-    index_path.write_text(text.replace(anchor, card + anchor, 1))
+    index_path.write_text(text.replace(anchor, card + anchor, 1), encoding="utf-8")
 
 
 def update_readme(
@@ -51,7 +51,7 @@ def update_readme(
     table_metrics: str,
     readme_blurb: str,
 ) -> None:
-    text = readme_path.read_text()
+    text = readme_path.read_text(encoding="utf-8")
     # Update total font count in Features line
     text = re.sub(
         r"-\s+\*\*\d+\s+bit-exact built-in bitmap fonts\*\*",
@@ -59,28 +59,28 @@ def update_readme(
         text,
         count=1,
     )
-    # Add table row if not present
+    # Add table row if not present (keep Built-in Bitmap Fonts table contiguous)
     if f"| `{preset_id}` |" not in text:
         row = f"| `{preset_id}` | **{label}** | {table_chars} | {table_pl} | {table_metrics} |\n"
-        anchor = "\n### Script Italic 11"
-        if anchor not in text:
+        m = re.search(r"\r?\n(?:[ \t]*\r?\n)*(?=### Script Italic 11)", text)
+        if m is None:
             raise RuntimeError("Could not locate Built-in Bitmap Fonts table end in README.md")
-        text = text.replace(anchor, "\n" + row + "\n### Script Italic 11", 1)
+        text = text[: m.start()] + "\n" + row + "\n" + text[m.end() :]
 
-    # Add specimen section if not present
+    # Add specimen section if not present (deduplicate by preset ID)
     sec_hdr = f"### {label} (`{preset_id}`)"
-    if sec_hdr not in text:
+    if not re.search(rf"^### [^\n]*\(`{re.escape(preset_id)}`\)", text, re.M):
         section = (
-            f"\n{sec_hdr}\n"
+            f"{sec_hdr}\n"
             f"{readme_blurb}\n\n"
-            f"![{label} specimen](previews/{preset_id}.png)\n"
+            f"![{label} specimen](previews/{preset_id}.png)"
         )
-        src_anchor = "\n## Font Sources & License"
-        if src_anchor not in text:
+        m_src = re.search(r"\r?\n(?:[ \t]*\r?\n)*(?=## Font Sources & License)", text)
+        if m_src is None:
             raise RuntimeError("Could not locate Font Sources & License section in README.md")
-        text = text.replace(src_anchor, section + src_anchor, 1)
+        text = text[: m_src.start()] + "\n\n" + section + "\n\n" + text[m_src.end() :]
 
-    readme_path.write_text(text)
+    readme_path.write_text(text, encoding="utf-8")
 
 
 def main() -> None:
@@ -111,14 +111,16 @@ def main() -> None:
     w, h = im.size
 
     # 2. Merge _meta + inclusive glyph boxes
-    meta = json.loads(args.meta_json.read_text())
+    meta = json.loads(args.meta_json.read_text(encoding="utf-8"))
     meta["name"] = args.preset_id
     meta["sheet_size"] = [w, h]
-    raw_boxes = json.loads(args.boxes.read_text())
+    raw_boxes = json.loads(args.boxes.read_text(encoding="utf-8"))
     raw_boxes.pop("_meta", None)
     full_boxes = {"_meta": meta}
     full_boxes.update(raw_boxes)
-    (ws_font_dir / "glyph_boxes.json").write_text(json.dumps(full_boxes, indent=2) + "\n")
+    (ws_font_dir / "glyph_boxes.json").write_text(
+        json.dumps(full_boxes, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
 
     # 3. Copy preview PNG into both repos
     shutil.copy(args.preview, ws_font_dir / "preview.png")
@@ -129,7 +131,7 @@ def main() -> None:
     glyph_map, _ = bac.build_glyph_map(arr, glyph_boxes_path=ws_font_dir / "glyph_boxes.json")
 
     fonts_js_path = APP_ROOT / "fonts-data.js"
-    raw_js = fonts_js_path.read_text()
+    raw_js = fonts_js_path.read_text(encoding="utf-8")
     marker = "window.BITMAP_FONTS = "
     pos = raw_js.index(marker)
     header = raw_js[:pos]
@@ -152,7 +154,8 @@ def main() -> None:
         "glyphs": glyphs_entry,
     }
     fonts_js_path.write_text(
-        header + marker + json.dumps(fonts_db, ensure_ascii=False, separators=(",", ":")) + ";\n"
+        header + marker + json.dumps(fonts_db, ensure_ascii=False, separators=(",", ":")) + ";\n",
+        encoding="utf-8",
     )
     total_fonts = len(fonts_db)
     print(f"Installed {args.preset_id}: {len(glyphs_entry)} glyphs, total presets = {total_fonts}")
