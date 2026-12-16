@@ -28,13 +28,24 @@ Used with `tools/bitmap_alphabet_chart.py --font <name>` (run `python3 tools/bit
 
 | Font Preset | Character Set | Polish Diacritics | Metrics (`x-height` / `cap` or `ascender` / `descender`) |
 | --- | --- | --- | --- |
-| `crossbar-lower-11` | `a–z` (26 lowercase; auto-lowercases uppercase input) | `ą ć ę ł ń ó ś ź ż` (9) | `7` / `11` (`12` looped `l`) / `6` rows |
-| `script-italic-11` | `a–z`, `A–Z`, `0–9` (62 glyphs) | `ą ć ę ł ń ó ś ź ż` & `Ą Ć Ę Ł Ń Ó Ś Ź Ż` (18) | `6` / `11` / `5` rows (`7`-row digits) |
 | `priscilla-script-lower-7` | `a–z`, `.` (27 lowercase; *Priscilla* p. 30) | `ą ć ę ł ń ó ś ź ż` (9) | `4` / `7` / `4` rows |
 | `priscilla-block-lower-7` | `a–z`, `.` (27 lowercase; *Priscilla* p. 30) | `ą ć ę ł ń ó ś ź ż` (9) | `5` / `7` / `3` rows |
 | `priscilla-simple-caps-7` | `A–Z`, `.` (27 uppercase; *Priscilla* p. 31) | `Ą Ć Ę Ł Ń Ó Ś Ź Ż` (9) | `7`-row cap height |
 | `priscilla-block-caps-8` | `A–Z`, `.` (27 uppercase; *Priscilla* p. 31) | `Ą Ć Ę Ł Ń Ó Ś Ź Ż` (9) | `8`-row cap height |
 | `priscilla-eleven-mesh-11` | `A–Z` (26 uppercase; *Priscilla* p. 32 Towels) | `Ą Ć Ę Ł Ń Ó Ś Ź Ż` (9) | `11`-row cap height |
+| `brooks-numerals-6` | `0–9` (10 digits; *Brooks* 1910, Plate 1) | — | `6`-row digit height |
+| `brooks-floral-caps-10` | `A–Z` (26 uppercase; *Brooks* 1910, Plate 4) | — | `10`-row cap height |
+| `dmc-couture-caps-7` | `A–Z`, `0–9` (36 glyphs; *DMC Couture* p. 15) | `Ą Ć Ę Ł Ń Ó Ś Ź Ż` (9) | `7`-row cap & digit height |
+| `dillmont-script-caps-26` | `A–Z`, `&` (27 glyphs; *Dillmont* Tafeln 2–3) | — | `26`-row cap height |
+| `dillmont-baroque-caps-28` | `A–Z` (26 uppercase; *Dillmont* Tafeln 4–5) | — | `28`-row cap · `3`-row desc |
+| `dillmont-rococo-caps-35` | `A–Z` (26 uppercase; *Dillmont* Tafeln 6–8) | — | `35`-row cap height |
+| `dillmont-holbein-caps-7` | `A–Z`, `Æ`, `0–9`, `.` (38 glyphs; *Dillmont* Tafel 10) | `Ą Ć Ę Ł Ń Ó Ś Ź Ż` (9) | `7`-row cap & digit height |
+| `dillmont-gothic-lower-7` | `a–z`, `0–9`, `.` (37 glyphs; *Dillmont* Tafel 10) | `ą ć ę ł ń ó ś ź ż` (9) | `7–8` / `10–12` / `3–6` rows |
+| `dillmont-gothic-caps-10` | `A–Z`, `.` (27 glyphs; *Dillmont* Tafel 10) | `Ą Ć Ę Ł Ń Ó Ś Ź Ż` (9) | `9–10`-row cap · `3–5`-row desc |
+
+<!-- Temporarily commented out: non-public-domain fonts
+| `crossbar-lower-11` | `a–z` (26 lowercase; auto-lowercases uppercase input) | `ą ć ę ł ń ó ś ź ż` (9) | `7` / `11` (`12` looped `l`) / `6` rows |
+| `script-italic-11` | `a–z`, `A–Z`, `0–9` (62 glyphs) | `ą ć ę ł ń ó ś ź ż` & `Ą Ć Ę Ł Ń Ó Ś Ź Ż` (18) | `6` / `11` / `5` rows (`7`-row digits) |
 
 #### `crossbar-lower-11`
 Decorative lowercase pixel alphabet with 3-pixel horizontal stroke crossbars, looped ascenders/descenders, and Polish diacritics:
@@ -55,6 +66,7 @@ Ornate italic script alphabet with uppercase, lowercase, digits, and full upperc
 python3 tools/bitmap_alphabet_chart.py compose \
   --font script-italic-11 --text "Zażółć gęślą jaźń 1984" --out-dir out/ --ascii
 ```
+-->
 
 #### `priscilla-script-lower-7`
 [*Priscilla Juniors' Cross Stitch Book*](https://archive.org/details/PriscillaJuniorsCrossStitchBook) (1914, p. 30) **Small Script Alphabet** — slanted lowercase italic script (`a–z`, `.`) with 9 matching lowercase Polish diacritics:
@@ -106,9 +118,102 @@ python3 tools/bitmap_alphabet_chart.py compose \
   --font priscilla-eleven-mesh-11 --text "ZAŻÓŁĆ GĘŚLĄ JAŹŃ" --out-dir out/ --ascii
 ```
 
+#### `brooks-numerals-6`
+*Patterns for Cross Stitch, 1913* — Plate 1 (`COPYRIGHT 1910`, Jenny Brooks Co., Salem, Mass.; Museum of Fine Arts, Boston copy) — crisp 6-row cross-stitch numerals (`1–9, 0`):
+
+![brooks-numerals-6 font specimen](tools/fonts/brooks-numerals-6/preview.png)
+
+```bash
+python3 tools/bitmap_alphabet_chart.py compose \
+  --font brooks-numerals-6 --text "1910 2026" --out-dir out/ --ascii
+```
+
+#### `brooks-floral-caps-10`
+*Patterns for Cross Stitch, 1913* — Plate 4 (`COPYRIGHT 1910`, Jenny Brooks Co., Salem, Mass.; Museum of Fine Arts, Boston copy) — 10-row uppercase cross-stitch capitals (`A–Z`) with centered rosette flourishes:
+
+![brooks-floral-caps-10 font specimen](tools/fonts/brooks-floral-caps-10/preview.png)
+
+```bash
+python3 tools/bitmap_alphabet_chart.py compose \
+  --font brooks-floral-caps-10 --text "SOFTWEAR" --out-dir out/ --ascii
+```
+
+#### `dmc-couture-caps-7`
+[*L'ABC de la Couture*](https://archive.org/details/abc-de-la-couture) (*Bibliothèque D·M·C*, Éditions Th. de Dillmont, Mulhouse, France; printing `1034`, p. 15) — crisp 7-row French linen-marking capitals & numerals (`A–Z`, `0–9`, plus 9 uppercase Polish diacritics):
+
+![dmc-couture-caps-7 font specimen](tools/fonts/dmc-couture-caps-7/preview.png)
+
+```bash
+python3 tools/bitmap_alphabet_chart.py compose \
+  --font dmc-couture-caps-7 --text "ZAŻÓŁĆ 1935" --out-dir out/ --ascii
+```
+
+#### `dillmont-script-caps-26`
+[*Alphabete für die Stickerin*](https://archive.org/details/alphabetefrdiest00dill) (*Bibliothek D·M·C*, Thérèse de Dillmont, Mulhouse, ca. 1900, `Tafeln 2–3`, pp. 6–7; Smithsonian Libraries copy) — ornate 26-row calligraphic cross-stitch script capitals (`A–Z`, `&`):
+
+![dillmont-script-caps-26 font specimen](tools/fonts/dillmont-script-caps-26/preview.png)
+
+```bash
+python3 tools/bitmap_alphabet_chart.py compose \
+  --font dillmont-script-caps-26 --text "A & B" --out-dir out/ --ascii
+```
+
+#### `dillmont-baroque-caps-28`
+[*Alphabete für die Stickerin*](https://archive.org/details/alphabetefrdiest00dill) (*Bibliothek D·M·C*, Thérèse de Dillmont, Mulhouse, ca. 1900, `Tafeln 4–5`, pp. 8–9; Smithsonian Libraries copy) — bold 28-row scrolled baroque cross-stitch capitals (`A–Z`):
+
+![dillmont-baroque-caps-28 font specimen](tools/fonts/dillmont-baroque-caps-28/preview.png)
+
+```bash
+python3 tools/bitmap_alphabet_chart.py compose \
+  --font dillmont-baroque-caps-28 --text "KNIT" --out-dir out/ --ascii
+```
+
+#### `dillmont-rococo-caps-35`
+[*Alphabete für die Stickerin*](https://archive.org/details/alphabetefrdiest00dill) (*Bibliothek D·M·C*, Thérèse de Dillmont, Mulhouse, ca. 1900, `Tafeln 6–8`, pp. 10–12; Smithsonian Libraries copy) — ornate 35-row Rococo leaf-medallion capitals (`A–Z`, with `J` aliased to `I` and a matching composite `Y`):
+
+![dillmont-rococo-caps-35 font specimen](tools/fonts/dillmont-rococo-caps-35/preview.png)
+
+```bash
+python3 tools/bitmap_alphabet_chart.py compose \
+  --font dillmont-rococo-caps-35 --text "LAB" --out-dir out/ --ascii
+```
+
+#### `dillmont-holbein-caps-7`
+[*Alphabete für die Stickerin*](https://archive.org/details/alphabetefrdiest00dill) (*Bibliothek D·M·C*, Thérèse de Dillmont, Mulhouse, ca. 1900, `Tafel 10`, p. 14; Smithsonian Libraries copy) — 1-stitch-wide 7-row Holbein serif capitals (`A–Z`, `Æ`), matching 7-row cross-stitch numerals (`0–9`, `.`), and 9 uppercase Polish diacritics:
+
+![dillmont-holbein-caps-7 font specimen](tools/fonts/dillmont-holbein-caps-7/preview.png)
+
+```bash
+python3 tools/bitmap_alphabet_chart.py compose \
+  --font dillmont-holbein-caps-7 --text "ZAŻÓŁĆ 1900." --out-dir out/ --ascii
+```
+
+#### `dillmont-gothic-lower-7`
+[*Alphabete für die Stickerin*](https://archive.org/details/alphabetefrdiest00dill) (*Bibliothek D·M·C*, Thérèse de Dillmont, Mulhouse, ca. 1900, `Tafel 10`, p. 14; Smithsonian Libraries copy) — bold cross-stitch Gothic/Blackletter lowercase (`a–z`), numerals (`0–9`, `.`), and 9 lowercase Polish diacritics:
+
+![dillmont-gothic-lower-7 font specimen](tools/fonts/dillmont-gothic-lower-7/preview.png)
+
+```bash
+python3 tools/bitmap_alphabet_chart.py compose \
+  --font dillmont-gothic-lower-7 --text "zażółć gęślą jaźń 1900." --out-dir out/ --ascii
+```
+
+#### `dillmont-gothic-caps-10`
+[*Alphabete für die Stickerin*](https://archive.org/details/alphabetefrdiest00dill) (*Bibliothek D·M·C*, Thérèse de Dillmont, Mulhouse, ca. 1900, `Tafel 10`, p. 14; Smithsonian Libraries copy) — ornate 9–10 row cross-stitch Gothic/Blackletter capitals (`A–Z` with `J` aliased to `I`, `.`, plus 9 uppercase Polish diacritics):
+
+![dillmont-gothic-caps-10 font specimen](tools/fonts/dillmont-gothic-caps-10/preview.png)
+
+```bash
+python3 tools/bitmap_alphabet_chart.py compose \
+  --font dillmont-gothic-caps-10 --text "ZAŻÓŁĆ GĘŚLĄ." --out-dir out/ --ascii
+```
+
 #### Font Sources & License
 - **Priscilla font presets (`priscilla-*`)**: Digitized from cross-stitch charts on pages 30–32 of [*Priscilla Juniors' Cross Stitch Book*](https://archive.org/details/PriscillaJuniorsCrossStitchBook) (The Priscilla Publishing Company, Boston, 1914), archived on the Internet Archive.
-- **License**: The original 1914 printed cross-stitch charts are in the **Public Domain** (published prior to 1929 in the United States; no known copyright restrictions). The digitized 1-bit bitmap sheets (`sheet.pbm`), glyph bounding-box definitions (`glyph_boxes.json`), specimen previews, and added Polish diacritic composites are dedicated to the public domain under [**CC0 1.0 Universal**](https://creativecommons.org/publicdomain/zero/1.0/).
+- **Brooks font presets (`brooks-numerals-6`, `brooks-floral-caps-10`)**: Digitized from Plates 1 and 4 (`COPYRIGHT 1910`) of *Patterns for Cross Stitch, 1913* (Jenny Brooks Co., Salem, Mass.; Museum of Fine Arts, Boston copy).
+- **DMC Couture 7 (`dmc-couture-caps-7`)**: Digitized from page 15 of [*L'ABC de la Couture*](https://archive.org/details/abc-de-la-couture) (*Bibliothèque D·M·C*, Éditions Th. de Dillmont, Mulhouse, France; printing `1034`). Public Domain in France/EU (expired 2005).
+- **Dillmont font presets (`dillmont-*`)**: Digitized from `Tafeln 2–8, 10` (pp. 6–12, 14) of [*Alphabete für die Stickerin*](https://archive.org/details/alphabetefrdiest00dill) (*Bibliothek D·M·C*, Thérèse de Dillmont, Mulhouse, ca. 1900; Smithsonian Libraries copy, DOI `10.5479/sil.183208.39088003382769`). Public Domain / CC0 1.0 Universal.
+- **License**: Original 1900–1914 printed cross-stitch charts are in the **Public Domain** (pre-1931 / Smithsonian CC0 1.0); *L'ABC de la Couture* is in the **Public Domain in France/EU**. The digitized 1-bit bitmap sheets (`sheet.pbm`), glyph bounding-box definitions (`glyph_boxes.json`), specimen previews, and added Polish diacritic composites are dedicated to the public domain under [**CC0 1.0 Universal**](https://creativecommons.org/publicdomain/zero/1.0/).
 
 ### Environment Setup (`.agents/environment.json`)
 Automatically installs:
@@ -132,7 +237,7 @@ python3 tools/punchcard_chart_scanner.py --image chart.jpg --type filet
 # List built-in bitmap font presets and typeset a word into KH-930 stitch charts
 python3 tools/bitmap_alphabet_chart.py list-fonts
 python3 tools/bitmap_alphabet_chart.py compose \
-  --font crossbar-lower-11 --text "fragile" --out-dir out/ --ascii
+  --font priscilla-script-lower-7 --text "fragile" --out-dir out/ --ascii
 
 # Or typeset from your own 1-bit monochrome alphabet bitmap image
 python3 tools/bitmap_alphabet_chart.py compose \
