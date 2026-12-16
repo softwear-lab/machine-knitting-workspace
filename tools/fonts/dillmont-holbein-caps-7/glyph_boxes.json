@@ -1,0 +1,514 @@
+{
+  "_meta": {
+    "name": "dillmont-holbein-caps-7",
+    "description": "Alphabete f\u00fcr die Stickerin (Bibliothek D\u00b7M\u00b7C, Th. de Dillmont, ca. 1900, Tafel 10) Holbein Serif Capitals & Numerals (A-Z, \u00c6, 0-9, ., plus 9 uppercase Polish diacritics \u0104 \u0106 \u0118 \u0141 \u0143 \u00d3 \u015a \u0179 \u017b): crisp 1-stitch-wide 7-row serif capitals paired with 7-row cross-stitch numerals.",
+    "source_image": "alphabetefrdiest00dill__p014__c01_t10_alpha.png",
+    "cap_height": 7,
+    "digit_height": 7,
+    "descender_depth": 2,
+    "source_publication": "Alphabete f\u00fcr die Stickerin (Bibliothek D\u00b7M\u00b7C, Th\u00e9r\u00e8se de Dillmont, Mulhouse, ca. 1900, Tafel 10, p. 14; Smithsonian Libraries copy, DOI 10.5479/sil.183208.39088003382769)",
+    "source_url": "https://archive.org/details/alphabetefrdiest00dill",
+    "license": "Public Domain / CC0-1.0 (ca. 1900 original, Smithsonian Libraries CC0 1.0; digitized 1-bit bitmap data & Polish diacritics CC0-1.0)",
+    "sheet_size": [
+      218,
+      39
+    ]
+  },
+  "A": {
+    "x0": 4,
+    "y0": 4,
+    "x1": 11,
+    "y1": 10,
+    "baseline": 10
+  },
+  "B": {
+    "x0": 16,
+    "y0": 4,
+    "x1": 21,
+    "y1": 10,
+    "baseline": 10
+  },
+  "C": {
+    "x0": 26,
+    "y0": 4,
+    "x1": 32,
+    "y1": 10,
+    "baseline": 10
+  },
+  "D": {
+    "x0": 37,
+    "y0": 4,
+    "x1": 42,
+    "y1": 10,
+    "baseline": 10
+  },
+  "E": {
+    "x0": 47,
+    "y0": 4,
+    "x1": 52,
+    "y1": 10,
+    "baseline": 10
+  },
+  "F": {
+    "x0": 57,
+    "y0": 4,
+    "x1": 61,
+    "y1": 10,
+    "baseline": 10
+  },
+  "G": {
+    "x0": 66,
+    "y0": 4,
+    "x1": 72,
+    "y1": 10,
+    "baseline": 10
+  },
+  "H": {
+    "x0": 77,
+    "y0": 4,
+    "x1": 82,
+    "y1": 10,
+    "baseline": 10
+  },
+  "I": {
+    "x0": 87,
+    "y0": 4,
+    "x1": 89,
+    "y1": 10,
+    "baseline": 10
+  },
+  "J": {
+    "x0": 94,
+    "y0": 4,
+    "x1": 99,
+    "y1": 10,
+    "baseline": 10
+  },
+  "K": {
+    "x0": 104,
+    "y0": 4,
+    "x1": 109,
+    "y1": 10,
+    "baseline": 10
+  },
+  "L": {
+    "x0": 114,
+    "y0": 4,
+    "x1": 119,
+    "y1": 10,
+    "baseline": 10
+  },
+  "M": {
+    "x0": 124,
+    "y0": 4,
+    "x1": 131,
+    "y1": 10,
+    "baseline": 10
+  },
+  "N": {
+    "x0": 136,
+    "y0": 4,
+    "x1": 143,
+    "y1": 10,
+    "baseline": 10
+  },
+  "O": {
+    "x0": 148,
+    "y0": 4,
+    "x1": 155,
+    "y1": 10,
+    "baseline": 10
+  },
+  "P": {
+    "x0": 160,
+    "y0": 4,
+    "x1": 166,
+    "y1": 10,
+    "baseline": 10
+  },
+  "Q": {
+    "x0": 171,
+    "y0": 4,
+    "x1": 179,
+    "y1": 10,
+    "baseline": 10
+  },
+  "R": {
+    "x0": 184,
+    "y0": 4,
+    "x1": 191,
+    "y1": 10,
+    "baseline": 10
+  },
+  "S": {
+    "x0": 196,
+    "y0": 4,
+    "x1": 202,
+    "y1": 10,
+    "baseline": 10
+  },
+  "T": {
+    "x0": 207,
+    "y0": 4,
+    "x1": 213,
+    "y1": 10,
+    "baseline": 10
+  },
+  "U": {
+    "x0": 4,
+    "y0": 15,
+    "x1": 12,
+    "y1": 21,
+    "baseline": 21
+  },
+  "V": {
+    "x0": 17,
+    "y0": 15,
+    "x1": 25,
+    "y1": 21,
+    "baseline": 21
+  },
+  "W": {
+    "x0": 30,
+    "y0": 15,
+    "x1": 42,
+    "y1": 21,
+    "baseline": 21
+  },
+  "X": {
+    "x0": 47,
+    "y0": 15,
+    "x1": 55,
+    "y1": 21,
+    "baseline": 21
+  },
+  "Y": {
+    "x0": 60,
+    "y0": 15,
+    "x1": 67,
+    "y1": 21,
+    "baseline": 21
+  },
+  "Z": {
+    "x0": 72,
+    "y0": 15,
+    "x1": 79,
+    "y1": 21,
+    "baseline": 21
+  },
+  "\u00c6": {
+    "x0": 84,
+    "y0": 15,
+    "x1": 95,
+    "y1": 21,
+    "baseline": 21
+  },
+  "0": {
+    "x0": 95,
+    "y0": 26,
+    "x1": 100,
+    "y1": 32,
+    "baseline": 32
+  },
+  "1": {
+    "x0": 4,
+    "y0": 26,
+    "x1": 8,
+    "y1": 32,
+    "baseline": 32
+  },
+  "2": {
+    "x0": 13,
+    "y0": 26,
+    "x1": 17,
+    "y1": 32,
+    "baseline": 32
+  },
+  "3": {
+    "x0": 22,
+    "y0": 26,
+    "x1": 27,
+    "y1": 32,
+    "baseline": 32
+  },
+  "4": {
+    "x0": 32,
+    "y0": 26,
+    "x1": 38,
+    "y1": 32,
+    "baseline": 32
+  },
+  "5": {
+    "x0": 43,
+    "y0": 26,
+    "x1": 48,
+    "y1": 32,
+    "baseline": 32
+  },
+  "6": {
+    "x0": 53,
+    "y0": 26,
+    "x1": 58,
+    "y1": 32,
+    "baseline": 32
+  },
+  "7": {
+    "x0": 63,
+    "y0": 26,
+    "x1": 69,
+    "y1": 32,
+    "baseline": 32
+  },
+  "8": {
+    "x0": 74,
+    "y0": 26,
+    "x1": 79,
+    "y1": 32,
+    "baseline": 32
+  },
+  "9": {
+    "x0": 84,
+    "y0": 26,
+    "x1": 90,
+    "y1": 34,
+    "baseline": 32
+  },
+  ".": {
+    "x0": 105,
+    "y0": 26,
+    "x1": 105,
+    "y1": 26,
+    "baseline": 26
+  },
+  "_composites": {
+    "\u0104": {
+      "base": "A",
+      "overlays": [
+        {
+          "dx": 6,
+          "y_rel": 1,
+          "src_pixel": [
+            10,
+            4
+          ]
+        },
+        {
+          "dx": 5,
+          "y_rel": 2,
+          "src_pixel": [
+            10,
+            4
+          ]
+        },
+        {
+          "dx": 6,
+          "y_rel": 2,
+          "src_pixel": [
+            10,
+            4
+          ]
+        },
+        {
+          "dx": 7,
+          "y_rel": 2,
+          "src_pixel": [
+            10,
+            4
+          ]
+        }
+      ]
+    },
+    "\u0106": {
+      "base": "C",
+      "overlays": [
+        {
+          "dx": 3,
+          "y_rel": -8,
+          "src_pixel": [
+            10,
+            4
+          ]
+        },
+        {
+          "dx": 4,
+          "y_rel": -9,
+          "src_pixel": [
+            10,
+            4
+          ]
+        }
+      ]
+    },
+    "\u0118": {
+      "base": "E",
+      "overlays": [
+        {
+          "dx": 4,
+          "y_rel": 1,
+          "src_pixel": [
+            10,
+            4
+          ]
+        },
+        {
+          "dx": 3,
+          "y_rel": 2,
+          "src_pixel": [
+            10,
+            4
+          ]
+        },
+        {
+          "dx": 4,
+          "y_rel": 2,
+          "src_pixel": [
+            10,
+            4
+          ]
+        },
+        {
+          "dx": 5,
+          "y_rel": 2,
+          "src_pixel": [
+            10,
+            4
+          ]
+        }
+      ]
+    },
+    "\u0141": {
+      "base": "L",
+      "overlays": [
+        {
+          "dx": 0,
+          "y_rel": -2,
+          "src_pixel": [
+            10,
+            4
+          ]
+        },
+        {
+          "dx": 1,
+          "y_rel": -3,
+          "src_pixel": [
+            10,
+            4
+          ]
+        },
+        {
+          "dx": 2,
+          "y_rel": -4,
+          "src_pixel": [
+            10,
+            4
+          ]
+        },
+        {
+          "dx": 3,
+          "y_rel": -5,
+          "src_pixel": [
+            10,
+            4
+          ]
+        }
+      ]
+    },
+    "\u0143": {
+      "base": "N",
+      "overlays": [
+        {
+          "dx": 3,
+          "y_rel": -8,
+          "src_pixel": [
+            10,
+            4
+          ]
+        },
+        {
+          "dx": 4,
+          "y_rel": -9,
+          "src_pixel": [
+            10,
+            4
+          ]
+        }
+      ]
+    },
+    "\u00d3": {
+      "base": "O",
+      "overlays": [
+        {
+          "dx": 3,
+          "y_rel": -8,
+          "src_pixel": [
+            10,
+            4
+          ]
+        },
+        {
+          "dx": 4,
+          "y_rel": -9,
+          "src_pixel": [
+            10,
+            4
+          ]
+        }
+      ]
+    },
+    "\u015a": {
+      "base": "S",
+      "overlays": [
+        {
+          "dx": 3,
+          "y_rel": -8,
+          "src_pixel": [
+            10,
+            4
+          ]
+        },
+        {
+          "dx": 4,
+          "y_rel": -9,
+          "src_pixel": [
+            10,
+            4
+          ]
+        }
+      ]
+    },
+    "\u0179": {
+      "base": "Z",
+      "overlays": [
+        {
+          "dx": 3,
+          "y_rel": -8,
+          "src_pixel": [
+            10,
+            4
+          ]
+        },
+        {
+          "dx": 4,
+          "y_rel": -9,
+          "src_pixel": [
+            10,
+            4
+          ]
+        }
+      ]
+    },
+    "\u017b": {
+      "base": "Z",
+      "overlays": [
+        {
+          "dx": 4,
+          "y_rel": -8,
+          "src_pixel": [
+            10,
+            4
+          ]
+        }
+      ]
+    }
+  }
+}

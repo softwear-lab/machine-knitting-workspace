@@ -1,0 +1,588 @@
+{
+  "_meta": {
+    "name": "dillmont-gothic-caps-10",
+    "description": "Alphabete f\u00fcr die Stickerin (Bibliothek D\u00b7M\u00b7C, Th. de Dillmont, ca. 1900, Tafel 10) Gothic Blackletter Capitals (A-Z with J aliased to I, ., plus 9 uppercase Polish diacritics \u0104 \u0106 \u0118 \u0141 \u0143 \u00d3 \u015a \u0179 \u017b): 9-10 row ornate blackletter capitals.",
+    "source_image": "alphabetefrdiest00dill__p014__c01_t10_alpha.png",
+    "cap_height": 10,
+    "descender_depth": 5,
+    "source_publication": "Alphabete f\u00fcr die Stickerin (Bibliothek D\u00b7M\u00b7C, Th\u00e9r\u00e8se de Dillmont, Mulhouse, ca. 1900, Tafel 10, p. 14; Smithsonian Libraries copy, DOI 10.5479/sil.183208.39088003382769)",
+    "source_url": "https://archive.org/details/alphabetefrdiest00dill",
+    "license": "Public Domain / CC0-1.0 (ca. 1900 original, Smithsonian Libraries CC0 1.0; digitized 1-bit bitmap data & Polish diacritics CC0-1.0)",
+    "sheet_size": [
+      185,
+      39
+    ]
+  },
+  "A": {
+    "x0": 4,
+    "y0": 4,
+    "x1": 16,
+    "y1": 12,
+    "baseline": 12
+  },
+  "B": {
+    "x0": 21,
+    "y0": 4,
+    "x1": 31,
+    "y1": 12,
+    "baseline": 12
+  },
+  "C": {
+    "x0": 36,
+    "y0": 4,
+    "x1": 44,
+    "y1": 12,
+    "baseline": 12
+  },
+  "D": {
+    "x0": 49,
+    "y0": 4,
+    "x1": 57,
+    "y1": 12,
+    "baseline": 12
+  },
+  "E": {
+    "x0": 62,
+    "y0": 4,
+    "x1": 69,
+    "y1": 12,
+    "baseline": 12
+  },
+  "F": {
+    "x0": 74,
+    "y0": 4,
+    "x1": 85,
+    "y1": 12,
+    "baseline": 12
+  },
+  "G": {
+    "x0": 90,
+    "y0": 4,
+    "x1": 97,
+    "y1": 13,
+    "baseline": 12
+  },
+  "H": {
+    "x0": 102,
+    "y0": 4,
+    "x1": 110,
+    "y1": 16,
+    "baseline": 12
+  },
+  "I": {
+    "x0": 115,
+    "y0": 4,
+    "x1": 122,
+    "y1": 13,
+    "baseline": 12
+  },
+  "J": {
+    "x0": 115,
+    "y0": 4,
+    "x1": 122,
+    "y1": 13,
+    "baseline": 12
+  },
+  "K": {
+    "x0": 127,
+    "y0": 4,
+    "x1": 136,
+    "y1": 13,
+    "baseline": 12
+  },
+  "L": {
+    "x0": 141,
+    "y0": 4,
+    "x1": 149,
+    "y1": 13,
+    "baseline": 12
+  },
+  "M": {
+    "x0": 154,
+    "y0": 4,
+    "x1": 166,
+    "y1": 13,
+    "baseline": 12
+  },
+  "N": {
+    "x0": 171,
+    "y0": 4,
+    "x1": 180,
+    "y1": 13,
+    "baseline": 12
+  },
+  "O": {
+    "x0": 4,
+    "y0": 21,
+    "x1": 12,
+    "y1": 29,
+    "baseline": 29
+  },
+  "P": {
+    "x0": 17,
+    "y0": 21,
+    "x1": 25,
+    "y1": 33,
+    "baseline": 29
+  },
+  "Q": {
+    "x0": 30,
+    "y0": 21,
+    "x1": 39,
+    "y1": 29,
+    "baseline": 29
+  },
+  "R": {
+    "x0": 44,
+    "y0": 21,
+    "x1": 53,
+    "y1": 30,
+    "baseline": 29
+  },
+  "S": {
+    "x0": 58,
+    "y0": 21,
+    "x1": 65,
+    "y1": 30,
+    "baseline": 29
+  },
+  "T": {
+    "x0": 70,
+    "y0": 21,
+    "x1": 79,
+    "y1": 30,
+    "baseline": 29
+  },
+  "U": {
+    "x0": 84,
+    "y0": 21,
+    "x1": 93,
+    "y1": 30,
+    "baseline": 29
+  },
+  "V": {
+    "x0": 98,
+    "y0": 21,
+    "x1": 106,
+    "y1": 30,
+    "baseline": 29
+  },
+  "W": {
+    "x0": 111,
+    "y0": 21,
+    "x1": 122,
+    "y1": 30,
+    "baseline": 29
+  },
+  "X": {
+    "x0": 127,
+    "y0": 21,
+    "x1": 135,
+    "y1": 30,
+    "baseline": 29
+  },
+  "Y": {
+    "x0": 140,
+    "y0": 21,
+    "x1": 148,
+    "y1": 34,
+    "baseline": 29
+  },
+  "Z": {
+    "x0": 153,
+    "y0": 21,
+    "x1": 163,
+    "y1": 30,
+    "baseline": 29
+  },
+  ".": {
+    "x0": 168,
+    "y0": 21,
+    "x1": 168,
+    "y1": 22,
+    "baseline": 22
+  },
+  "_composites": {
+    "\u0104": {
+      "base": "A",
+      "overlays": [
+        {
+          "dx": 10,
+          "y_rel": 1,
+          "src_pixel": [
+            7,
+            4
+          ]
+        },
+        {
+          "dx": 9,
+          "y_rel": 2,
+          "src_pixel": [
+            7,
+            4
+          ]
+        },
+        {
+          "dx": 10,
+          "y_rel": 2,
+          "src_pixel": [
+            7,
+            4
+          ]
+        },
+        {
+          "dx": 10,
+          "y_rel": 3,
+          "src_pixel": [
+            7,
+            4
+          ]
+        },
+        {
+          "dx": 11,
+          "y_rel": 3,
+          "src_pixel": [
+            7,
+            4
+          ]
+        }
+      ]
+    },
+    "\u0106": {
+      "base": "C",
+      "overlays": [
+        {
+          "dx": 4,
+          "y_rel": -10,
+          "src_pixel": [
+            7,
+            4
+          ]
+        },
+        {
+          "dx": 5,
+          "y_rel": -10,
+          "src_pixel": [
+            7,
+            4
+          ]
+        },
+        {
+          "dx": 5,
+          "y_rel": -11,
+          "src_pixel": [
+            7,
+            4
+          ]
+        },
+        {
+          "dx": 6,
+          "y_rel": -11,
+          "src_pixel": [
+            7,
+            4
+          ]
+        }
+      ]
+    },
+    "\u0118": {
+      "base": "E",
+      "overlays": [
+        {
+          "dx": 5,
+          "y_rel": 1,
+          "src_pixel": [
+            7,
+            4
+          ]
+        },
+        {
+          "dx": 4,
+          "y_rel": 2,
+          "src_pixel": [
+            7,
+            4
+          ]
+        },
+        {
+          "dx": 5,
+          "y_rel": 2,
+          "src_pixel": [
+            7,
+            4
+          ]
+        },
+        {
+          "dx": 5,
+          "y_rel": 3,
+          "src_pixel": [
+            7,
+            4
+          ]
+        },
+        {
+          "dx": 6,
+          "y_rel": 3,
+          "src_pixel": [
+            7,
+            4
+          ]
+        }
+      ]
+    },
+    "\u0141": {
+      "base": "L",
+      "overlays": [
+        {
+          "dx": 0,
+          "y_rel": -3,
+          "src_pixel": [
+            7,
+            4
+          ]
+        },
+        {
+          "dx": 1,
+          "y_rel": -3,
+          "src_pixel": [
+            7,
+            4
+          ]
+        },
+        {
+          "dx": 1,
+          "y_rel": -4,
+          "src_pixel": [
+            7,
+            4
+          ]
+        },
+        {
+          "dx": 2,
+          "y_rel": -4,
+          "src_pixel": [
+            7,
+            4
+          ]
+        },
+        {
+          "dx": 3,
+          "y_rel": -5,
+          "src_pixel": [
+            7,
+            4
+          ]
+        },
+        {
+          "dx": 4,
+          "y_rel": -5,
+          "src_pixel": [
+            7,
+            4
+          ]
+        },
+        {
+          "dx": 5,
+          "y_rel": -6,
+          "src_pixel": [
+            7,
+            4
+          ]
+        },
+        {
+          "dx": 6,
+          "y_rel": -6,
+          "src_pixel": [
+            7,
+            4
+          ]
+        }
+      ]
+    },
+    "\u0143": {
+      "base": "N",
+      "overlays": [
+        {
+          "dx": 4,
+          "y_rel": -10,
+          "src_pixel": [
+            7,
+            4
+          ]
+        },
+        {
+          "dx": 5,
+          "y_rel": -10,
+          "src_pixel": [
+            7,
+            4
+          ]
+        },
+        {
+          "dx": 5,
+          "y_rel": -11,
+          "src_pixel": [
+            7,
+            4
+          ]
+        },
+        {
+          "dx": 6,
+          "y_rel": -11,
+          "src_pixel": [
+            7,
+            4
+          ]
+        }
+      ]
+    },
+    "\u00d3": {
+      "base": "O",
+      "overlays": [
+        {
+          "dx": 4,
+          "y_rel": -10,
+          "src_pixel": [
+            7,
+            4
+          ]
+        },
+        {
+          "dx": 5,
+          "y_rel": -10,
+          "src_pixel": [
+            7,
+            4
+          ]
+        },
+        {
+          "dx": 5,
+          "y_rel": -11,
+          "src_pixel": [
+            7,
+            4
+          ]
+        },
+        {
+          "dx": 6,
+          "y_rel": -11,
+          "src_pixel": [
+            7,
+            4
+          ]
+        }
+      ]
+    },
+    "\u015a": {
+      "base": "S",
+      "overlays": [
+        {
+          "dx": 3,
+          "y_rel": -10,
+          "src_pixel": [
+            7,
+            4
+          ]
+        },
+        {
+          "dx": 4,
+          "y_rel": -10,
+          "src_pixel": [
+            7,
+            4
+          ]
+        },
+        {
+          "dx": 4,
+          "y_rel": -11,
+          "src_pixel": [
+            7,
+            4
+          ]
+        },
+        {
+          "dx": 5,
+          "y_rel": -11,
+          "src_pixel": [
+            7,
+            4
+          ]
+        }
+      ]
+    },
+    "\u0179": {
+      "base": "Z",
+      "overlays": [
+        {
+          "dx": 4,
+          "y_rel": -10,
+          "src_pixel": [
+            7,
+            4
+          ]
+        },
+        {
+          "dx": 5,
+          "y_rel": -10,
+          "src_pixel": [
+            7,
+            4
+          ]
+        },
+        {
+          "dx": 5,
+          "y_rel": -11,
+          "src_pixel": [
+            7,
+            4
+          ]
+        },
+        {
+          "dx": 6,
+          "y_rel": -11,
+          "src_pixel": [
+            7,
+            4
+          ]
+        }
+      ]
+    },
+    "\u017b": {
+      "base": "Z",
+      "overlays": [
+        {
+          "dx": 4,
+          "y_rel": -10,
+          "src_pixel": [
+            7,
+            4
+          ]
+        },
+        {
+          "dx": 5,
+          "y_rel": -10,
+          "src_pixel": [
+            7,
+            4
+          ]
+        },
+        {
+          "dx": 4,
+          "y_rel": -11,
+          "src_pixel": [
+            7,
+            4
+          ]
+        },
+        {
+          "dx": 5,
+          "y_rel": -11,
+          "src_pixel": [
+            7,
+            4
+          ]
+        }
+      ]
+    }
+  }
+}

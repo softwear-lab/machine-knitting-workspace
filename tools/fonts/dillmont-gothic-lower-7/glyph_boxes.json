@@ -1,0 +1,595 @@
+{
+  "_meta": {
+    "name": "dillmont-gothic-lower-7",
+    "description": "Alphabete f\u00fcr die Stickerin (Bibliothek D\u00b7M\u00b7C, Th. de Dillmont, ca. 1900, Tafel 10) Gothic Blackletter Lowercase & Numerals (a-z, 0-9, ., plus 9 lowercase Polish diacritics \u0105 \u0107 \u0119 \u0142 \u0144 \u00f3 \u015b \u017a \u017c): 7-8 row x-height cross-stitch blackletter.",
+    "source_image": "alphabetefrdiest00dill__p014__c01_t10_alpha.png",
+    "x_height": 7,
+    "ascender_height": 12,
+    "descender_depth": 6,
+    "source_publication": "Alphabete f\u00fcr die Stickerin (Bibliothek D\u00b7M\u00b7C, Th\u00e9r\u00e8se de Dillmont, Mulhouse, ca. 1900, Tafel 10, p. 14; Smithsonian Libraries copy, DOI 10.5479/sil.183208.39088003382769)",
+    "source_url": "https://archive.org/details/alphabetefrdiest00dill",
+    "license": "Public Domain / CC0-1.0 (ca. 1900 original, Smithsonian Libraries CC0 1.0; digitized 1-bit bitmap data & Polish diacritics CC0-1.0)",
+    "sheet_size": [
+      202,
+      41
+    ]
+  },
+  "a": {
+    "x0": 4,
+    "y0": 4,
+    "x1": 10,
+    "y1": 11,
+    "baseline": 11
+  },
+  "b": {
+    "x0": 15,
+    "y0": 4,
+    "x1": 19,
+    "y1": 15,
+    "baseline": 15
+  },
+  "c": {
+    "x0": 24,
+    "y0": 4,
+    "x1": 28,
+    "y1": 11,
+    "baseline": 11
+  },
+  "d": {
+    "x0": 33,
+    "y0": 4,
+    "x1": 38,
+    "y1": 14,
+    "baseline": 14
+  },
+  "e": {
+    "x0": 43,
+    "y0": 4,
+    "x1": 48,
+    "y1": 11,
+    "baseline": 11
+  },
+  "f": {
+    "x0": 53,
+    "y0": 4,
+    "x1": 57,
+    "y1": 14,
+    "baseline": 14
+  },
+  "g": {
+    "x0": 62,
+    "y0": 4,
+    "x1": 68,
+    "y1": 15,
+    "baseline": 11
+  },
+  "h": {
+    "x0": 73,
+    "y0": 4,
+    "x1": 78,
+    "y1": 19,
+    "baseline": 15
+  },
+  "i": {
+    "x0": 83,
+    "y0": 4,
+    "x1": 88,
+    "y1": 14,
+    "baseline": 14
+  },
+  "j": {
+    "x0": 93,
+    "y0": 4,
+    "x1": 97,
+    "y1": 17,
+    "baseline": 14
+  },
+  "k": {
+    "x0": 102,
+    "y0": 4,
+    "x1": 109,
+    "y1": 14,
+    "baseline": 14
+  },
+  "l": {
+    "x0": 114,
+    "y0": 4,
+    "x1": 118,
+    "y1": 15,
+    "baseline": 15
+  },
+  "m": {
+    "x0": 123,
+    "y0": 4,
+    "x1": 134,
+    "y1": 11,
+    "baseline": 11
+  },
+  "n": {
+    "x0": 139,
+    "y0": 4,
+    "x1": 147,
+    "y1": 11,
+    "baseline": 11
+  },
+  "o": {
+    "x0": 152,
+    "y0": 4,
+    "x1": 157,
+    "y1": 11,
+    "baseline": 11
+  },
+  "p": {
+    "x0": 162,
+    "y0": 4,
+    "x1": 167,
+    "y1": 14,
+    "baseline": 11
+  },
+  "q": {
+    "x0": 172,
+    "y0": 4,
+    "x1": 177,
+    "y1": 15,
+    "baseline": 11
+  },
+  "r": {
+    "x0": 182,
+    "y0": 4,
+    "x1": 187,
+    "y1": 11,
+    "baseline": 11
+  },
+  "s": {
+    "x0": 192,
+    "y0": 4,
+    "x1": 196,
+    "y1": 11,
+    "baseline": 11
+  },
+  "t": {
+    "x0": 4,
+    "y0": 24,
+    "x1": 7,
+    "y1": 33,
+    "baseline": 33
+  },
+  "u": {
+    "x0": 12,
+    "y0": 24,
+    "x1": 18,
+    "y1": 30,
+    "baseline": 30
+  },
+  "v": {
+    "x0": 23,
+    "y0": 24,
+    "x1": 29,
+    "y1": 30,
+    "baseline": 30
+  },
+  "w": {
+    "x0": 34,
+    "y0": 24,
+    "x1": 43,
+    "y1": 30,
+    "baseline": 30
+  },
+  "x": {
+    "x0": 48,
+    "y0": 24,
+    "x1": 53,
+    "y1": 30,
+    "baseline": 30
+  },
+  "y": {
+    "x0": 58,
+    "y0": 24,
+    "x1": 64,
+    "y1": 34,
+    "baseline": 30
+  },
+  "z": {
+    "x0": 69,
+    "y0": 24,
+    "x1": 76,
+    "y1": 36,
+    "baseline": 30
+  },
+  "0": {
+    "x0": 187,
+    "y0": 24,
+    "x1": 192,
+    "y1": 31,
+    "baseline": 31
+  },
+  "1": {
+    "x0": 81,
+    "y0": 24,
+    "x1": 86,
+    "y1": 31,
+    "baseline": 30
+  },
+  "2": {
+    "x0": 91,
+    "y0": 24,
+    "x1": 97,
+    "y1": 31,
+    "baseline": 30
+  },
+  "3": {
+    "x0": 102,
+    "y0": 24,
+    "x1": 107,
+    "y1": 31,
+    "baseline": 30
+  },
+  "4": {
+    "x0": 112,
+    "y0": 24,
+    "x1": 118,
+    "y1": 31,
+    "baseline": 31
+  },
+  "5": {
+    "x0": 123,
+    "y0": 24,
+    "x1": 130,
+    "y1": 32,
+    "baseline": 31
+  },
+  "6": {
+    "x0": 135,
+    "y0": 24,
+    "x1": 142,
+    "y1": 34,
+    "baseline": 33
+  },
+  "7": {
+    "x0": 147,
+    "y0": 24,
+    "x1": 156,
+    "y1": 33,
+    "baseline": 31
+  },
+  "8": {
+    "x0": 161,
+    "y0": 24,
+    "x1": 167,
+    "y1": 31,
+    "baseline": 31
+  },
+  "9": {
+    "x0": 172,
+    "y0": 24,
+    "x1": 182,
+    "y1": 35,
+    "baseline": 31
+  },
+  ".": {
+    "x0": 197,
+    "y0": 24,
+    "x1": 197,
+    "y1": 25,
+    "baseline": 25
+  },
+  "_composites": {
+    "\u0105": {
+      "base": "a",
+      "overlays": [
+        {
+          "dx": 5,
+          "y_rel": 1,
+          "src_pixel": [
+            5,
+            4
+          ]
+        },
+        {
+          "dx": 4,
+          "y_rel": 2,
+          "src_pixel": [
+            5,
+            4
+          ]
+        },
+        {
+          "dx": 5,
+          "y_rel": 2,
+          "src_pixel": [
+            5,
+            4
+          ]
+        },
+        {
+          "dx": 5,
+          "y_rel": 3,
+          "src_pixel": [
+            5,
+            4
+          ]
+        },
+        {
+          "dx": 6,
+          "y_rel": 3,
+          "src_pixel": [
+            5,
+            4
+          ]
+        }
+      ]
+    },
+    "\u0107": {
+      "base": "c",
+      "overlays": [
+        {
+          "dx": 1,
+          "y_rel": -9,
+          "src_pixel": [
+            5,
+            4
+          ]
+        },
+        {
+          "dx": 2,
+          "y_rel": -10,
+          "src_pixel": [
+            5,
+            4
+          ]
+        },
+        {
+          "dx": 3,
+          "y_rel": -10,
+          "src_pixel": [
+            5,
+            4
+          ]
+        }
+      ]
+    },
+    "\u0119": {
+      "base": "e",
+      "overlays": [
+        {
+          "dx": 4,
+          "y_rel": 1,
+          "src_pixel": [
+            5,
+            4
+          ]
+        },
+        {
+          "dx": 3,
+          "y_rel": 2,
+          "src_pixel": [
+            5,
+            4
+          ]
+        },
+        {
+          "dx": 4,
+          "y_rel": 2,
+          "src_pixel": [
+            5,
+            4
+          ]
+        },
+        {
+          "dx": 4,
+          "y_rel": 3,
+          "src_pixel": [
+            5,
+            4
+          ]
+        },
+        {
+          "dx": 5,
+          "y_rel": 3,
+          "src_pixel": [
+            5,
+            4
+          ]
+        }
+      ]
+    },
+    "\u0142": {
+      "base": "l",
+      "overlays": [
+        {
+          "dx": 0,
+          "y_rel": -5,
+          "src_pixel": [
+            5,
+            4
+          ]
+        },
+        {
+          "dx": 1,
+          "y_rel": -6,
+          "src_pixel": [
+            5,
+            4
+          ]
+        },
+        {
+          "dx": 2,
+          "y_rel": -6,
+          "src_pixel": [
+            5,
+            4
+          ]
+        },
+        {
+          "dx": 3,
+          "y_rel": -7,
+          "src_pixel": [
+            5,
+            4
+          ]
+        },
+        {
+          "dx": 4,
+          "y_rel": -8,
+          "src_pixel": [
+            5,
+            4
+          ]
+        }
+      ]
+    },
+    "\u0144": {
+      "base": "n",
+      "overlays": [
+        {
+          "dx": 3,
+          "y_rel": -9,
+          "src_pixel": [
+            5,
+            4
+          ]
+        },
+        {
+          "dx": 4,
+          "y_rel": -10,
+          "src_pixel": [
+            5,
+            4
+          ]
+        },
+        {
+          "dx": 5,
+          "y_rel": -10,
+          "src_pixel": [
+            5,
+            4
+          ]
+        }
+      ]
+    },
+    "\u00f3": {
+      "base": "o",
+      "overlays": [
+        {
+          "dx": 2,
+          "y_rel": -9,
+          "src_pixel": [
+            5,
+            4
+          ]
+        },
+        {
+          "dx": 3,
+          "y_rel": -10,
+          "src_pixel": [
+            5,
+            4
+          ]
+        },
+        {
+          "dx": 4,
+          "y_rel": -10,
+          "src_pixel": [
+            5,
+            4
+          ]
+        }
+      ]
+    },
+    "\u015b": {
+      "base": "s",
+      "overlays": [
+        {
+          "dx": 1,
+          "y_rel": -9,
+          "src_pixel": [
+            5,
+            4
+          ]
+        },
+        {
+          "dx": 2,
+          "y_rel": -10,
+          "src_pixel": [
+            5,
+            4
+          ]
+        },
+        {
+          "dx": 3,
+          "y_rel": -10,
+          "src_pixel": [
+            5,
+            4
+          ]
+        }
+      ]
+    },
+    "\u017a": {
+      "base": "z",
+      "overlays": [
+        {
+          "dx": 3,
+          "y_rel": -8,
+          "src_pixel": [
+            5,
+            4
+          ]
+        },
+        {
+          "dx": 4,
+          "y_rel": -9,
+          "src_pixel": [
+            5,
+            4
+          ]
+        },
+        {
+          "dx": 5,
+          "y_rel": -9,
+          "src_pixel": [
+            5,
+            4
+          ]
+        }
+      ]
+    },
+    "\u017c": {
+      "base": "z",
+      "overlays": [
+        {
+          "dx": 4,
+          "y_rel": -8,
+          "src_pixel": [
+            5,
+            4
+          ]
+        },
+        {
+          "dx": 5,
+          "y_rel": -8,
+          "src_pixel": [
+            5,
+            4
+          ]
+        },
+        {
+          "dx": 4,
+          "y_rel": -9,
+          "src_pixel": [
+            5,
+            4
+          ]
+        },
+        {
+          "dx": 5,
+          "y_rel": -9,
+          "src_pixel": [
+            5,
+            4
+          ]
+        }
+      ]
+    }
+  }
+}
