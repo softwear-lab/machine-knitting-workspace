@@ -218,7 +218,7 @@ def _short_row_steps(section: str, rc0: int, side: str, half: int, k: int) -> Li
             held_r += 1
             edge = "right"
         steps.append({"section": section, "rc": rc, "kind": "hold", "needle": needle, "edge": edge,
-                      "working": half - held_l - held_r})
+                      "dir": "L" if carriage_right else "R", "working": half - held_l - held_r})
         rc += 1
     # Widening: "2 down, 1 up" – return the innermost held needle on the side opposite the carriage.
     for _ in range(2 * k):
@@ -231,10 +231,10 @@ def _short_row_steps(section: str, rc0: int, side: str, half: int, k: int) -> Li
         else:
             held_r -= 1
             needle = _needle_label(side, half, half - 1 - held_r)
-            partner = _needle_label(side, half, half - 2 - held_r) if held_r > 0 else None
+            partner = _needle_label(side, half, half - held_r) if held_r > 0 else None
             edge = "right"
         steps.append({"section": section, "rc": rc, "kind": "return", "needle": needle, "partner": partner,
-                      "edge": edge, "working": half - held_l - held_r})
+                      "edge": edge, "dir": "L" if carriage_right else "R", "working": half - held_l - held_r})
         rc += 1
     return steps
 
@@ -268,6 +268,7 @@ def compute_sock_plan(sts10: float, rows10: float, eu_size: Optional[str] = "39-
     foot_rows = _even_rows(max(1.0, foot_len * FOOT_LENGTH_FIT - cup_depth_cm - cup_depth_cm / 2) * rows_cm)
 
     other = "right" if heel_side == "left" else "left"
+    toe_side = other
     sole_range = f"L{half}–L1" if heel_side == "left" else f"R1–R{half}"
     instep_range = f"R1–R{half}" if heel_side == "left" else f"L{half}–L1"
     bed = f"L{half}–R{half}"
@@ -275,41 +276,41 @@ def compute_sock_plan(sts10: float, rows10: float, eu_size: Optional[str] = "39-
     steps: List[Dict] = []
     rc = 0
     if start_from == "toe":
-        steps.append({"section": "cast-on", "rc": rc, "kind": "caston_all", "needles": bed, "working": n})
-        steps.append({"section": "toe", "rc": rc, "kind": "holdhalf", "needles": instep_range, "working": half})
-        steps.extend(_short_row_steps("toe", rc, heel_side, half, k))
+        steps.append({"section": "cast-on", "rc": rc, "kind": "caston_all", "needles": bed, "dir": "R", "working": n})
+        steps.append({"section": "toe", "rc": rc, "kind": "holdhalf", "needles": sole_range, "working": half})
+        steps.extend(_short_row_steps("toe", rc, toe_side, half, k))
         rc += short_rows
-        steps.append({"section": "foot", "rc": rc, "kind": "releasehalf", "needles": instep_range, "working": n})
-        steps.append({"section": "foot", "rc": rc, "kind": "knit", "rows": foot_rows, "tension": "T6", "working": n})
+        steps.append({"section": "foot", "rc": rc, "kind": "releasehalf", "needles": sole_range, "working": n})
+        steps.append({"section": "foot", "rc": rc, "kind": "knit", "rows": foot_rows, "tension": "T6", "dir": "RL", "working": n})
         rc += foot_rows
         steps.append({"section": "heel", "rc": rc, "kind": "holdhalf", "needles": instep_range, "working": half})
         steps.extend(_short_row_steps("heel", rc, heel_side, half, k))
         rc += short_rows
         steps.append({"section": "leg", "rc": rc, "kind": "releasehalf", "needles": instep_range, "working": n})
-        steps.append({"section": "leg", "rc": rc, "kind": "knit", "rows": leg_rows, "tension": "T6", "working": n})
+        steps.append({"section": "leg", "rc": rc, "kind": "knit", "rows": leg_rows, "tension": "T6", "dir": "RL", "working": n})
         rc += leg_rows
-        steps.append({"section": "cuff", "rc": rc, "kind": "knit", "rows": cuff_rows, "tension": "T3", "working": n})
+        steps.append({"section": "cuff", "rc": rc, "kind": "knit", "rows": cuff_rows, "tension": "T4", "dir": "RL", "working": n})
         rc += cuff_rows
         steps.append({"section": "cuff", "rc": rc, "kind": "tophem", "working": n})
         steps.append({"section": "finish", "rc": rc, "kind": "graft_start", "needles": f"{sole_range} ↔ {instep_range}", "working": half})
         steps.append({"section": "finish", "rc": rc, "kind": "seam_simple", "working": n})
     else:
-        steps.append({"section": "cast-on", "rc": rc, "kind": "caston", "needles": bed, "working": half})
-        steps.append({"section": "cuff", "rc": rc, "kind": "knit", "rows": cuff_rows, "tension": "T3", "working": half})
+        steps.append({"section": "cast-on", "rc": rc, "kind": "caston", "needles": bed, "dir": "R", "working": half})
+        steps.append({"section": "cuff", "rc": rc, "kind": "knit", "rows": cuff_rows, "tension": "T4", "dir": "RL", "working": half})
         rc += cuff_rows
         steps.append({"section": "cuff", "rc": rc, "kind": "hem", "working": n})
-        steps.append({"section": "leg", "rc": rc, "kind": "knit", "rows": leg_rows, "tension": "T6", "working": n})
+        steps.append({"section": "leg", "rc": rc, "kind": "knit", "rows": leg_rows, "tension": "T6", "dir": "RL", "working": n})
         rc += leg_rows
         steps.append({"section": "heel", "rc": rc, "kind": "holdhalf", "needles": instep_range, "working": half})
         steps.extend(_short_row_steps("heel", rc, heel_side, half, k))
         rc += short_rows
         steps.append({"section": "foot", "rc": rc, "kind": "releasehalf", "needles": instep_range, "working": n})
-        steps.append({"section": "foot", "rc": rc, "kind": "knit", "rows": foot_rows, "tension": "T6", "working": n})
+        steps.append({"section": "foot", "rc": rc, "kind": "knit", "rows": foot_rows, "tension": "T6", "dir": "RL", "working": n})
         rc += foot_rows
-        steps.append({"section": "toe", "rc": rc, "kind": "holdhalf", "needles": instep_range, "working": half})
-        steps.extend(_short_row_steps("toe", rc, heel_side, half, k))
+        steps.append({"section": "toe", "rc": rc, "kind": "holdhalf", "needles": sole_range, "working": half})
+        steps.extend(_short_row_steps("toe", rc, toe_side, half, k))
         rc += short_rows
-        steps.append({"section": "finish", "rc": rc, "kind": "waste", "rows": WASTE_ROWS, "working": n})
+        steps.append({"section": "finish", "rc": rc, "kind": "waste", "rows": WASTE_ROWS, "dir": "RL", "working": n})
         steps.append({"section": "finish", "rc": rc, "kind": "graft", "needles": f"{sole_range} ↔ {instep_range}", "working": half})
         steps.append({"section": "finish", "rc": rc, "kind": "seam", "working": n})
 
@@ -322,7 +323,7 @@ def compute_sock_plan(sts10: float, rows10: float, eu_size: Optional[str] = "39-
     return {
         "gauge": {"sts10": sts10, "rows10": rows10},
         "footLengthCm": foot_len, "footCircCm": foot_circ, "easePct": ease_pct,
-        "legCm": leg_cm, "cuffCm": cuff_cm, "heelSide": heel_side, "instepSide": other,
+        "legCm": leg_cm, "cuffCm": cuff_cm, "heelSide": heel_side, "toeSide": toe_side, "instepSide": other,
         "startFrom": start_from,
         "n": n, "half": half, "k": k, "centre": centre,
         "cuffRows": cuff_rows, "legRows": leg_rows, "heelRows": short_rows,
@@ -343,36 +344,41 @@ def format_sock_step(s: Dict, plan: Dict) -> str:
         return (f"Waste-yarn cast-on across all {plan['n']} needles ({s['needles']}), "
                 "~8 rows waste yarn + 1 row ravel cord; carriage on the right")
     if kind == "knit":
+        if s.get("section") == "cuff":
+            return (f"Main yarn, {s['tension']}: knit {s['rows']} rows "
+                    "(MARKER: mark 1st cuff row to hang hem later)")
         return f"Main yarn, {s['tension']}: knit {s['rows']} rows"
     if kind == "hem":
-        return ("Mock-rib hem: bring the empty needles to B, hang the bars of the first main-yarn row onto "
-                f"the empty needles (fold), set T6 → all {plan['n']} needles in work")
+        return ("Mock-rib hem (cuff end): bring empty needles to B, hang bars of the marked 1st cuff row onto "
+                f"them (fold), mark side edge for seam alignment, set T6 → all {plan['n']} needles in work")
     if kind == "tophem":
-        return ("Folded cuff hem: hang the loops of the first T3 row onto the needles, "
+        return ("Folded cuff hem (cuff end): hang loops of the marked 1st T4 row onto the needles, "
                 "knit 1 loose row (T10) and bind off with the latch tool")
     if kind == "holdhalf":
-        return f"Holding cam lever H; push instep needles {s['needles']} to E (they wait)"
+        return f"Holding cam lever H; push opposite half {s['needles']} to E (they wait)"
     if kind == "releasehalf":
-        return f"Push instep needles {s['needles']} from E back to B → knit on all {plan['n']} needles"
+        return f"Push held half {s['needles']} from E back to B → knit on all {plan['n']} needles"
     if kind == "hold":
-        return f"Bring {s['needle']} ({s['edge']} edge, opposite carriage) to E, knit 1 row"
+        arrow = "←" if s.get("dir") == "L" else "→"
+        return f"{arrow} Bring {s['needle']} ({s['edge']} edge, opposite carriage) to E, knit 1 row"
     if kind == "return":
+        arrow = "←" if s.get("dir") == "L" else "→"
         if s.get("partner"):
-            return (f"Push {s['needle']} + {s['partner']} to D, knit 1 row, "
+            return (f"{arrow} Push {s['needle']} + {s['partner']} to D, knit 1 row, "
                     f"put {s['partner']} back to E (2 down, 1 up)")
-        return f"Push {s['needle']} to D, knit 1 row"
+        return f"{arrow} Push {s['needle']} to D, knit 1 row"
     if kind == "waste":
-        return (f"Push instep needles to D, cam lever N; knit {s['rows']} rows waste yarn on all "
+        return (f"Push held needles to D, cam lever N; knit {s['rows']} rows waste yarn on all "
                 f"{plan['n']} needles and release")
     if kind == "graft":
-        return f"Kitchener-graft the toe: sole stitches {s['needles']} (fold at the centre)"
+        return f"Kitchener-graft the toe under the foot: {s['needles']} (fold at the centre)"
     if kind == "graft_start":
-        return (f"Remove starting ravel cord/waste yarn and Kitchener-graft the toe: "
-                f"sole stitches {s['needles']} (fold at the centre)")
+        return (f"Remove starting ravel cord/waste yarn and Kitchener-graft the toe under the foot: "
+                f"{s['needles']} (fold at the centre)")
     if kind == "seam":
-        return "Mattress-stitch the side seam from toe to cuff; unpick cuff waste yarn; weave in ends"
+        return "Mattress-stitch the side seam from toe to cuff (align cuff marker); unpick cuff waste yarn; weave in ends"
     if kind == "seam_simple":
-        return "Mattress-stitch the side seam from toe to cuff; weave in ends"
+        return "Mattress-stitch the side seam from toe to cuff (align cuff marker); weave in ends"
     return kind
 
 
