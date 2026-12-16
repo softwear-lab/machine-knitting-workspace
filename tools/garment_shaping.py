@@ -297,10 +297,10 @@ def compute_sock_plan(sts10: float, rows10: float, eu_size: Optional[str] = "39-
 
         if start_from == "toe":
             steps.append({"section": "cast-on", "rc": rc, "kind": "caston_db_toe", "needles": db_bed, "dir": "R", "working": n})
-            steps.append({"section": "toe", "rc": rc, "kind": "holdhalf_db", "needles": kh_range, "bed": "KR", "working": half})
-            steps.extend([{**s, "bed": "KR"} for s in _short_row_steps("toe", rc, "left", half, k)])
+            steps.append({"section": "toe", "rc": rc, "kind": "holdhalf_db", "needles": kr_range, "bed": "KH", "working": half})
+            steps.extend([{**s, "bed": "KH"} for s in _short_row_steps("toe", rc, "left", half, k)])
             rc += short_rows
-            steps.append({"section": "foot", "rc": rc, "kind": "releasehalf_db", "needles": kh_range, "working": n})
+            steps.append({"section": "foot", "rc": rc, "kind": "releasehalf_db", "needles": kr_range, "working": n})
             steps.append({"section": "foot", "rc": rc, "kind": "knit_db", "rows": foot_rows, "tension": "T6", "dir": "RL", "working": n})
             rc += foot_rows
             steps.append({"section": "heel", "rc": rc, "kind": "holdhalf_db", "needles": kr_range, "bed": "KH", "working": half})
@@ -370,8 +370,8 @@ def compute_sock_plan(sts10: float, rows10: float, eu_size: Optional[str] = "39-
             steps.append({"section": "foot", "rc": rc, "kind": "releasehalf_db", "needles": kr_range, "working": n})
             steps.append({"section": "foot", "rc": rc, "kind": "knit_db", "rows": foot_rows, "tension": "T6", "dir": "RL", "working": n})
             rc += foot_rows
-            steps.append({"section": "toe", "rc": rc, "kind": "holdhalf_db", "needles": kh_range, "bed": "KR", "working": half})
-            steps.extend([{**s, "bed": "KR"} for s in _short_row_steps("toe", rc, "left", half, k)])
+            steps.append({"section": "toe", "rc": rc, "kind": "holdhalf_db", "needles": kr_range, "bed": "KH", "working": half})
+            steps.extend([{**s, "bed": "KH"} for s in _short_row_steps("toe", rc, "left", half, k)])
             rc += short_rows
             steps.append({"section": "finish", "rc": rc, "kind": "waste_db", "rows": WASTE_ROWS, "dir": "RL", "working": n})
             steps.append({"section": "finish", "rc": rc, "kind": "graft", "needles": f"{kh_range} ↔ {kr_range}", "working": half})
@@ -388,7 +388,7 @@ def compute_sock_plan(sts10: float, rows10: float, eu_size: Optional[str] = "39-
             "gauge": {"sts10": sts10, "rows10": rows10},
             "footLengthCm": foot_len, "footCircCm": foot_circ, "easePct": ease_pct,
             "legCm": leg_cm, "cuffCm": cuff_cm, "bedMode": bed_mode, "cuffStyle": cuff_style,
-            "heelSide": "KH", "toeSide": "KR", "instepSide": "KR",
+            "heelSide": "KH", "toeSide": "KH", "instepSide": "KR",
             "startFrom": start_from,
             "n": n, "half": half, "k": k, "centre": centre,
             "cuffRows": cuff_rows, "legRows": leg_rows, "heelRows": 2 if start_from == "tube" else short_rows,
