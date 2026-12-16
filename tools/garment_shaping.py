@@ -318,11 +318,17 @@ def compute_sock_plan(sts10: float, rows10: float, eu_size: Optional[str] = "39-
             rc += 2
             steps.append({"section": "foot", "rc": rc, "kind": "knit_db", "rows": foot_rows, "tension": "T6", "dir": "RL", "working": n})
             rc += foot_rows
-            steps.append({"section": "toe", "rc": rc, "kind": "holdhalf_db", "needles": kh_range, "bed": "KR", "working": half})
-            steps.extend([{**s, "bed": "KR"} for s in _short_row_steps("toe", rc, "left", half, k)])
-            rc += short_rows
-            steps.append({"section": "finish", "rc": rc, "kind": "waste_db", "rows": WASTE_ROWS, "dir": "RL", "working": n})
-            steps.append({"section": "finish", "rc": rc, "kind": "graft", "needles": f"{kh_range} ↔ {kr_range}", "working": half})
+            for i in range(k):
+                cur_q = q - (i + 1)
+                rem_w = n - 4 * (i + 1)
+                steps.append({"section": "toe", "rc": rc, "kind": "dec_toe_db", "needles": f"L{cur_q}–R{cur_q}",
+                              "rows": 4, "dir": "RL", "working": rem_w})
+                rc += 4
+            tip_q = q - k
+            tip_range = f"L{tip_q}–R{tip_q}"
+            tip_working = n - 4 * k
+            steps.append({"section": "finish", "rc": rc, "kind": "waste_db", "rows": WASTE_ROWS, "dir": "RL", "working": tip_working})
+            steps.append({"section": "finish", "rc": rc, "kind": "graft", "needles": f"KH {tip_range} ↔ KR {tip_range}", "working": tip_working // 2})
             steps.append({"section": "finish", "rc": rc, "kind": "afterthought_heel", "needles": kh_range, "working": half})
         else:
             steps.append({"section": "cast-on", "rc": rc, "kind": "caston_db", "needles": db_bed, "dir": "R", "working": n})
@@ -494,7 +500,10 @@ def format_sock_step(s: Dict, plan: Dict) -> str:
     if kind == "lifeline":
         return f"Afterthought heel marker: set KR to slip, knit 2 passes on {s['needles']} with contrasting waste yarn / ravel cord; resume main yarn"
     if kind == "waste_db":
-        return f"Cancel H, knit {s['rows']} circular passes waste yarn on KH+KR ({plan['n']} sts) and release"
+        return f"Cancel H, knit {s['rows']} circular passes waste yarn on KH+KR ({s['working']} sts) and release"
+    if kind == "dec_toe_db":
+        return (f"Decrease 1 st at both edges of KH & KR (−4 sts → {s['needles']}, empty outer needles to A); "
+                f"knit {s['rows']} tubular passes (2 rounds)")
     if kind == "afterthought_heel":
         return (f"Afterthought heel: pick up loops above & below waste-yarn lifeline on {s['needles']}, "
                 "remove lifeline, knit short-row heel cup (or decrease in the round & graft)")
