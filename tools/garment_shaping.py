@@ -583,6 +583,356 @@ def cmd_sock(args: argparse.Namespace) -> int:
     return 0
 
 
+HEAD_SIZES: dict[str, tuple[float, float, float, float]] = {
+    "S": (54.0, 23.0, 9.0, 11.5),
+    "M": (57.0, 25.0, 10.0, 12.5),
+    "L": (60.0, 26.5, 11.0, 13.5),
+}
+
+
+def _even_sts(x: float, min_val: int = 20) -> int:
+    return max(min_val, 2 * _round_half_up(x / 2))
+
+
+def _hood_bed_range(n: int) -> str:
+    h = n // 2
+    return f"L{h}–R{h}"
+
+
+def _compute_hood_bottom_up(
+    sts_per_10cm: float,
+    rows_per_10cm: float,
+    size: str,
+    head_circ: float,
+    head_height: float,
+    neck_cm: float,
+    face_height: float,
+    ease_pct: float,
+    sts_cm: float,
+    rows_cm: float,
+) -> dict:
+    n = _even_sts(head_circ * (1 - ease_pct / 100) * sts_cm, 40)
+    half = n // 2
+    bed = _hood_bed_range(n)
+
+    rib_cm = min(3.5, max(2.0, neck_cm * 0.35))
+    rib_rows = _even_rows(rib_cm * rows_cm)
+    neck_plain_rows = _even_rows(max(2.0, neck_cm - rib_cm) * rows_cm)
+
+    face_rows = max(12, _even_rows(face_height * rows_cm))
+    face_bo = _even_sts(n * 0.30, 12)
+    face_half_bo = face_bo // 2
+    side_sts = (n - face_bo) // 2
+
+    cheek_dec = max(2, min(side_sts // 4, face_rows // 6))
+    dec_rows = cheek_dec * 2
+    inc_rows = cheek_dec * 2
+    mid_face_rows = max(2, face_rows - dec_rows - inc_rows)
+
+    rem_head_cm = max(4.0, head_height - face_height)
+    upper_rows = _even_rows(rem_head_cm * 0.55 * rows_cm)
+    crown_target_rows = _even_rows(rem_head_cm * 0.45 * rows_cm)
+    crown_dec = max(4, min(n // 4, _round_half_up(crown_target_rows / 2)))
+    crown_rows = crown_dec * 2
+    crown_top = n - 2 * crown_dec
+
+    left_side_range = f"L{half}–L{face_half_bo + 1}"
+    right_side_range = f"R{face_half_bo + 1}–R{half}"
+    bo_range = f"L{face_half_bo}–R{face_half_bo}"
+
+    steps: list[dict] = []
+    rc = 0
+
+    steps.append({"section": "cast-on", "rc": rc, "kind": "caston", "needles": bed, "dir": "R", "working": n})
+    steps.append({"section": "neck-rib", "rc": rc, "kind": "rib_hem", "rows": rib_rows, "needles": bed, "dir": "LR", "working": n})
+    rc += rib_rows
+
+    steps.append({"section": "neck", "rc": rc, "kind": "plain", "rows": neck_plain_rows, "needles": bed, "dir": "LR", "working": n})
+    rc += neck_plain_rows
+
+    steps.append({"section": "face", "rc": rc, "kind": "face_bo", "count": face_bo, "needles": bo_range, "dir": "L", "working": n - face_bo})
+    steps.append({"section": "face", "rc": rc, "kind": "hold_right", "needles": right_side_range, "dir": "L", "working": side_sts})
+
+    for i in range(1, cheek_dec + 1):
+        steps.append({
+            "section": "face-left", "rc": rc, "kind": "cheek_dec", "side": "left", "count": 1,
+            "needles": f"L{half}–L{face_half_bo + 1 + i}", "dir": "LR", "working": side_sts - i,
+        })
+        rc += 2
+    steps.append({
+        "section": "face-left", "rc": rc, "kind": "plain", "rows": mid_face_rows,
+        "needles": f"L{half}–L{face_half_bo + 1 + cheek_dec}", "dir": "LR", "working": side_sts - cheek_dec,
+    })
+    rc += mid_face_rows
+    for i in range(cheek_dec - 1, -1, -1):
+        steps.append({
+            "section": "face-left", "rc": rc, "kind": "cheek_inc", "side": "left", "count": 1,
+            "needles": f"L{half}–L{face_half_bo + 1 + i}", "dir": "LR", "working": side_sts - i,
+        })
+        rc += 2
+
+    face_split_rc = rc - face_rows
+    steps.append({
+        "section": "face-right", "rc": face_split_rc, "kind": "swap_hold",
+        "releaseNeedles": right_side_range, "holdNeedles": left_side_range, "dir": "R", "working": side_sts,
+    })
+    r_rc = face_split_rc
+    for i in range(1, cheek_dec + 1):
+        steps.append({
+            "section": "face-right", "rc": r_rc, "kind": "cheek_dec", "side": "right", "count": 1,
+            "needles": f"R{face_half_bo + 1 + i}–R{half}", "dir": "LR", "working": side_sts - i,
+        })
+        r_rc += 2
+    steps.append({
+        "section": "face-right", "rc": r_rc, "kind": "plain", "rows": mid_face_rows,
+        "needles": f"R{face_half_bo + 1 + cheek_dec}–R{half}", "dir": "LR", "working": side_sts - cheek_dec,
+    })
+    r_rc += mid_face_rows
+    for i in range(cheek_dec - 1, -1, -1):
+        steps.append({
+            "section": "face-right", "rc": r_rc, "kind": "cheek_inc", "side": "right", "count": 1,
+            "needles": f"R{face_half_bo + 1 + i}–R{half}", "dir": "LR", "working": side_sts - i,
+        })
+        r_rc += 2
+
+    steps.append({
+        "section": "forehead", "rc": rc, "kind": "rejoin_forehead",
+        "count": face_bo, "needles": bo_range, "releaseNeedles": left_side_range, "dir": "R", "working": n,
+    })
+    steps.append({"section": "upper", "rc": rc, "kind": "plain", "rows": upper_rows, "needles": bed, "dir": "LR", "working": n})
+    rc += upper_rows
+
+    for i in range(1, crown_dec + 1):
+        rem = n - 2 * i
+        rh = rem // 2
+        steps.append({
+            "section": "crown", "rc": rc, "kind": "crown_dec", "count": 2,
+            "needles": f"L{rh}–R{rh}", "dir": "LR", "working": rem,
+        })
+        rc += 2
+
+    steps.append({
+        "section": "finish", "rc": rc, "kind": "waste_finish",
+        "rows": WASTE_ROWS, "needles": _hood_bed_range(crown_top), "dir": "LR", "working": crown_top,
+    })
+
+    warnings: list[str] = []
+    if n > KH930_MAX_NEEDLES:
+        warnings.append(f"Requires {n} needles (exceeds KH-930 {KH930_MAX_NEEDLES}-needle bed).")
+
+    return {
+        "method": "bottom-up",
+        "size": size,
+        "headCircCm": head_circ,
+        "headHeightCm": head_height,
+        "neckCm": neck_cm,
+        "faceHeightCm": face_height,
+        "easePct": ease_pct,
+        "stsPer10cm": sts_per_10cm,
+        "rowsPer10cm": rows_per_10cm,
+        "n": n,
+        "half": half,
+        "bed": bed,
+        "faceBo": face_bo,
+        "cheekDec": cheek_dec,
+        "crownDec": crown_dec,
+        "crownTop": crown_top,
+        "ribRows": rib_rows,
+        "neckPlainRows": neck_plain_rows,
+        "faceRows": face_rows,
+        "upperRows": upper_rows,
+        "crownRows": crown_rows,
+        "totalRows": rc,
+        "maxSts": n,
+        "warnings": warnings,
+        "steps": steps,
+    }
+
+
+def _compute_hood_side_to_side(
+    sts_per_10cm: float,
+    rows_per_10cm: float,
+    size: str,
+    head_circ: float,
+    head_height: float,
+    neck_cm: float,
+    face_height: float,
+    ease_pct: float,
+    sts_cm: float,
+    rows_cm: float,
+) -> dict:
+    n = _even_sts((neck_cm + head_height) * sts_cm, 40)
+    half = n // 2
+    bed = _hood_bed_range(n)
+
+    half_depth_cm = (head_circ / 2) * (1 - ease_pct / 100)
+    side_rows = _even_rows(half_depth_cm * 0.42 * rows_cm)
+    k_crown = max(4, min(n // 3, _round_half_up((half_depth_cm * 0.36 * rows_cm) / 2)))
+    crown_wedge_rows = k_crown * 4
+    front_rows = _even_rows(max(2.0, half_depth_cm * 0.22) * rows_cm)
+
+    steps: list[dict] = []
+    rc = 0
+
+    steps.append({"section": "cast-on", "rc": rc, "kind": "caston_side", "needles": bed, "dir": "R", "working": n})
+    steps.append({"section": "side-1", "rc": rc, "kind": "plain", "rows": side_rows, "needles": bed, "dir": "LR", "working": n})
+    rc += side_rows
+
+    for i in range(1, k_crown + 1):
+        held_r = half - i + 1
+        steps.append({
+            "section": "crown-1", "rc": rc, "kind": "hold_crown",
+            "needle": f"R{held_r}", "edge": "right", "dir": "LR", "working": n - i,
+        })
+        rc += 2
+    for i in range(k_crown - 1, -1, -1):
+        ret_r = half - i
+        steps.append({
+            "section": "crown-1", "rc": rc, "kind": "return_crown",
+            "needle": f"R{ret_r}", "edge": "right", "dir": "LR", "working": n - i,
+        })
+        rc += 2
+
+    steps.append({"section": "face-edge", "rc": rc, "kind": "face_front", "rows": front_rows, "needles": bed, "dir": "LR", "working": n})
+    rc += front_rows
+
+    for i in range(1, k_crown + 1):
+        held_r = half - i + 1
+        steps.append({
+            "section": "crown-2", "rc": rc, "kind": "hold_crown",
+            "needle": f"R{held_r}", "edge": "right", "dir": "LR", "working": n - i,
+        })
+        rc += 2
+    for i in range(k_crown - 1, -1, -1):
+        ret_r = half - i
+        steps.append({
+            "section": "crown-2", "rc": rc, "kind": "return_crown",
+            "needle": f"R{ret_r}", "edge": "right", "dir": "LR", "working": n - i,
+        })
+        rc += 2
+
+    steps.append({"section": "side-2", "rc": rc, "kind": "plain", "rows": side_rows, "needles": bed, "dir": "LR", "working": n})
+    rc += side_rows
+
+    steps.append({"section": "finish", "rc": rc, "kind": "waste_seam", "rows": WASTE_ROWS, "needles": bed, "dir": "LR", "working": n})
+
+    warnings: list[str] = []
+    if n > KH930_MAX_NEEDLES:
+        warnings.append(f"Requires {n} needles (exceeds KH-930 {KH930_MAX_NEEDLES}-needle bed).")
+
+    return {
+        "method": "side-to-side",
+        "size": size,
+        "headCircCm": head_circ,
+        "headHeightCm": head_height,
+        "neckCm": neck_cm,
+        "faceHeightCm": face_height,
+        "easePct": ease_pct,
+        "stsPer10cm": sts_per_10cm,
+        "rowsPer10cm": rows_per_10cm,
+        "n": n,
+        "half": half,
+        "bed": bed,
+        "kCrown": k_crown,
+        "sideRows": side_rows,
+        "crownWedgeRows": crown_wedge_rows,
+        "frontRows": front_rows,
+        "totalRows": rc,
+        "maxSts": n,
+        "warnings": warnings,
+        "steps": steps,
+    }
+
+
+def compute_hood_plan(
+    sts_per_10cm: float,
+    rows_per_10cm: float,
+    size: str = "M",
+    head_circ_cm: float | None = None,
+    head_height_cm: float | None = None,
+    neck_cm: float | None = None,
+    face_height_cm: float | None = None,
+    ease_pct: float = 5.0,
+    method: str = "bottom-up",
+) -> dict:
+    preset = HEAD_SIZES.get(size, HEAD_SIZES["M"])
+    head_circ = head_circ_cm if head_circ_cm else preset[0]
+    head_height = head_height_cm if head_height_cm else preset[1]
+    neck = neck_cm if neck_cm else preset[2]
+    face_height = face_height_cm if face_height_cm else preset[3]
+    sts_cm = sts_per_10cm / 10.0
+    rows_cm = rows_per_10cm / 10.0
+    m = "side-to-side" if method == "side-to-side" else "bottom-up"
+    if m == "side-to-side":
+        return _compute_hood_side_to_side(sts_per_10cm, rows_per_10cm, size, head_circ, head_height, neck, face_height, ease_pct, sts_cm, rows_cm)
+    return _compute_hood_bottom_up(sts_per_10cm, rows_per_10cm, size, head_circ, head_height, neck, face_height, ease_pct, sts_cm, rows_cm)
+
+
+def format_hood_step(s: dict, plan: dict) -> str:
+    k = s["kind"]
+    if k == "caston":
+        return f"Cast on {plan['n']} sts ({s['needles']}) with waste yarn + ravel cord, then main yarn"
+    if k == "caston_side":
+        return f"Cast on {plan['n']} sts ({s['needles']}, L=neck / R=crown) with waste yarn + ravel cord"
+    if k == "rib_hem":
+        return f"Neck mock-rib / folded hem (T4): knit {s['rows']} passes — MARKER: mark start & end"
+    if k == "plain":
+        return f"Knit {s['rows']} passes plain stockinette ({s['needles']})"
+    if k == "face_bo":
+        return f"Bind off centre {s['count']} sts ({s['needles']}) for chin"
+    if k == "hold_right":
+        return f"Set carriage to H cam; push {s['needles']} to E (hold right side)"
+    if k == "cheek_dec":
+        return f"Decrease 1 st at face edge ({s['side']}), knit 2 passes ({s['needles']})"
+    if k == "cheek_inc":
+        return f"Increase 1 st at face edge ({s['side']}), knit 2 passes ({s['needles']})"
+    if k == "swap_hold":
+        return f"Reset RC to {s['rc']:03d}; push {s['releaseNeedles']} to D (work), hold {s['holdNeedles']} in E"
+    if k == "rejoin_forehead":
+        return f"E-wrap cast on {s['count']} sts ({s['needles']}) for forehead; return {s['releaseNeedles']} to D"
+    if k == "crown_dec":
+        return f"Decrease 1 st each side (2 sts total), knit 2 passes ({s['needles']})"
+    if k == "waste_finish":
+        return f"Knit {s['rows']} rows waste yarn ({s['needles']}), remove; Kitchener/3-needle top + back seam"
+    if k == "hold_crown":
+        return f"H cam: push {s['needle']} (crown edge) to E, knit 2 passes & wrap"
+    if k == "return_crown":
+        return f"H cam: return {s['needle']} to D (crown edge), knit 2 passes"
+    if k == "face_front":
+        return f"Knit {s['rows']} passes across front face opening ({s['needles']})"
+    if k == "waste_seam":
+        return f"Knit {s['rows']} rows waste yarn ({s['needles']}), remove; mattress-stitch center-back seam"
+    return k
+
+
+def cmd_hood(args: argparse.Namespace) -> int:
+    plan = compute_hood_plan(
+        args.stitches, args.rows, args.size,
+        args.head_circ_cm, args.head_height_cm, args.neck_cm, args.face_height_cm,
+        args.ease, args.method,
+    )
+    if args.json:
+        print(json.dumps(plan, ensure_ascii=False, indent=2))
+        return 0
+    md = args.markdown
+    head = "| Section | RC | Action | Working sts |\n|---|---:|---|---:|" if md else None
+    print(f"Hood ({plan['method']}): Size {plan['size']} · head {plan['headCircCm']}×{plan['headHeightCm']} cm · "
+          f"neck {plan['neckCm']} cm · ease {plan['easePct']} % · gauge {args.stitches}×{args.rows}/10 cm")
+    print(f"N = {plan['n']} sts ({plan['bed']}) · total RC {plan['totalRows']}")
+    for w in plan["warnings"]:
+        print(f"WARNING: {w}")
+    print()
+    if head:
+        print(head)
+    for s in plan["steps"]:
+        text = format_hood_step(s, plan)
+        if md:
+            print(f"| {s['section']} | {s['rc']:03d} | {text} | {s['working']} |")
+        else:
+            print(f"  [{s['section']:>10}] RC {s['rc']:03d}: {text} -> {s['working']} sts")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description="Brother KH-930 + KR-850 garment gauge & shaping calculator")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -643,6 +993,20 @@ def build_parser() -> argparse.ArgumentParser:
     pk.add_argument("--markdown", action="store_true", help="Print RC schedule as a Markdown table")
     pk.add_argument("--json", action="store_true", help="Print the raw plan as JSON")
     pk.set_defaults(func=cmd_sock)
+
+    ph = sub.add_parser("hood", help="Full RC schedule for a single-bed KH-930 hood / balaclava")
+    ph.add_argument("--stitches", type=float, required=True, help="Stitches per 10 cm")
+    ph.add_argument("--rows", type=float, required=True, help="Rows per 10 cm")
+    ph.add_argument("--size", default="M", choices=sorted(HEAD_SIZES))
+    ph.add_argument("--head-circ-cm", type=float, help="Override head circumference (cm)")
+    ph.add_argument("--head-height-cm", type=float, help="Override head height (cm)")
+    ph.add_argument("--neck-cm", type=float, help="Override neck/collar height (cm)")
+    ph.add_argument("--face-height-cm", type=float, help="Override face opening height (cm)")
+    ph.add_argument("--ease", type=float, default=5.0, help="Negative ease %% (default 5)")
+    ph.add_argument("--method", choices=["bottom-up", "side-to-side"], default="bottom-up", help="Construction method")
+    ph.add_argument("--markdown", action="store_true", help="Print RC schedule as a Markdown table")
+    ph.add_argument("--json", action="store_true", help="Print the raw plan as JSON")
+    ph.set_defaults(func=cmd_hood)
 
     return p
 
