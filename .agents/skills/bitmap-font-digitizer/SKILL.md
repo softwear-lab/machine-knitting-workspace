@@ -51,42 +51,24 @@ generative image AI).
 
 ## Step 1: Exact Grid Rectification & Border-Ring Scan
 
-Run `scripts/rectify_and_scan_plate.py`:
+Run `scripts/rectify_and_scan_plate.py` (`--cols`/`--rows` are auto-detected if omitted, skipping outer 10-stitch ruler frames):
 
 ```bash
 python3 <skill_dir>/scripts/rectify_and_scan_plate.py \
   --image "<source_plate.png>" \
-  --cols 170 --rows 100 \
-  --mode split \
-  --coverage 30 \
+  --mode combined \
   --out-dir "<scratch>/font_intake/<tag>" \
   --prefix "<tag>"
 ```
 
 What the script does automatically:
-1. **Deskew & Major-Grid Lock**: Searches fine rotation (`-1.2°..+1.2°`) maximizing
-   65th-percentile profile std, then fits `cols + 1` × `rows + 1` gridlines with `1.5×`
-   weight on major 10-stitch lines. Verify `x_phase` and `y_phase` minima sit cleanly
-   at `0` with strong contrast (`delta >= 15–70`).
-2. **Color & Gridline Separation** (at `10×10` subpixels per cell):
-   - **Red ink**: `(R - G > 44) & (R > 130)` (loosen `--red-rg` slightly for pale pink).
-   - **Blue/charcoal ink**: Wide **`251 px`, 65th-percentile** 1D local gridline
-     subtraction (`drop_r = min(r_h, r_v) - r_ch > 42`) OR dark blue-black
-     `(R < 105) & (R - B < 30)`, filtered with `3×3` neighbor count `nb >= 4` to drop
-     1-px gridline ticks without absorbing long horizontal/vertical bars (`F` top bar,
-     `O`/`Q` verticals).
-3. **Border-Ring Corner Lock**: Places the `10×10` binary ink mask inside a solid
-   1-cell (`10 px`) black border ring + `30 px` white outer margin, scans via
-   `punchcard_chart_scanner.py --type filet --cols (C+2) --rows (R+2) --no-auto-tune`,
-   and strips the 1-px border (`arr[1:-1, 1:-1]`). Guarantees **0.00 px phase drift**.
-4. **Optional Two-Layer Hairline Pass (`--hairlines`)**: When a plate mixes bold
-   cross-stitches with thin diagonal backstitch lines, keeps bold cells at crisp `35%`
-   coverage, skeletonizes the gridline-subtracted high-res ink mask, excludes bold cells
-   dilated by a `2–3` subpixel bleed halo, prunes short corner spurs, and keeps only
-   hairline cells 8-connected to bold strokes.
-5. **Visual Overlay Check**: Always inspect `<prefix>_overlay.png` with `view_file`
-   before segmenting to confirm zero phase drift, zero missing strokes, and zero stray
-   specks.
+1. **Auto-Polarity, Ruler-Border Skip, Deskew & 2D Grid-Mesh Unwarp**: Auto-detects `dark-on-light` vs `light-on-dark` (e.g. cream-on-teal), searches fine rotation (`-1.2°..+1.2°`), trims outer 10-stitch ruler frames, fits `(cols + 1) × (rows + 1)` gridlines, and tracks every gridline across 8 strips (`cv2.remap`, disable via `--no-mesh-warp`) so bowed pages have `0.00 px` drift everywhere.
+2. **Color & Cell-Interior Separation**:
+   - **Split two-color (`--mode split`)**: Separates red `(R - G > 44) & (R > 130)` and blue/charcoal ink via wide `251 px` 65th-percentile 1D local gridline subtraction.
+   - **Combined / Hatched / Inverted (`--mode combined`, default `--cell-classifier auto`)**: Samples `[2:8, 2:8]` interiors of each mesh-unwarped cell (`2 px` clear of all 4 gridlines), subtracts a `21×21`-cell `80th`-percentile local paper background, and applies dual-feature hysteresis (`drop_mean` + `ink_frac`, `--weak-drop 18` / `--strong-drop 28`) with `--min-cc-area 1` so `i`/`j` dots and thin hatched strokes are preserved.
+3. **Border-Ring Corner Lock**: Wraps the binary mask in a solid 1-cell (`10 px`) black border ring + `30 px` white outer margin, scans via `punchcard_chart_scanner.py --type filet --cols (C+2) --rows (R+2) --no-auto-tune`, and strips the 1-px border (`arr[1:-1, 1:-1]`).
+4. **Optional Two-Layer Hairline Pass (`--hairlines`)**: Captures thin diagonal backstitches without boldening bold strokes.
+5. **Visual Overlay Check**: Always inspect `<prefix>_overlay.png` (and `<prefix>_diag_overlay.png` where red = strong, green = weak/borderline hysteresis cells) with `view_file` before segmenting.
 
 ## Step 2: Clean Segmentation, Packing & Missing/Composite Glyphs
 
