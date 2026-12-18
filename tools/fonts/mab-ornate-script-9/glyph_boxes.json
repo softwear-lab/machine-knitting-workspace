@@ -1,7 +1,7 @@
 {
   "_meta": {
     "name": "mab-ornate-script-9",
-    "description": "Vintage ornate script cross-stitch alphabet (A-Z with J aliased to I, a-z with synthesized j, period, plus all 18 Polish diacritics \u0104 \u0106 \u0118 \u0141 \u0143 \u00d3 \u015a \u0179 \u017b / \u0105 \u0107 \u0119 \u0142 \u0144 \u00f3 \u015b \u017a \u017c): 5-row x-height, 9-row cap height, 10-row ascender height (12 with uppercase acute), 7-row max descender depth.",
+    "description": "Vintage ornate script cross-stitch alphabet (A-Z with J aliased to I, a-z with synthesized j, period, plus all 18 Polish diacritics Ą Ć Ę Ł Ń Ó Ś Ź Ż / ą ć ę ł ń ó ś ź ż): 5-row x-height, 9-row cap height, 10-row ascender height (12 with uppercase acute), 7-row max descender depth.",
     "source_image": "mab_31962004370171__p007__c01_alphabet.png",
     "source_publication": "Vintage red-on-cream cross-stitch/embroidery alphabet plate (Harvard Library barcode 31962004370171, p. 7)",
     "source_url": "https://drive.google.com/file/d/1tcCUXO9kk6fpxAU9gJJz3t1GU_4BZ9C3/view",
@@ -226,16 +226,16 @@
     "baseline": 55
   },
   "f": {
-    "x0": 26,
+    "x0": 27,
     "y0": 51,
     "x1": 38,
     "y1": 63,
     "baseline": 60
   },
   "g": {
-    "x0": 43,
+    "x0": 44,
     "y0": 51,
-    "x1": 51,
+    "x1": 50,
     "y1": 58,
     "baseline": 55
   },
@@ -256,7 +256,7 @@
   "j": {
     "x0": 77,
     "y0": 51,
-    "x1": 82,
+    "x1": 81,
     "y1": 60,
     "baseline": 57
   },
@@ -379,126 +379,126 @@
     "y1": 68,
     "baseline": 68
   },
-  "\u0104": {
+  "Ą": {
     "x0": 108,
     "y0": 68,
     "x1": 120,
     "y1": 79,
     "baseline": 76
   },
-  "\u0106": {
+  "Ć": {
     "x0": 125,
     "y0": 68,
     "x1": 132,
     "y1": 79,
     "baseline": 79
   },
-  "\u0118": {
+  "Ę": {
     "x0": 137,
     "y0": 68,
     "x1": 145,
     "y1": 79,
     "baseline": 76
   },
-  "\u0141": {
+  "Ł": {
     "x0": 4,
     "y0": 84,
     "x1": 17,
     "y1": 92,
     "baseline": 92
   },
-  "\u0143": {
+  "Ń": {
     "x0": 22,
     "y0": 84,
     "x1": 40,
     "y1": 95,
     "baseline": 95
   },
-  "\u00d3": {
+  "Ó": {
     "x0": 45,
     "y0": 84,
     "x1": 55,
     "y1": 95,
     "baseline": 95
   },
-  "\u015a": {
+  "Ś": {
     "x0": 60,
     "y0": 84,
     "x1": 71,
     "y1": 96,
     "baseline": 96
   },
-  "\u0179": {
+  "Ź": {
     "x0": 76,
     "y0": 84,
     "x1": 84,
     "y1": 95,
     "baseline": 95
   },
-  "\u017b": {
+  "Ż": {
     "x0": 89,
     "y0": 84,
     "x1": 97,
     "y1": 94,
     "baseline": 94
   },
-  "\u0105": {
+  "ą": {
     "x0": 102,
     "y0": 84,
     "x1": 107,
     "y1": 90,
     "baseline": 88
   },
-  "\u0107": {
+  "ć": {
     "x0": 112,
     "y0": 84,
     "x1": 116,
     "y1": 91,
     "baseline": 91
   },
-  "\u0119": {
+  "ę": {
     "x0": 121,
     "y0": 84,
     "x1": 125,
     "y1": 90,
     "baseline": 88
   },
-  "\u0142": {
+  "ł": {
     "x0": 130,
     "y0": 84,
     "x1": 134,
     "y1": 93,
     "baseline": 93
   },
-  "\u0144": {
+  "ń": {
     "x0": 139,
     "y0": 84,
     "x1": 144,
     "y1": 91,
     "baseline": 91
   },
-  "\u00f3": {
+  "ó": {
     "x0": 149,
     "y0": 84,
     "x1": 153,
     "y1": 91,
     "baseline": 91
   },
-  "\u015b": {
+  "ś": {
     "x0": 4,
     "y0": 101,
     "x1": 9,
     "y1": 108,
     "baseline": 108
   },
-  "\u017a": {
+  "ź": {
     "x0": 14,
     "y0": 101,
     "x1": 18,
     "y1": 108,
     "baseline": 108
   },
-  "\u017c": {
+  "ż": {
     "x0": 23,
     "y0": 101,
     "x1": 27,

@@ -4,81 +4,81 @@
     "description": "Patterns for Cross Stitch (Jenny Brooks Co., 1910, Plate 1) Cross-Stitch Numerals (1-9, 0): crisp 6-row vintage red-on-cream digits.",
     "source_image": "001__p002__c01_numerals.png",
     "sheet_size": [
-      51,
-      6
+      85,
+      14
     ],
     "digit_height": 6,
     "source_publication": "Patterns for Cross Stitch, 1913 — Plate 1 (COPYRIGHT 1910, Jenny Brooks Co., Salem, Mass.; Museum of Fine Arts, Boston copy)",
     "license": "Public Domain (US 1910 original chart, pre-1931); digitized 1-bit bitmap data CC0-1.0"
   },
   "1": {
-    "x0": 0,
-    "y0": 0,
-    "x1": 2,
-    "y1": 5,
-    "baseline": 5
+    "x0": 4,
+    "y0": 4,
+    "x1": 6,
+    "y1": 9,
+    "baseline": 9
   },
   "2": {
-    "x0": 4,
-    "y0": 0,
-    "x1": 7,
-    "y1": 5,
-    "baseline": 5
+    "x0": 11,
+    "y0": 4,
+    "x1": 14,
+    "y1": 9,
+    "baseline": 9
   },
   "3": {
-    "x0": 9,
-    "y0": 0,
-    "x1": 12,
-    "y1": 5,
-    "baseline": 5
+    "x0": 19,
+    "y0": 4,
+    "x1": 22,
+    "y1": 9,
+    "baseline": 9
   },
   "4": {
-    "x0": 15,
-    "y0": 0,
-    "x1": 20,
-    "y1": 5,
-    "baseline": 5
+    "x0": 27,
+    "y0": 4,
+    "x1": 32,
+    "y1": 9,
+    "baseline": 9
   },
   "5": {
-    "x0": 22,
-    "y0": 0,
-    "x1": 25,
-    "y1": 5,
-    "baseline": 5
+    "x0": 37,
+    "y0": 4,
+    "x1": 40,
+    "y1": 9,
+    "baseline": 9
   },
   "6": {
-    "x0": 27,
-    "y0": 0,
-    "x1": 30,
-    "y1": 5,
-    "baseline": 5
+    "x0": 45,
+    "y0": 4,
+    "x1": 48,
+    "y1": 9,
+    "baseline": 9
   },
   "7": {
-    "x0": 32,
-    "y0": 0,
-    "x1": 35,
-    "y1": 5,
-    "baseline": 5
+    "x0": 53,
+    "y0": 4,
+    "x1": 56,
+    "y1": 9,
+    "baseline": 9
   },
   "8": {
-    "x0": 37,
-    "y0": 0,
-    "x1": 40,
-    "y1": 5,
-    "baseline": 5
+    "x0": 61,
+    "y0": 4,
+    "x1": 64,
+    "y1": 9,
+    "baseline": 9
   },
   "9": {
-    "x0": 42,
-    "y0": 0,
-    "x1": 45,
-    "y1": 5,
-    "baseline": 5
+    "x0": 69,
+    "y0": 4,
+    "x1": 72,
+    "y1": 9,
+    "baseline": 9
   },
   "0": {
-    "x0": 47,
-    "y0": 0,
-    "x1": 50,
-    "y1": 5,
-    "baseline": 5
+    "x0": 77,
+    "y0": 4,
+    "x1": 80,
+    "y1": 9,
+    "baseline": 9
   }
 }

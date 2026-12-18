@@ -4,193 +4,193 @@
     "description": "Patterns for Cross Stitch (Jenny Brooks Co., 1910, Plate 4) Floral Cross-Stitch Capitals (A-Z): 10-row uppercase letters with centered rosette flourishes.",
     "source_image": "001__p006__c01_alphabet.png",
     "sheet_size": [
-      85,
-      34
+      133,
+      46
     ],
     "cap_height": 10,
     "source_publication": "Patterns for Cross Stitch, 1913 — Plate 4 (COPYRIGHT 1910, Jenny Brooks Co., Salem, Mass.; Museum of Fine Arts, Boston copy)",
     "license": "Public Domain (US 1910 original chart, pre-1931); digitized 1-bit bitmap data CC0-1.0"
   },
   "A": {
-    "x0": 0,
-    "y0": 0,
-    "x1": 8,
-    "y1": 9,
-    "baseline": 9
+    "x0": 4,
+    "y0": 4,
+    "x1": 12,
+    "y1": 13,
+    "baseline": 13
   },
   "B": {
-    "x0": 10,
-    "y0": 0,
-    "x1": 17,
-    "y1": 9,
-    "baseline": 9
+    "x0": 17,
+    "y0": 4,
+    "x1": 24,
+    "y1": 13,
+    "baseline": 13
   },
   "C": {
-    "x0": 19,
-    "y0": 0,
-    "x1": 26,
-    "y1": 9,
-    "baseline": 9
+    "x0": 29,
+    "y0": 4,
+    "x1": 36,
+    "y1": 13,
+    "baseline": 13
   },
   "D": {
-    "x0": 29,
-    "y0": 0,
-    "x1": 36,
-    "y1": 9,
-    "baseline": 9
+    "x0": 41,
+    "y0": 4,
+    "x1": 48,
+    "y1": 13,
+    "baseline": 13
   },
   "E": {
-    "x0": 38,
-    "y0": 0,
-    "x1": 44,
-    "y1": 9,
-    "baseline": 9
+    "x0": 53,
+    "y0": 4,
+    "x1": 59,
+    "y1": 13,
+    "baseline": 13
   },
   "F": {
-    "x0": 47,
-    "y0": 0,
-    "x1": 53,
-    "y1": 9,
-    "baseline": 9
+    "x0": 64,
+    "y0": 4,
+    "x1": 70,
+    "y1": 13,
+    "baseline": 13
   },
   "G": {
-    "x0": 54,
-    "y0": 0,
-    "x1": 61,
-    "y1": 9,
-    "baseline": 9
+    "x0": 75,
+    "y0": 4,
+    "x1": 82,
+    "y1": 13,
+    "baseline": 13
   },
   "H": {
-    "x0": 63,
-    "y0": 0,
-    "x1": 71,
-    "y1": 9,
-    "baseline": 9
+    "x0": 87,
+    "y0": 4,
+    "x1": 95,
+    "y1": 13,
+    "baseline": 13
   },
   "I": {
-    "x0": 73,
-    "y0": 0,
-    "x1": 77,
-    "y1": 9,
-    "baseline": 9
+    "x0": 100,
+    "y0": 4,
+    "x1": 104,
+    "y1": 13,
+    "baseline": 13
   },
   "J": {
-    "x0": 78,
-    "y0": 0,
-    "x1": 84,
-    "y1": 9,
-    "baseline": 9
+    "x0": 109,
+    "y0": 4,
+    "x1": 115,
+    "y1": 13,
+    "baseline": 13
   },
   "K": {
-    "x0": 0,
-    "y0": 12,
-    "x1": 8,
-    "y1": 21,
-    "baseline": 21
+    "x0": 120,
+    "y0": 4,
+    "x1": 128,
+    "y1": 13,
+    "baseline": 13
   },
   "L": {
-    "x0": 10,
-    "y0": 12,
-    "x1": 15,
-    "y1": 21,
-    "baseline": 21
+    "x0": 4,
+    "y0": 18,
+    "x1": 9,
+    "y1": 27,
+    "baseline": 27
   },
   "M": {
-    "x0": 17,
-    "y0": 12,
-    "x1": 26,
-    "y1": 21,
-    "baseline": 21
+    "x0": 14,
+    "y0": 18,
+    "x1": 23,
+    "y1": 27,
+    "baseline": 27
   },
   "N": {
     "x0": 28,
-    "y0": 12,
+    "y0": 18,
     "x1": 36,
-    "y1": 21,
-    "baseline": 21
+    "y1": 27,
+    "baseline": 27
   },
   "O": {
-    "x0": 38,
-    "y0": 12,
-    "x1": 46,
-    "y1": 21,
-    "baseline": 21
+    "x0": 41,
+    "y0": 18,
+    "x1": 49,
+    "y1": 27,
+    "baseline": 27
   },
   "P": {
-    "x0": 48,
-    "y0": 12,
-    "x1": 54,
-    "y1": 21,
-    "baseline": 21
+    "x0": 54,
+    "y0": 18,
+    "x1": 60,
+    "y1": 27,
+    "baseline": 27
   },
   "Q": {
-    "x0": 56,
-    "y0": 12,
-    "x1": 64,
-    "y1": 21,
-    "baseline": 21
+    "x0": 65,
+    "y0": 18,
+    "x1": 73,
+    "y1": 27,
+    "baseline": 27
   },
   "R": {
-    "x0": 66,
-    "y0": 12,
-    "x1": 74,
-    "y1": 21,
-    "baseline": 21
+    "x0": 78,
+    "y0": 18,
+    "x1": 86,
+    "y1": 27,
+    "baseline": 27
   },
   "S": {
-    "x0": 76,
-    "y0": 12,
-    "x1": 83,
-    "y1": 21,
-    "baseline": 21
+    "x0": 91,
+    "y0": 18,
+    "x1": 98,
+    "y1": 27,
+    "baseline": 27
   },
   "T": {
-    "x0": 0,
-    "y0": 24,
-    "x1": 8,
-    "y1": 33,
-    "baseline": 33
+    "x0": 103,
+    "y0": 18,
+    "x1": 111,
+    "y1": 27,
+    "baseline": 27
   },
   "U": {
-    "x0": 11,
-    "y0": 24,
-    "x1": 18,
-    "y1": 33,
-    "baseline": 33
+    "x0": 116,
+    "y0": 18,
+    "x1": 123,
+    "y1": 27,
+    "baseline": 27
   },
   "V": {
-    "x0": 20,
-    "y0": 24,
-    "x1": 28,
-    "y1": 33,
-    "baseline": 33
+    "x0": 4,
+    "y0": 32,
+    "x1": 12,
+    "y1": 41,
+    "baseline": 41
   },
   "W": {
-    "x0": 30,
-    "y0": 24,
-    "x1": 40,
-    "y1": 33,
-    "baseline": 33
+    "x0": 17,
+    "y0": 32,
+    "x1": 27,
+    "y1": 41,
+    "baseline": 41
   },
   "X": {
-    "x0": 42,
-    "y0": 24,
-    "x1": 50,
-    "y1": 33,
-    "baseline": 33
+    "x0": 32,
+    "y0": 32,
+    "x1": 40,
+    "y1": 41,
+    "baseline": 41
   },
   "Y": {
-    "x0": 52,
-    "y0": 24,
-    "x1": 60,
-    "y1": 33,
-    "baseline": 33
+    "x0": 45,
+    "y0": 32,
+    "x1": 53,
+    "y1": 41,
+    "baseline": 41
   },
   "Z": {
-    "x0": 61,
-    "y0": 24,
-    "x1": 69,
-    "y1": 33,
-    "baseline": 33
+    "x0": 58,
+    "y0": 32,
+    "x1": 66,
+    "y1": 41,
+    "baseline": 41
   }
 }

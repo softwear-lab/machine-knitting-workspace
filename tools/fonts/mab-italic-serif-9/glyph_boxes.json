@@ -1,7 +1,7 @@
 {
   "_meta": {
     "name": "mab-italic-serif-9",
-    "description": "Vintage 9-row italic serif cross-stitch alphabet (A-Z, &, 1-9, synthesized 0, plus 9 uppercase Polish diacritics \u0104 \u0106 \u0118 \u0141 \u0143 \u00d3 \u015a \u0179 \u017b): 9-row cap/digit height, 12-row acute ascender, 3-row ogonek descender.",
+    "description": "Vintage 9-row italic serif cross-stitch alphabet (A-Z, &, 1-9, synthesized 0, plus 9 uppercase Polish diacritics Ą Ć Ę Ł Ń Ó Ś Ź Ż): 9-row cap/digit height, 12-row acute ascender, 3-row ogonek descender.",
     "source_image": "mab_31962004370171__p009__c01_alphabet.png",
     "source_publication": "Vintage red-on-cream cross-stitch/embroidery alphabet plate (Harvard Library barcode 31962004370171, p. 9)",
     "source_url": "https://drive.google.com/file/d/1PbjRg9Gl0sKmq3Ts-UW2RVkPwDX-1zI4/view",
@@ -199,7 +199,7 @@
   },
   "&": {
     "x0": 36,
-    "y0": 43,
+    "y0": 44,
     "x1": 45,
     "y1": 51,
     "baseline": 51
@@ -274,63 +274,63 @@
     "y1": 64,
     "baseline": 64
   },
-  "\u0104": {
+  "Ą": {
     "x0": 39,
     "y0": 56,
     "x1": 50,
     "y1": 67,
     "baseline": 64
   },
-  "\u0106": {
+  "Ć": {
     "x0": 55,
     "y0": 56,
     "x1": 63,
     "y1": 67,
     "baseline": 67
   },
-  "\u0118": {
+  "Ę": {
     "x0": 68,
     "y0": 56,
     "x1": 79,
     "y1": 67,
     "baseline": 64
   },
-  "\u0141": {
+  "Ł": {
     "x0": 84,
     "y0": 56,
     "x1": 93,
     "y1": 64,
     "baseline": 64
   },
-  "\u0143": {
+  "Ń": {
     "x0": 98,
     "y0": 56,
     "x1": 111,
     "y1": 67,
     "baseline": 67
   },
-  "\u00d3": {
+  "Ó": {
     "x0": 116,
     "y0": 56,
     "x1": 125,
     "y1": 67,
     "baseline": 67
   },
-  "\u015a": {
+  "Ś": {
     "x0": 4,
     "y0": 72,
     "x1": 13,
     "y1": 83,
     "baseline": 83
   },
-  "\u0179": {
+  "Ź": {
     "x0": 18,
     "y0": 72,
     "x1": 29,
     "y1": 83,
     "baseline": 83
   },
-  "\u017b": {
+  "Ż": {
     "x0": 34,
     "y0": 72,
     "x1": 45,
