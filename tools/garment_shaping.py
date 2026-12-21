@@ -280,11 +280,8 @@ def compute_sock_plan(sts10: float, rows10: float, eu_size: Optional[str] = "39-
     if bed_mode == "double":
         q = half // 2
         db_bed = f"L{q}–R{q}"
-        cuff_rows = (
-            2 * max(2, _round_half_up(2 * cuff_cm * rows_cm))
-            if cuff_style == "tubular"
-            else _even_rows(cuff_cm * rows_cm)
-        )
+        effective_cuff_style = "tubular"
+        cuff_rows = 2 * max(2, _round_half_up(2 * cuff_cm * rows_cm))
         leg_rows = 2 * max(1, _round_half_up(max(1.0, leg_cm - cuff_cm) * rows_cm))
         foot_len_adj = (
             max(1.0, foot_len * FOOT_LENGTH_FIT - cup_depth_cm / 2)
@@ -294,13 +291,18 @@ def compute_sock_plan(sts10: float, rows10: float, eu_size: Optional[str] = "39-
         foot_rows = 2 * max(1, _round_half_up(foot_len_adj * rows_cm))
         kh_range = f"KH {db_bed}"
         kr_range = f"KR {db_bed}"
+        tip_q = q - k
+        tip_range = f"L{tip_q}–R{tip_q}"
+        tip_working = n - 4 * k
 
         if start_from == "toe":
-            steps.append({"section": "cast-on", "rc": rc, "kind": "caston_db_toe", "needles": db_bed, "dir": "R", "working": n})
-            steps.append({"section": "toe", "rc": rc, "kind": "holdhalf_db", "needles": kr_range, "bed": "KH", "working": half})
-            steps.extend([{**s, "bed": "KH"} for s in _short_row_steps("toe", rc, "left", half, k)])
-            rc += short_rows
-            steps.append({"section": "foot", "rc": rc, "kind": "releasehalf_db", "needles": kr_range, "working": n})
+            steps.append({"section": "cast-on", "rc": rc, "kind": "caston_db_toe", "needles": tip_range, "dir": "R", "working": tip_working})
+            for i in range(k):
+                cur_q = tip_q + (i + 1)
+                cur_w = tip_working + 4 * (i + 1)
+                steps.append({"section": "toe", "rc": rc, "kind": "inc_toe_db", "needles": f"L{cur_q}–R{cur_q}",
+                              "rows": 4, "dir": "RL", "working": cur_w})
+                rc += 4
             steps.append({"section": "foot", "rc": rc, "kind": "knit_db", "rows": foot_rows, "tension": "T6", "dir": "RL", "working": n})
             rc += foot_rows
             steps.append({"section": "heel", "rc": rc, "kind": "holdhalf_db", "needles": kr_range, "bed": "KH", "working": half})
@@ -309,28 +311,15 @@ def compute_sock_plan(sts10: float, rows10: float, eu_size: Optional[str] = "39-
             steps.append({"section": "leg", "rc": rc, "kind": "releasehalf_db", "needles": kr_range, "working": n})
             steps.append({"section": "leg", "rc": rc, "kind": "knit_db", "rows": leg_rows, "tension": "T6", "dir": "RL", "working": n})
             rc += leg_rows
-            if cuff_style == "tubular":
-                steps.append({"section": "cuff", "rc": rc, "kind": "knit_db", "rows": cuff_rows, "tension": "T4", "dir": "RL", "working": n})
-                rc += cuff_rows
-                steps.append({"section": "cuff", "rc": rc, "kind": "tophem_db", "needles": db_bed, "working": n})
-                steps.append({"section": "finish", "rc": rc, "kind": "graft_start", "needles": f"{kh_range} ↔ {kr_range}", "working": half})
-            else:
-                steps.append({"section": "cuff", "rc": rc, "kind": "knit_rib", "rows": cuff_rows, "tension": "T4", "dir": "RL", "working": n})
-                rc += cuff_rows
-                steps.append({"section": "cuff", "rc": rc, "kind": "rib_bindoff", "working": n})
-                steps.append({"section": "finish", "rc": rc, "kind": "graft_start", "needles": f"{kh_range} ↔ {kr_range}", "working": half})
-                steps.append({"section": "finish", "rc": rc, "kind": "seam_cuff", "working": n})
+            steps.append({"section": "cuff", "rc": rc, "kind": "knit_db", "rows": cuff_rows, "tension": "T4", "dir": "RL", "working": n})
+            rc += cuff_rows
+            steps.append({"section": "cuff", "rc": rc, "kind": "tophem_db", "needles": db_bed, "working": n})
+            steps.append({"section": "finish", "rc": rc, "kind": "graft_start", "needles": f"KH {tip_range} ↔ KR {tip_range}", "working": tip_working // 2})
         elif start_from == "tube":
-            if cuff_style == "tubular":
-                steps.append({"section": "cast-on", "rc": rc, "kind": "caston_db_toe", "needles": db_bed, "dir": "R", "working": n})
-                steps.append({"section": "cuff", "rc": rc, "kind": "knit_db", "rows": cuff_rows, "tension": "T4", "dir": "RL", "working": n})
-                rc += cuff_rows
-                steps.append({"section": "cuff", "rc": rc, "kind": "hem_db", "needles": db_bed, "working": n})
-            else:
-                steps.append({"section": "cast-on", "rc": rc, "kind": "caston_db", "needles": db_bed, "dir": "R", "working": n})
-                steps.append({"section": "cuff", "rc": rc, "kind": "knit_rib", "rows": cuff_rows, "tension": "T4", "dir": "RL", "working": n})
-                rc += cuff_rows
-                steps.append({"section": "leg", "rc": rc, "kind": "tubular_start", "needles": db_bed, "working": n})
+            steps.append({"section": "cast-on", "rc": rc, "kind": "caston_db_toe", "needles": db_bed, "dir": "R", "working": n})
+            steps.append({"section": "cuff", "rc": rc, "kind": "knit_db", "rows": cuff_rows, "tension": "T4", "dir": "RL", "working": n})
+            rc += cuff_rows
+            steps.append({"section": "cuff", "rc": rc, "kind": "hem_db", "needles": db_bed, "working": n})
             steps.append({"section": "leg", "rc": rc, "kind": "knit_db", "rows": leg_rows, "tension": "T6", "dir": "RL", "working": n})
             rc += leg_rows
             steps.append({"section": "heel", "rc": rc, "kind": "lifeline", "needles": kh_range, "dir": "L", "working": half})
@@ -343,25 +332,14 @@ def compute_sock_plan(sts10: float, rows10: float, eu_size: Optional[str] = "39-
                 steps.append({"section": "toe", "rc": rc, "kind": "dec_toe_db", "needles": f"L{cur_q}–R{cur_q}",
                               "rows": 4, "dir": "RL", "working": rem_w})
                 rc += 4
-            tip_q = q - k
-            tip_range = f"L{tip_q}–R{tip_q}"
-            tip_working = n - 4 * k
             steps.append({"section": "finish", "rc": rc, "kind": "waste_db", "rows": WASTE_ROWS, "dir": "RL", "working": tip_working})
             steps.append({"section": "finish", "rc": rc, "kind": "graft", "needles": f"KH {tip_range} ↔ KR {tip_range}", "working": tip_working // 2})
             steps.append({"section": "finish", "rc": rc, "kind": "afterthought_heel", "needles": kh_range, "working": half})
-            if cuff_style == "fnr":
-                steps.append({"section": "finish", "rc": rc, "kind": "seam_cuff", "working": n})
         else:
-            if cuff_style == "tubular":
-                steps.append({"section": "cast-on", "rc": rc, "kind": "caston_db_toe", "needles": db_bed, "dir": "R", "working": n})
-                steps.append({"section": "cuff", "rc": rc, "kind": "knit_db", "rows": cuff_rows, "tension": "T4", "dir": "RL", "working": n})
-                rc += cuff_rows
-                steps.append({"section": "cuff", "rc": rc, "kind": "hem_db", "needles": db_bed, "working": n})
-            else:
-                steps.append({"section": "cast-on", "rc": rc, "kind": "caston_db", "needles": db_bed, "dir": "R", "working": n})
-                steps.append({"section": "cuff", "rc": rc, "kind": "knit_rib", "rows": cuff_rows, "tension": "T4", "dir": "RL", "working": n})
-                rc += cuff_rows
-                steps.append({"section": "leg", "rc": rc, "kind": "tubular_start", "needles": db_bed, "working": n})
+            steps.append({"section": "cast-on", "rc": rc, "kind": "caston_db_toe", "needles": db_bed, "dir": "R", "working": n})
+            steps.append({"section": "cuff", "rc": rc, "kind": "knit_db", "rows": cuff_rows, "tension": "T4", "dir": "RL", "working": n})
+            rc += cuff_rows
+            steps.append({"section": "cuff", "rc": rc, "kind": "hem_db", "needles": db_bed, "working": n})
             steps.append({"section": "leg", "rc": rc, "kind": "knit_db", "rows": leg_rows, "tension": "T6", "dir": "RL", "working": n})
             rc += leg_rows
             steps.append({"section": "heel", "rc": rc, "kind": "holdhalf_db", "needles": kr_range, "bed": "KH", "working": half})
@@ -370,13 +348,14 @@ def compute_sock_plan(sts10: float, rows10: float, eu_size: Optional[str] = "39-
             steps.append({"section": "foot", "rc": rc, "kind": "releasehalf_db", "needles": kr_range, "working": n})
             steps.append({"section": "foot", "rc": rc, "kind": "knit_db", "rows": foot_rows, "tension": "T6", "dir": "RL", "working": n})
             rc += foot_rows
-            steps.append({"section": "toe", "rc": rc, "kind": "holdhalf_db", "needles": kr_range, "bed": "KH", "working": half})
-            steps.extend([{**s, "bed": "KH"} for s in _short_row_steps("toe", rc, "left", half, k)])
-            rc += short_rows
-            steps.append({"section": "finish", "rc": rc, "kind": "waste_db", "rows": WASTE_ROWS, "dir": "RL", "working": n})
-            steps.append({"section": "finish", "rc": rc, "kind": "graft", "needles": f"{kh_range} ↔ {kr_range}", "working": half})
-            if cuff_style == "fnr":
-                steps.append({"section": "finish", "rc": rc, "kind": "seam_cuff", "working": n})
+            for i in range(k):
+                cur_q = q - (i + 1)
+                rem_w = n - 4 * (i + 1)
+                steps.append({"section": "toe", "rc": rc, "kind": "dec_toe_db", "needles": f"L{cur_q}–R{cur_q}",
+                              "rows": 4, "dir": "RL", "working": rem_w})
+                rc += 4
+            steps.append({"section": "finish", "rc": rc, "kind": "waste_db", "rows": WASTE_ROWS, "dir": "RL", "working": tip_working})
+            steps.append({"section": "finish", "rc": rc, "kind": "graft", "needles": f"KH {tip_range} ↔ KR {tip_range}", "working": tip_working // 2})
 
         warnings: List[str] = []
         if half > KH930_MAX_NEEDLES:
@@ -387,12 +366,12 @@ def compute_sock_plan(sts10: float, rows10: float, eu_size: Optional[str] = "39-
         return {
             "gauge": {"sts10": sts10, "rows10": rows10},
             "footLengthCm": foot_len, "footCircCm": foot_circ, "easePct": ease_pct,
-            "legCm": leg_cm, "cuffCm": cuff_cm, "bedMode": bed_mode, "cuffStyle": cuff_style,
-            "heelSide": "KH", "toeSide": "KH", "instepSide": "KR",
+            "legCm": leg_cm, "cuffCm": cuff_cm, "bedMode": bed_mode, "cuffStyle": effective_cuff_style,
+            "heelSide": "KH", "toeSide": "KH+KR", "instepSide": "KR",
             "startFrom": start_from,
             "n": n, "half": half, "k": k, "centre": centre,
             "cuffRows": cuff_rows, "legRows": leg_rows, "heelRows": 2 if start_from == "tube" else short_rows,
-            "footRows": foot_rows, "toeRows": short_rows, "totalRows": rc,
+            "footRows": foot_rows, "toeRows": 4 * k, "totalRows": rc,
             "bed": db_bed, "soleRange": kh_range, "instepRange": kr_range,
             "warnings": warnings, "steps": steps,
         }
@@ -514,7 +493,7 @@ def format_sock_step(s: Dict, plan: Dict) -> str:
         return (f"Full Needle Rib (FNR) cast-on (KH+KR {s['needles']}, H pitch, {plan['n']} sts total): "
                 "zigzag row + 3 circular cast-on rows; carriage on the right")
     if kind == "caston_db_toe":
-        return (f"Tubular waste-yarn cast-on (KH+KR {s['needles']}, H pitch, {plan['n']} sts total): "
+        return (f"Tubular waste-yarn cast-on (KH+KR {s['needles']}, H pitch, {s['working']} sts total): "
                 "~8 passes waste yarn + ravel cord; carriage on the right")
     if kind == "knit_rib":
         return (f"Full Needle Rib (FNR) cuff ({s['tension']}): knit {s['rows']} passes (flat strip — "
@@ -547,6 +526,9 @@ def format_sock_step(s: Dict, plan: Dict) -> str:
         return f"Cancel H, knit {s['rows']} circular passes waste yarn on KH+KR ({s['working']} sts) and release"
     if kind == "dec_toe_db":
         return (f"Decrease 1 st at both edges of KH & KR (−4 sts → {s['needles']}, empty outer needles to A); "
+                f"knit {s['rows']} tubular passes (2 rounds)")
+    if kind == "inc_toe_db":
+        return (f"Increase 1 st at both edges of KH & KR (+4 sts → {s['needles']}, bring outer needles to B & e-wrap/pick up bar); "
                 f"knit {s['rows']} tubular passes (2 rounds)")
     if kind == "afterthought_heel":
         return (f"Afterthought heel: pick up loops above & below waste-yarn lifeline on {s['needles']}, "
@@ -1127,7 +1109,7 @@ def build_parser() -> argparse.ArgumentParser:
     pk.add_argument("--cuff-cm", type=float, default=3.0, help="Folded mock-rib hem height")
     pk.add_argument("--heel-side", choices=["left", "right"], default="left")
     pk.add_argument("--bed-mode", choices=["single", "double"], default="single", help="Single-bed flat or double-bed tubular (KH+KR)")
-    pk.add_argument("--cuff-style", choices=["fnr", "tubular"], default="fnr", help="Double-bed cuff style: FNR (sew cuff) or tubular folded (seamless)")
+    pk.add_argument("--cuff-style", choices=["tubular"], default="tubular", help="Double-bed cuff style: tubular folded (seamless)")
     pk.add_argument("--start-from", choices=["cuff", "toe", "tube"], default="cuff", help="Start from cuff, toe, or tube (double-bed afterthought heel)")
     pk.add_argument("--markdown", action="store_true", help="Print RC schedule as a Markdown table")
     pk.add_argument("--json", action="store_true", help="Print the raw plan as JSON")
