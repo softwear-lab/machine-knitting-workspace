@@ -17,6 +17,7 @@ A workbench of CLI tools, AI agent skills, and cloud environment setup for machi
 
 ### Agent Skills (`.agents/skills/`)
 - `brother-kh930-kr850` — Hardware profile, original-electronics-first conventions, and reference library workflow.
+- `kh930-stitch-library` — Growing Brother KH-930 + KR-850 stitch library showcasing SVG example squares with dedicated per-stitch guides (`stitches/`), 1-bit KH-930 charts, and Brother-style SVG diagrams (`assets/`).
 - `punchcard-chart-scanner` — Scan physical punchcards, cross-stitch charts, or crochet filet patterns into 1-to-1 pixel binary PNGs using the Punchcard Scanner CV pipeline (auto-detect + auto-adjust sliders by default, optional Auto-Enhance Contrast).
 - `bitmap-alphabet-chart` — Deterministically extract glyphs from a 1-bit monochrome alphabet bitmap and typeset words or multi-line text into verified 1-bit stitch charts, mirrored KH-930 bitmaps, numbered grids, and gauge previews.
 - `bitmap-font-digitizer` — End-to-end deterministic pipeline for digitizing scanned vintage cross-stitch, filet crochet, or embroidery alphabet plates (single or multi-plate sets) into bit-exact 1-bit built-in font presets with exact major-grid deskewing, color/gridline separation, optional hairline recovery, visual review, and dual-repo installation.

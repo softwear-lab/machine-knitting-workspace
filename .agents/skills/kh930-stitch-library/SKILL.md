@@ -1,0 +1,41 @@
+---
+name: kh930-stitch-library
+description: Growing stitch-structure library for the Brother KH-930 main bed and KR-850 ribber (original electronics first). Showcases each stitch with an SVG example square swatch and links to dedicated per-stitch guides, bit-exact 1-bit KH-930 charts, and Brother-style SVG knitting diagrams. Use whenever the user asks how to knit a specific stitch structure (such as waffle stitch) on the KH-930/KR-850 or wants to save a new stitch recipe to the library.
+---
+# Brother KH-930 + KR-850 Stitch Library
+
+A modular reference library of machine-knitting stitch structures for the **Brother KH-930** (4.5 mm standard gauge, original electronics preferred) and **KR-850 ribber**. Each stitch lives in its own guide under `stitches/` with matching 1-bit KH-930 charts and SVG diagrams under `assets/`.
+
+---
+
+## Stitch Showcase (Example Squares)
+
+| Stitch | Example Square | Bed Setup | Repeat | Guide & Assets |
+| --- | :---: | --- | --- | --- |
+| **Waffle Stitch** | ![Waffle Stitch example square](assets/waffle-stitch-square.svg) | Double-bed (1×1 / FNR) or Single-bed Tuck | 4×4 (custom) · 2×4 (1×1 rib) · ROM `282`/`277`/`256` | [Guide](stitches/waffle-stitch.md) · [1-bit PNG](assets/waffle-stitch-chart.png) · [Chart SVG](assets/waffle-stitch-chart.svg) · [Diagram SVG](assets/waffle-stitch-diagram.svg) |
+
+---
+
+## How to Use This Library
+
+1. **Looking up a stitch**: Find the stitch in the **Stitch Showcase** table above and open its dedicated file in `stitches/<stitch-slug>.md` for needle arrangements, Brother KH-930 console/ROM pattern numbers, KR-850 carriage cam settings, and gauge/weighting notes.
+2. **Preparing a wider or tiled KH-930 bitmap**: Pass any `assets/<stitch-slug>-chart.png` (or minimal repeat PNG) through `tools/kh930_chart_prep.py` (see the `kh930-chart-prep` skill) to tile across your target needle width, preview gauge aspect ratio, or inspect floats.
+
+---
+
+## Convention for Adding New Stitches
+
+Whenever adding a new stitch to this skill, keep each stitch modular and self-contained:
+
+1. **Dedicated stitch guide**: Create `stitches/<stitch-slug>.md` containing:
+   - Overview and fabric behavior (stretch, width spread, right side vs. wrong side)
+   - Original-electronics KH-930 / KR-850 instructions (built-in Stitch World I ROM options, custom `INPUT` / 1-bit chart options, and manual ribber methods where applicable)
+   - Needle arrangement (`P`/`H` half-pitch, racking number, working needle positions `A`/`B`/`D`/`E`) and carriage cam settings (`N`, `KC I`/`KC II`, `TUCK`, `PART`, `MC`, `P`/`N` ribber levers)
+   - Embedded links to the stitch's custom chart and SVG diagrams
+   - Yarn weight, tension, weighting, and troubleshooting tips
+2. **Per-stitch visual & machine assets** in `assets/`:
+   - `assets/<stitch-slug>-square.svg` — `240×240` square SVG swatch illustrating the knitted fabric texture for the main `SKILL.md` showcase table
+   - `assets/<stitch-slug>-chart.png` — bit-exact 1-bit PNG ready for KH-930 upload (`img2track`, BrotherLink, PDD1)
+   - `assets/<stitch-slug>-chart.svg` — Brother-style numbered bottom-up stitch chart SVG with repeat box and legend
+   - `assets/<stitch-slug>-diagram.svg` — technical bed/needle/carriage diagram SVG (when ribber or multi-step carriage settings are involved)
+3. **Register in the Showcase**: Add a new row to the **Stitch Showcase (Example Squares)** table in this `SKILL.md` displaying `![<Stitch Name> example square](assets/<stitch-slug>-square.svg)` and linking to the guide and assets.
