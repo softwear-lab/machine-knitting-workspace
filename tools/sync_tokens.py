@@ -22,6 +22,7 @@ WEB_REPOS = [
     "punchcard-scanner",
     "bitmap-alphabet-chart",
     "garment-shaping-calc",
+    "stitch-library",
 ]
 
 
