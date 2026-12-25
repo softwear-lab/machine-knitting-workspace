@@ -13,6 +13,10 @@ A modular reference library of machine-knitting stitch structures for the **Brot
 | Stitch | Example Square | Bed Setup | Repeat | Guide & Assets |
 | --- | :---: | --- | --- | --- |
 | **Waffle Stitch** | ![Waffle Stitch example square](assets/waffle-stitch-square.svg) | Double-bed (1×1 / FNR) or Single-bed Tuck | 4×4 (custom) · 2×4 (1×1 rib) · ROM `282`/`277`/`256` | [Guide](stitches/waffle-stitch.md) · [1-bit PNG](assets/waffle-stitch-chart.png) · [Chart SVG](assets/waffle-stitch-chart.svg) · [Diagram SVG](assets/waffle-stitch-diagram.svg) |
+| **Fisherman's Rib (Full Brioche)** | ![Fisherman's Rib example square](assets/fishermans-rib-square.svg) | Double-bed 1×1 Rib (`P / 5`) | 2-row opposing tuck cycle | [Guide](stitches/fishermans-rib.md) · [Diagram SVG](assets/fishermans-rib-diagram.svg) |
+| **Half-Fisherman's / English Rib** | ![English Rib example square](assets/english-rib-square.svg) | Double-bed 1×1 Rib (`P / 5`) | 2-row 1-way tuck cycle | [Guide](stitches/english-rib.md) · [Diagram SVG](assets/english-rib-diagram.svg) |
+| **Racked English Rib (Zigzag)** | ![Racked English Rib example square](assets/racked-english-rib-square.svg) | Double-bed 1×1 Rib (`H / 5↔4`) | 4-row racked English rib cycle | [Guide](stitches/racked-english-rib.md) · [Diagram SVG](assets/racked-english-rib-diagram.svg) |
+| **Milano / Ponte di Roma** | ![Milano / Ponte di Roma example square](assets/milano-ponte-square.svg) | Double-bed Full Needle (`H / 5`) | 3-row Milano · 4-row Ponte | [Guide](stitches/milano-ponte.md) · [Diagram SVG](assets/milano-ponte-diagram.svg) |
 
 ---
 
