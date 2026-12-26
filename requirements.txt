@@ -8,3 +8,5 @@ scikit-image
 svgwrite
 knit-script
 playwright
+pyserial
+pytest
