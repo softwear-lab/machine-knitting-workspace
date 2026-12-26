@@ -1,0 +1,603 @@
+{
+  "_meta": {
+    "name": "kirchmaier-script-caps-17",
+    "description": "The New Filet Crochet Book, Number 1 (Hugo W. Kirchmaier, 1912, Plate XV, No. 55, p. 35) 17-mesh ornate filet crochet script capitals (A–Z, constructed J + Polish diacritics).",
+    "source_image": "filet_crochet_book_no_1__p034__c01_no55_alphabet_17m.png",
+    "sheet_size": [
+      204,
+      63
+    ],
+    "cap_height": 17,
+    "source_publication": "The New Filet Crochet Book, Number 1 (Hugo W. Kirchmaier, Toledo, Ohio, 1912; Plate XV, No. 55, 17 meshes, p. 35; scanned from the 1979 House of White Birches reprint)",
+    "license": "Public Domain (1912 US original, pre-1929; digitized 1-bit bitmap data CC0-1.0)"
+  },
+  "A": {
+    "x0": 2,
+    "y0": 2,
+    "x1": 18,
+    "y1": 18,
+    "baseline": 18
+  },
+  "B": {
+    "x0": 23,
+    "y0": 2,
+    "x1": 41,
+    "y1": 18,
+    "baseline": 18
+  },
+  "C": {
+    "x0": 46,
+    "y0": 2,
+    "x1": 57,
+    "y1": 18,
+    "baseline": 18
+  },
+  "D": {
+    "x0": 62,
+    "y0": 2,
+    "x1": 79,
+    "y1": 18,
+    "baseline": 18
+  },
+  "E": {
+    "x0": 84,
+    "y0": 2,
+    "x1": 96,
+    "y1": 18,
+    "baseline": 18
+  },
+  "F": {
+    "x0": 101,
+    "y0": 2,
+    "x1": 119,
+    "y1": 18,
+    "baseline": 18
+  },
+  "G": {
+    "x0": 124,
+    "y0": 2,
+    "x1": 138,
+    "y1": 18,
+    "baseline": 18
+  },
+  "H": {
+    "x0": 143,
+    "y0": 2,
+    "x1": 167,
+    "y1": 18,
+    "baseline": 18
+  },
+  "I": {
+    "x0": 172,
+    "y0": 2,
+    "x1": 189,
+    "y1": 18,
+    "baseline": 18
+  },
+  "J": {
+    "x0": 2,
+    "y0": 23,
+    "x1": 15,
+    "y1": 39,
+    "baseline": 39
+  },
+  "K": {
+    "x0": 20,
+    "y0": 23,
+    "x1": 43,
+    "y1": 39,
+    "baseline": 39
+  },
+  "L": {
+    "x0": 48,
+    "y0": 23,
+    "x1": 63,
+    "y1": 39,
+    "baseline": 39
+  },
+  "M": {
+    "x0": 68,
+    "y0": 23,
+    "x1": 92,
+    "y1": 39,
+    "baseline": 39
+  },
+  "N": {
+    "x0": 97,
+    "y0": 23,
+    "x1": 121,
+    "y1": 39,
+    "baseline": 39
+  },
+  "O": {
+    "x0": 126,
+    "y0": 23,
+    "x1": 138,
+    "y1": 39,
+    "baseline": 39
+  },
+  "P": {
+    "x0": 143,
+    "y0": 23,
+    "x1": 159,
+    "y1": 39,
+    "baseline": 39
+  },
+  "Q": {
+    "x0": 164,
+    "y0": 23,
+    "x1": 176,
+    "y1": 39,
+    "baseline": 39
+  },
+  "R": {
+    "x0": 181,
+    "y0": 23,
+    "x1": 201,
+    "y1": 39,
+    "baseline": 39
+  },
+  "S": {
+    "x0": 2,
+    "y0": 44,
+    "x1": 18,
+    "y1": 60,
+    "baseline": 60
+  },
+  "T": {
+    "x0": 23,
+    "y0": 44,
+    "x1": 41,
+    "y1": 60,
+    "baseline": 60
+  },
+  "U": {
+    "x0": 46,
+    "y0": 44,
+    "x1": 63,
+    "y1": 60,
+    "baseline": 60
+  },
+  "V": {
+    "x0": 68,
+    "y0": 44,
+    "x1": 83,
+    "y1": 60,
+    "baseline": 60
+  },
+  "W": {
+    "x0": 88,
+    "y0": 44,
+    "x1": 111,
+    "y1": 60,
+    "baseline": 60
+  },
+  "X": {
+    "x0": 116,
+    "y0": 44,
+    "x1": 135,
+    "y1": 60,
+    "baseline": 60
+  },
+  "Y": {
+    "x0": 140,
+    "y0": 44,
+    "x1": 154,
+    "y1": 60,
+    "baseline": 60
+  },
+  "Z": {
+    "x0": 159,
+    "y0": 44,
+    "x1": 172,
+    "y1": 60,
+    "baseline": 60
+  },
+  "_composites": {
+    "Ą": {
+      "base": "A",
+      "overlays": [
+        {
+          "dx": 14,
+          "y_rel": 1,
+          "src_pixel": [
+            16,
+            2
+          ]
+        },
+        {
+          "dx": 14,
+          "y_rel": 2,
+          "src_pixel": [
+            16,
+            2
+          ]
+        },
+        {
+          "dx": 15,
+          "y_rel": 3,
+          "src_pixel": [
+            16,
+            2
+          ]
+        },
+        {
+          "dx": 16,
+          "y_rel": 3,
+          "src_pixel": [
+            16,
+            2
+          ]
+        }
+      ]
+    },
+    "Ć": {
+      "base": "C",
+      "overlays": [
+        {
+          "dx": 5,
+          "y_rel": -18,
+          "src_pixel": [
+            16,
+            2
+          ]
+        },
+        {
+          "dx": 6,
+          "y_rel": -19,
+          "src_pixel": [
+            16,
+            2
+          ]
+        },
+        {
+          "dx": 7,
+          "y_rel": -19,
+          "src_pixel": [
+            16,
+            2
+          ]
+        },
+        {
+          "dx": 7,
+          "y_rel": -20,
+          "src_pixel": [
+            16,
+            2
+          ]
+        },
+        {
+          "dx": 8,
+          "y_rel": -20,
+          "src_pixel": [
+            16,
+            2
+          ]
+        }
+      ]
+    },
+    "Ę": {
+      "base": "E",
+      "overlays": [
+        {
+          "dx": 7,
+          "y_rel": 1,
+          "src_pixel": [
+            16,
+            2
+          ]
+        },
+        {
+          "dx": 7,
+          "y_rel": 2,
+          "src_pixel": [
+            16,
+            2
+          ]
+        },
+        {
+          "dx": 8,
+          "y_rel": 3,
+          "src_pixel": [
+            16,
+            2
+          ]
+        },
+        {
+          "dx": 9,
+          "y_rel": 3,
+          "src_pixel": [
+            16,
+            2
+          ]
+        }
+      ]
+    },
+    "Ł": {
+      "base": "L",
+      "overlays": [
+        {
+          "dx": 5,
+          "y_rel": -6,
+          "src_pixel": [
+            16,
+            2
+          ]
+        },
+        {
+          "dx": 6,
+          "y_rel": -6,
+          "src_pixel": [
+            16,
+            2
+          ]
+        },
+        {
+          "dx": 7,
+          "y_rel": -7,
+          "src_pixel": [
+            16,
+            2
+          ]
+        },
+        {
+          "dx": 9,
+          "y_rel": -7,
+          "src_pixel": [
+            16,
+            2
+          ]
+        },
+        {
+          "dx": 10,
+          "y_rel": -7,
+          "src_pixel": [
+            16,
+            2
+          ]
+        },
+        {
+          "dx": 11,
+          "y_rel": -8,
+          "src_pixel": [
+            16,
+            2
+          ]
+        },
+        {
+          "dx": 12,
+          "y_rel": -8,
+          "src_pixel": [
+            16,
+            2
+          ]
+        },
+        {
+          "dx": 13,
+          "y_rel": -9,
+          "src_pixel": [
+            16,
+            2
+          ]
+        }
+      ]
+    },
+    "Ń": {
+      "base": "N",
+      "overlays": [
+        {
+          "dx": 17,
+          "y_rel": -18,
+          "src_pixel": [
+            16,
+            2
+          ]
+        },
+        {
+          "dx": 18,
+          "y_rel": -19,
+          "src_pixel": [
+            16,
+            2
+          ]
+        },
+        {
+          "dx": 19,
+          "y_rel": -19,
+          "src_pixel": [
+            16,
+            2
+          ]
+        },
+        {
+          "dx": 19,
+          "y_rel": -20,
+          "src_pixel": [
+            16,
+            2
+          ]
+        },
+        {
+          "dx": 20,
+          "y_rel": -20,
+          "src_pixel": [
+            16,
+            2
+          ]
+        }
+      ]
+    },
+    "Ó": {
+      "base": "O",
+      "overlays": [
+        {
+          "dx": 6,
+          "y_rel": -18,
+          "src_pixel": [
+            16,
+            2
+          ]
+        },
+        {
+          "dx": 7,
+          "y_rel": -19,
+          "src_pixel": [
+            16,
+            2
+          ]
+        },
+        {
+          "dx": 8,
+          "y_rel": -19,
+          "src_pixel": [
+            16,
+            2
+          ]
+        },
+        {
+          "dx": 8,
+          "y_rel": -20,
+          "src_pixel": [
+            16,
+            2
+          ]
+        },
+        {
+          "dx": 9,
+          "y_rel": -20,
+          "src_pixel": [
+            16,
+            2
+          ]
+        }
+      ]
+    },
+    "Ś": {
+      "base": "S",
+      "overlays": [
+        {
+          "dx": 9,
+          "y_rel": -18,
+          "src_pixel": [
+            16,
+            2
+          ]
+        },
+        {
+          "dx": 10,
+          "y_rel": -19,
+          "src_pixel": [
+            16,
+            2
+          ]
+        },
+        {
+          "dx": 11,
+          "y_rel": -19,
+          "src_pixel": [
+            16,
+            2
+          ]
+        },
+        {
+          "dx": 11,
+          "y_rel": -20,
+          "src_pixel": [
+            16,
+            2
+          ]
+        },
+        {
+          "dx": 12,
+          "y_rel": -20,
+          "src_pixel": [
+            16,
+            2
+          ]
+        }
+      ]
+    },
+    "Ź": {
+      "base": "Z",
+      "overlays": [
+        {
+          "dx": 7,
+          "y_rel": -18,
+          "src_pixel": [
+            16,
+            2
+          ]
+        },
+        {
+          "dx": 8,
+          "y_rel": -19,
+          "src_pixel": [
+            16,
+            2
+          ]
+        },
+        {
+          "dx": 9,
+          "y_rel": -19,
+          "src_pixel": [
+            16,
+            2
+          ]
+        },
+        {
+          "dx": 9,
+          "y_rel": -20,
+          "src_pixel": [
+            16,
+            2
+          ]
+        },
+        {
+          "dx": 10,
+          "y_rel": -20,
+          "src_pixel": [
+            16,
+            2
+          ]
+        }
+      ]
+    },
+    "Ż": {
+      "base": "Z",
+      "overlays": [
+        {
+          "dx": 7,
+          "y_rel": -19,
+          "src_pixel": [
+            16,
+            2
+          ]
+        },
+        {
+          "dx": 8,
+          "y_rel": -19,
+          "src_pixel": [
+            16,
+            2
+          ]
+        },
+        {
+          "dx": 7,
+          "y_rel": -18,
+          "src_pixel": [
+            16,
+            2
+          ]
+        },
+        {
+          "dx": 8,
+          "y_rel": -18,
+          "src_pixel": [
+            16,
+            2
+          ]
+        }
+      ]
+    }
+  }
+}
