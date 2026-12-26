@@ -1,0 +1,341 @@
+{
+  "_meta": {
+    "name": "priscilla-filet-mini-7",
+    "description": "The Priscilla Filet Crochet Book (Belle Robinson, 1911, Figs. 128 & 130, p. 56) compact 7-row serif filet crochet capitals (A\u2013Z + Polish diacritics) paired with matching 6-row numerals (0\u20139).",
+    "source_image": "priscillafiletc00robi__p056__c03_fig128_alpha_small.png + priscillafiletc00robi__p056__c05_fig130_numerals.png",
+    "source_publication": "The Priscilla Filet Crochet Book (Belle Robinson, Priscilla Publishing Co., Boston, 1911, Figs. 128 & 130, p. 56; Archive.org priscillafiletc00robi)",
+    "source_url": "https://archive.org/details/priscillafiletc00robi",
+    "license": "Public Domain (1911 US publication, expired copyright; digitized 1-bit bitmap data CC0-1.0)",
+    "sheet_size": [
+      150,
+      52
+    ],
+    "cap_height": 7,
+    "constructed_glyphs": [
+      "\u0104",
+      "\u0106",
+      "\u0118",
+      "\u0141",
+      "\u0143",
+      "\u00d3",
+      "\u015a",
+      "\u0179",
+      "\u017b"
+    ]
+  },
+  "A": {
+    "x0": 4,
+    "y0": 4,
+    "x1": 10,
+    "y1": 10,
+    "baseline": 10
+  },
+  "B": {
+    "x0": 15,
+    "y0": 4,
+    "x1": 20,
+    "y1": 10,
+    "baseline": 10
+  },
+  "C": {
+    "x0": 25,
+    "y0": 4,
+    "x1": 30,
+    "y1": 10,
+    "baseline": 10
+  },
+  "D": {
+    "x0": 35,
+    "y0": 4,
+    "x1": 41,
+    "y1": 10,
+    "baseline": 10
+  },
+  "E": {
+    "x0": 46,
+    "y0": 4,
+    "x1": 51,
+    "y1": 10,
+    "baseline": 10
+  },
+  "F": {
+    "x0": 56,
+    "y0": 4,
+    "x1": 61,
+    "y1": 10,
+    "baseline": 10
+  },
+  "G": {
+    "x0": 66,
+    "y0": 4,
+    "x1": 72,
+    "y1": 10,
+    "baseline": 10
+  },
+  "H": {
+    "x0": 77,
+    "y0": 4,
+    "x1": 83,
+    "y1": 10,
+    "baseline": 10
+  },
+  "I": {
+    "x0": 88,
+    "y0": 4,
+    "x1": 90,
+    "y1": 10,
+    "baseline": 10
+  },
+  "J": {
+    "x0": 95,
+    "y0": 4,
+    "x1": 100,
+    "y1": 10,
+    "baseline": 10
+  },
+  "K": {
+    "x0": 105,
+    "y0": 4,
+    "x1": 110,
+    "y1": 10,
+    "baseline": 10
+  },
+  "L": {
+    "x0": 115,
+    "y0": 4,
+    "x1": 120,
+    "y1": 10,
+    "baseline": 10
+  },
+  "M": {
+    "x0": 125,
+    "y0": 4,
+    "x1": 133,
+    "y1": 10,
+    "baseline": 10
+  },
+  "N": {
+    "x0": 4,
+    "y0": 15,
+    "x1": 11,
+    "y1": 21,
+    "baseline": 21
+  },
+  "O": {
+    "x0": 16,
+    "y0": 15,
+    "x1": 22,
+    "y1": 21,
+    "baseline": 21
+  },
+  "P": {
+    "x0": 27,
+    "y0": 15,
+    "x1": 32,
+    "y1": 21,
+    "baseline": 21
+  },
+  "Q": {
+    "x0": 37,
+    "y0": 15,
+    "x1": 44,
+    "y1": 21,
+    "baseline": 21
+  },
+  "R": {
+    "x0": 49,
+    "y0": 15,
+    "x1": 55,
+    "y1": 21,
+    "baseline": 21
+  },
+  "S": {
+    "x0": 60,
+    "y0": 15,
+    "x1": 64,
+    "y1": 21,
+    "baseline": 21
+  },
+  "T": {
+    "x0": 69,
+    "y0": 15,
+    "x1": 75,
+    "y1": 21,
+    "baseline": 21
+  },
+  "U": {
+    "x0": 80,
+    "y0": 15,
+    "x1": 87,
+    "y1": 21,
+    "baseline": 21
+  },
+  "V": {
+    "x0": 92,
+    "y0": 15,
+    "x1": 98,
+    "y1": 21,
+    "baseline": 21
+  },
+  "W": {
+    "x0": 103,
+    "y0": 15,
+    "x1": 113,
+    "y1": 21,
+    "baseline": 21
+  },
+  "X": {
+    "x0": 118,
+    "y0": 15,
+    "x1": 124,
+    "y1": 21,
+    "baseline": 21
+  },
+  "Y": {
+    "x0": 129,
+    "y0": 15,
+    "x1": 135,
+    "y1": 21,
+    "baseline": 21
+  },
+  "Z": {
+    "x0": 140,
+    "y0": 15,
+    "x1": 145,
+    "y1": 21,
+    "baseline": 21
+  },
+  "\u0104": {
+    "x0": 4,
+    "y0": 29,
+    "x1": 10,
+    "y1": 37,
+    "baseline": 35
+  },
+  "\u0106": {
+    "x0": 15,
+    "y0": 26,
+    "x1": 20,
+    "y1": 35,
+    "baseline": 35
+  },
+  "\u0118": {
+    "x0": 25,
+    "y0": 29,
+    "x1": 30,
+    "y1": 37,
+    "baseline": 35
+  },
+  "\u0141": {
+    "x0": 35,
+    "y0": 29,
+    "x1": 40,
+    "y1": 35,
+    "baseline": 35
+  },
+  "\u0143": {
+    "x0": 45,
+    "y0": 26,
+    "x1": 52,
+    "y1": 35,
+    "baseline": 35
+  },
+  "\u00d3": {
+    "x0": 57,
+    "y0": 26,
+    "x1": 63,
+    "y1": 35,
+    "baseline": 35
+  },
+  "\u015a": {
+    "x0": 68,
+    "y0": 26,
+    "x1": 72,
+    "y1": 35,
+    "baseline": 35
+  },
+  "\u0179": {
+    "x0": 77,
+    "y0": 26,
+    "x1": 82,
+    "y1": 35,
+    "baseline": 35
+  },
+  "\u017b": {
+    "x0": 87,
+    "y0": 27,
+    "x1": 92,
+    "y1": 35,
+    "baseline": 35
+  },
+  "0": {
+    "x0": 4,
+    "y0": 42,
+    "x1": 7,
+    "y1": 47,
+    "baseline": 47
+  },
+  "1": {
+    "x0": 13,
+    "y0": 42,
+    "x1": 15,
+    "y1": 47,
+    "baseline": 47
+  },
+  "2": {
+    "x0": 20,
+    "y0": 42,
+    "x1": 23,
+    "y1": 47,
+    "baseline": 47
+  },
+  "3": {
+    "x0": 28,
+    "y0": 42,
+    "x1": 31,
+    "y1": 47,
+    "baseline": 47
+  },
+  "4": {
+    "x0": 36,
+    "y0": 42,
+    "x1": 40,
+    "y1": 47,
+    "baseline": 47
+  },
+  "5": {
+    "x0": 45,
+    "y0": 42,
+    "x1": 48,
+    "y1": 47,
+    "baseline": 47
+  },
+  "6": {
+    "x0": 53,
+    "y0": 42,
+    "x1": 56,
+    "y1": 47,
+    "baseline": 47
+  },
+  "7": {
+    "x0": 61,
+    "y0": 42,
+    "x1": 65,
+    "y1": 47,
+    "baseline": 47
+  },
+  "8": {
+    "x0": 70,
+    "y0": 42,
+    "x1": 73,
+    "y1": 47,
+    "baseline": 47
+  },
+  "9": {
+    "x0": 78,
+    "y0": 42,
+    "x1": 81,
+    "y1": 47,
+    "baseline": 47
+  }
+}

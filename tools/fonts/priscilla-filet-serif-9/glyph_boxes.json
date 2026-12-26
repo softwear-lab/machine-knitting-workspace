@@ -1,0 +1,272 @@
+{
+  "_meta": {
+    "name": "priscilla-filet-serif-9",
+    "description": "The Priscilla Filet Crochet Book (Belle Robinson, 1911, Fig. 127, p. 56) & The Priscilla Netting Book (Fig. 99, p. 44) classic 9-row flared-serif capitals (A\u2013Z + Polish diacritics).",
+    "source_image": "priscillafiletc00robi__p056__c02_fig127_alpha_upper.png + priscillanetting00robi__p044__c03_fig99_alpha_k_z.png",
+    "source_publication": "The Priscilla Filet Crochet Book (Belle Robinson, Priscilla Publishing Co., Boston, 1911, Fig. 127, p. 56) & The Priscilla Netting Book (Fig. 99, p. 44)",
+    "source_url": "https://archive.org/details/priscillafiletc00robi",
+    "license": "Public Domain (1911 US publication, expired copyright; digitized 1-bit bitmap data CC0-1.0)",
+    "sheet_size": [
+      187,
+      48
+    ],
+    "cap_height": 9,
+    "constructed_glyphs": [
+      "X",
+      "\u0104",
+      "\u0106",
+      "\u0118",
+      "\u0141",
+      "\u0143",
+      "\u00d3",
+      "\u015a",
+      "\u0179",
+      "\u017b"
+    ]
+  },
+  "A": {
+    "x0": 4,
+    "y0": 4,
+    "x1": 12,
+    "y1": 12,
+    "baseline": 12
+  },
+  "B": {
+    "x0": 17,
+    "y0": 4,
+    "x1": 24,
+    "y1": 12,
+    "baseline": 12
+  },
+  "C": {
+    "x0": 29,
+    "y0": 4,
+    "x1": 35,
+    "y1": 12,
+    "baseline": 12
+  },
+  "D": {
+    "x0": 40,
+    "y0": 4,
+    "x1": 48,
+    "y1": 12,
+    "baseline": 12
+  },
+  "E": {
+    "x0": 53,
+    "y0": 4,
+    "x1": 61,
+    "y1": 12,
+    "baseline": 12
+  },
+  "F": {
+    "x0": 66,
+    "y0": 4,
+    "x1": 74,
+    "y1": 12,
+    "baseline": 12
+  },
+  "G": {
+    "x0": 79,
+    "y0": 4,
+    "x1": 86,
+    "y1": 12,
+    "baseline": 12
+  },
+  "H": {
+    "x0": 91,
+    "y0": 4,
+    "x1": 101,
+    "y1": 12,
+    "baseline": 12
+  },
+  "I": {
+    "x0": 106,
+    "y0": 4,
+    "x1": 110,
+    "y1": 12,
+    "baseline": 12
+  },
+  "J": {
+    "x0": 115,
+    "y0": 4,
+    "x1": 121,
+    "y1": 12,
+    "baseline": 12
+  },
+  "K": {
+    "x0": 126,
+    "y0": 4,
+    "x1": 134,
+    "y1": 12,
+    "baseline": 12
+  },
+  "L": {
+    "x0": 139,
+    "y0": 4,
+    "x1": 147,
+    "y1": 12,
+    "baseline": 12
+  },
+  "M": {
+    "x0": 152,
+    "y0": 4,
+    "x1": 162,
+    "y1": 12,
+    "baseline": 12
+  },
+  "N": {
+    "x0": 4,
+    "y0": 17,
+    "x1": 13,
+    "y1": 25,
+    "baseline": 25
+  },
+  "O": {
+    "x0": 18,
+    "y0": 17,
+    "x1": 25,
+    "y1": 25,
+    "baseline": 25
+  },
+  "P": {
+    "x0": 30,
+    "y0": 17,
+    "x1": 37,
+    "y1": 25,
+    "baseline": 25
+  },
+  "Q": {
+    "x0": 42,
+    "y0": 17,
+    "x1": 50,
+    "y1": 25,
+    "baseline": 25
+  },
+  "R": {
+    "x0": 55,
+    "y0": 17,
+    "x1": 64,
+    "y1": 25,
+    "baseline": 25
+  },
+  "S": {
+    "x0": 69,
+    "y0": 17,
+    "x1": 75,
+    "y1": 25,
+    "baseline": 25
+  },
+  "T": {
+    "x0": 80,
+    "y0": 17,
+    "x1": 90,
+    "y1": 25,
+    "baseline": 25
+  },
+  "U": {
+    "x0": 95,
+    "y0": 17,
+    "x1": 105,
+    "y1": 25,
+    "baseline": 25
+  },
+  "V": {
+    "x0": 110,
+    "y0": 17,
+    "x1": 120,
+    "y1": 25,
+    "baseline": 25
+  },
+  "W": {
+    "x0": 125,
+    "y0": 17,
+    "x1": 141,
+    "y1": 25,
+    "baseline": 25
+  },
+  "X": {
+    "x0": 146,
+    "y0": 17,
+    "x1": 156,
+    "y1": 25,
+    "baseline": 25
+  },
+  "Y": {
+    "x0": 161,
+    "y0": 17,
+    "x1": 169,
+    "y1": 25,
+    "baseline": 25
+  },
+  "Z": {
+    "x0": 174,
+    "y0": 17,
+    "x1": 182,
+    "y1": 25,
+    "baseline": 25
+  },
+  "\u0104": {
+    "x0": 4,
+    "y0": 33,
+    "x1": 13,
+    "y1": 43,
+    "baseline": 41
+  },
+  "\u0106": {
+    "x0": 18,
+    "y0": 30,
+    "x1": 24,
+    "y1": 41,
+    "baseline": 41
+  },
+  "\u0118": {
+    "x0": 29,
+    "y0": 33,
+    "x1": 37,
+    "y1": 43,
+    "baseline": 41
+  },
+  "\u0141": {
+    "x0": 42,
+    "y0": 33,
+    "x1": 50,
+    "y1": 41,
+    "baseline": 41
+  },
+  "\u0143": {
+    "x0": 55,
+    "y0": 30,
+    "x1": 64,
+    "y1": 41,
+    "baseline": 41
+  },
+  "\u00d3": {
+    "x0": 69,
+    "y0": 30,
+    "x1": 76,
+    "y1": 41,
+    "baseline": 41
+  },
+  "\u015a": {
+    "x0": 81,
+    "y0": 30,
+    "x1": 87,
+    "y1": 41,
+    "baseline": 41
+  },
+  "\u0179": {
+    "x0": 92,
+    "y0": 30,
+    "x1": 100,
+    "y1": 41,
+    "baseline": 41
+  },
+  "\u017b": {
+    "x0": 105,
+    "y0": 31,
+    "x1": 113,
+    "y1": 41,
+    "baseline": 41
+  }
+}

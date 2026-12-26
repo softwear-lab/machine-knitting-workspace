@@ -52,7 +52,7 @@ Used with `tools/bitmap_alphabet_chart.py --font <name>` (run `python3 tools/bit
 | `brooks-numerals-6` | `0–9` (10 digits; *Brooks* 1910, Plate 1) | — | `6`-row digit height |
 | `brooks-floral-caps-10` | `A–Z` (26 uppercase; *Brooks* 1910, Plate 4) | — | `10`-row cap height |
 | `dmc-couture-caps-7` | `A–Z`, `0–9` (36 glyphs; *DMC Couture* p. 15) | `Ą Ć Ę Ł Ń Ó Ś Ź Ż` (9) | `7`-row cap & digit height |
-| `dillmont-script-caps-26` | `A–Z`, `&` (27 glyphs; *Dillmont* Tafeln 2–3) | — | `26`-row cap height |
+| `dillmont-script-26` | `A–Z`, `&` (27 glyphs; *Dillmont* Tafeln 2–3) | — | `26`-row cap height |
 | `dillmont-baroque-caps-28` | `A–Z` (26 uppercase; *Dillmont* Tafeln 4–5) | — | `28`-row cap · `3`-row desc |
 | `dillmont-rococo-caps-35` | `A–Z` (26 uppercase; *Dillmont* Tafeln 6–8) | — | `35`-row cap height |
 | `dillmont-holbein-caps-7` | `A–Z`, `Æ`, `0–9`, `.` (38 glyphs; *Dillmont* Tafel 10) | `Ą Ć Ę Ł Ń Ó Ś Ź Ż` (9) | `7`-row cap & digit height |
@@ -60,7 +60,7 @@ Used with `tools/bitmap_alphabet_chart.py --font <name>` (run `python3 tools/bit
 | `dillmont-gothic-caps-10` | `A–Z`, `.` (27 glyphs; *Dillmont* Tafel 10) | `Ą Ć Ę Ł Ń Ó Ś Ź Ż` (9) | `9–10`-row cap · `3–5`-row desc |
 | `italian-cutwork-lower-4` | `a–z` (26 lowercase; *Italian Cutwork* p. 23) | `ą ć ę ł ń ó ś ź ż` (9) | `4` / `9` / `4` rows |
 | `priscilla-blackletter-lower-9` | `a–z` (26 lowercase; *Priscilla Filet* Fig. 126) | `ą ć ę ł ń ó ś ź ż` (9) | `9` / `14` / `3` rows |
-| `antique-cross-stitch-lower-11` | `a–z` (26 lowercase; BSB plate `31962004370189` p. 3) | `ą ć ę ł ń ó ś ź ż` (9) | `7` / `11` / `5` rows |
+| `antique-cross-stitch-12` | `a–z` (26 lowercase; BSB plate `31962004370189` p. 3) | `ą ć ę ł ń ó ś ź ż` (9) | `7` / `11` / `5` rows |
 | `mab-italic-serif-9` | `A–Z`, `&`, `0–9` (37 glyphs; Harvard `31962004370171` p. 9) | `Ą Ć Ę Ł Ń Ó Ś Ź Ż` (9) | `9`-row cap & digit · `12` asc · `3` desc |
 | `mab-ornate-script-9` | `A–Z`, `a–z`, `.` (53 glyphs; Harvard `31962004370171` p. 7) | `Ą–Ż`, `ą–ż` (18) | `5` / `9` cap (`10` asc) / `7` desc |
 
@@ -169,7 +169,7 @@ python3 tools/bitmap_alphabet_chart.py compose \
   --font dmc-couture-caps-7 --text "ZAŻÓŁĆ 1935" --out-dir out/ --ascii
 ```
 
-#### `dillmont-script-caps-26`
+#### `dillmont-script-26`
 [*Alphabete für die Stickerin*](https://archive.org/details/alphabetefrdiest00dill) (*Bibliothek D·M·C*, Thérèse de Dillmont, Mulhouse, ca. 1900, `Tafeln 2–3`, pp. 6–7; Smithsonian Libraries copy) — ornate 26-row calligraphic cross-stitch script capitals (`A–Z`, `&`):
 
 ![dillmont-script-caps-26 font specimen](tools/fonts/dillmont-script-caps-26/preview.png)
@@ -249,7 +249,7 @@ python3 tools/bitmap_alphabet_chart.py compose \
   --font priscilla-blackletter-lower-9 --text "zażółć gęślą jaźń" --out-dir out/ --ascii
 ```
 
-#### `antique-cross-stitch-lower-11`
+#### `antique-cross-stitch-12`
 19th-century German cross-stitch lowercase alphabet (`a–z`, plus 9 lowercase Polish diacritics) digitized from Bayerische Staatsbibliothek plate `mab_31962004370189` p. 3:
 
 ![antique-cross-stitch-lower-11 font specimen](tools/fonts/antique-cross-stitch-lower-11/preview.png)
@@ -282,11 +282,11 @@ python3 tools/bitmap_alphabet_chart.py compose \
 #### Font Sources & License
 - **Priscilla Cross Stitch presets (`priscilla-script-lower-7`, `priscilla-block-lower-7`, `priscilla-simple-caps-7`, `priscilla-block-caps-8`, `priscilla-eleven-mesh-11`)**: Digitized from cross-stitch charts on pages 30–32 of [*Priscilla Juniors' Cross Stitch Book*](https://archive.org/details/PriscillaJuniorsCrossStitchBook) (The Priscilla Publishing Company, Boston, 1914), archived on the Internet Archive.
 - **Priscilla Blackletter (`priscilla-blackletter-lower-9`)**: Digitized from Fig. 126 (p. 56) of [*The Priscilla Filet Crochet Book*](https://archive.org/details/priscillafiletc00robi) (Belle Robinson, Priscilla Publishing Co., Boston, 1911).
-- **Italian Cutwork (`italian-cutwork-lower-4`)**: Digitized from p. 23 (chart `c02`) of [*A Variety of Italian Cutwork*](https://archive.org/details/varietyitaliancu00bost) (Boston, pre-1929).
+- **Italian Cutwork (`italian-cutwork-7`)**: Digitized from p. 23 (charts `c01`–`c02`) of [*A Variety of Italian Cutwork*](https://archive.org/details/varietyitaliancu00bost) (Boston, pre-1929).
 - **Brooks font presets (`brooks-numerals-6`, `brooks-floral-caps-10`)**: Digitized from Plates 1 and 4 (`COPYRIGHT 1910`) of *Patterns for Cross Stitch, 1913* (Jenny Brooks Co., Salem, Mass.; Museum of Fine Arts, Boston copy).
 - **DMC Couture 7 (`dmc-couture-caps-7`)**: Digitized from page 15 of [*L'ABC de la Couture*](https://archive.org/details/abc-de-la-couture) (*Bibliothèque D·M·C*, Éditions Th. de Dillmont, Mulhouse, France; printing `1034`). Public Domain in France/EU (expired 2005).
-- **Dillmont font presets (`dillmont-*`)**: Digitized from `Tafeln 2–8, 10` (pp. 6–12, 14) of [*Alphabete für die Stickerin*](https://archive.org/details/alphabetefrdiest00dill) (*Bibliothek D·M·C*, Thérèse de Dillmont, Mulhouse, ca. 1900; Smithsonian Libraries copy, DOI `10.5479/sil.183208.39088003382769`). Public Domain / CC0 1.0 Universal.
-- **Antique Cross-Stitch Lower (`antique-cross-stitch-lower-11`)**: Digitized from 19th-century German cross-stitch plate `mab_31962004370189` p. 3 (Bayerische Staatsbibliothek; Public Domain).
+- **Dillmont font presets (`dillmont-*`)**: Digitized from `Tafeln 1–8, 10` (pp. 5–12, 14) of [*Alphabete für die Stickerin*](https://archive.org/details/alphabetefrdiest00dill) (*Bibliothek D·M·C*, Thérèse de Dillmont, Mulhouse, ca. 1900; Smithsonian Libraries copy, DOI `10.5479/sil.183208.39088003382769`). Public Domain / CC0 1.0 Universal.
+- **Antique Cross-Stitch Lower (`antique-cross-stitch-12`)**: Digitized from 19th-century German cross-stitch plate `mab_31962004370189` p. 3 (Bayerische Staatsbibliothek; Public Domain).
 - **MAB Italic Serif & Ornate Script (`mab-italic-serif-9`, `mab-ornate-script-9`)**: Digitized from vintage red-on-cream cross-stitch/embroidery plates `mab_31962004370171` pp. 7 & 9 (Harvard Library; Public Domain).
 - **License**: Original 19th-century and 1900–1914 printed needlework charts are in the **Public Domain** (pre-1931 / Smithsonian CC0 1.0); *L'ABC de la Couture* is in the **Public Domain in France/EU**. The digitized 1-bit bitmap sheets (`sheet.pbm`), glyph bounding-box definitions (`glyph_boxes.json`), specimen previews, and added Polish diacritic composites are dedicated to the public domain under [**CC0 1.0 Universal**](https://creativecommons.org/publicdomain/zero/1.0/).
 
