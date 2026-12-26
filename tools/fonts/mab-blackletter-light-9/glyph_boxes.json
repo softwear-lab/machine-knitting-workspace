@@ -1,0 +1,342 @@
+{
+  "_meta": {
+    "name": "mab-blackletter-light-9",
+    "description": "Vintage red-on-cream cross-stitch open/light 9-row Blackletter capitals (A\u2013Z with J aliased to I + Polish diacritics) paired with matching italic numerals (0\u20139) from Harvard Library plate mab_31962004370171 p. 8.",
+    "source_image": "mab_31962004370171__p008__c01_alphabet.png",
+    "source_publication": "Vintage red-on-cream cross-stitch/embroidery alphabet plate (Harvard Library barcode 31962004370171, p. 8)",
+    "source_url": "https://drive.google.com/file/d/1kbA0FNAA5ktax5fOrKEo_7VYxcJw8mDE/view",
+    "license": "Public Domain (19th-century Harvard Library digitized needlework pattern plate; digitized 1-bit bitmap data CC0-1.0)",
+    "sheet_size": [
+      186,
+      70
+    ],
+    "cap_height": 9,
+    "descender_depth": 3,
+    "constructed_glyphs": [
+      "\u0104",
+      "\u0106",
+      "\u0118",
+      "\u0141",
+      "\u0143",
+      "\u00d3",
+      "\u015a",
+      "\u0179",
+      "\u017b"
+    ]
+  },
+  "A": {
+    "x0": 4,
+    "y0": 6,
+    "x1": 13,
+    "y1": 14,
+    "baseline": 14
+  },
+  "B": {
+    "x0": 18,
+    "y0": 6,
+    "x1": 28,
+    "y1": 14,
+    "baseline": 14
+  },
+  "C": {
+    "x0": 33,
+    "y0": 6,
+    "x1": 40,
+    "y1": 14,
+    "baseline": 14
+  },
+  "D": {
+    "x0": 45,
+    "y0": 6,
+    "x1": 53,
+    "y1": 14,
+    "baseline": 14
+  },
+  "E": {
+    "x0": 58,
+    "y0": 6,
+    "x1": 65,
+    "y1": 14,
+    "baseline": 14
+  },
+  "F": {
+    "x0": 70,
+    "y0": 6,
+    "x1": 78,
+    "y1": 17,
+    "baseline": 14
+  },
+  "G": {
+    "x0": 83,
+    "y0": 6,
+    "x1": 91,
+    "y1": 14,
+    "baseline": 14
+  },
+  "H": {
+    "x0": 96,
+    "y0": 4,
+    "x1": 104,
+    "y1": 17,
+    "baseline": 14
+  },
+  "I": {
+    "x0": 109,
+    "y0": 6,
+    "x1": 116,
+    "y1": 17,
+    "baseline": 14
+  },
+  "K": {
+    "x0": 121,
+    "y0": 6,
+    "x1": 129,
+    "y1": 14,
+    "baseline": 14
+  },
+  "L": {
+    "x0": 134,
+    "y0": 6,
+    "x1": 139,
+    "y1": 14,
+    "baseline": 14
+  },
+  "M": {
+    "x0": 144,
+    "y0": 6,
+    "x1": 158,
+    "y1": 14,
+    "baseline": 14
+  },
+  "N": {
+    "x0": 4,
+    "y0": 22,
+    "x1": 14,
+    "y1": 30,
+    "baseline": 30
+  },
+  "O": {
+    "x0": 19,
+    "y0": 22,
+    "x1": 27,
+    "y1": 30,
+    "baseline": 30
+  },
+  "P": {
+    "x0": 32,
+    "y0": 22,
+    "x1": 41,
+    "y1": 33,
+    "baseline": 30
+  },
+  "Q": {
+    "x0": 46,
+    "y0": 22,
+    "x1": 56,
+    "y1": 30,
+    "baseline": 30
+  },
+  "R": {
+    "x0": 61,
+    "y0": 22,
+    "x1": 71,
+    "y1": 30,
+    "baseline": 30
+  },
+  "S": {
+    "x0": 76,
+    "y0": 22,
+    "x1": 84,
+    "y1": 30,
+    "baseline": 30
+  },
+  "T": {
+    "x0": 89,
+    "y0": 22,
+    "x1": 97,
+    "y1": 30,
+    "baseline": 30
+  },
+  "U": {
+    "x0": 102,
+    "y0": 22,
+    "x1": 110,
+    "y1": 30,
+    "baseline": 30
+  },
+  "V": {
+    "x0": 115,
+    "y0": 22,
+    "x1": 125,
+    "y1": 30,
+    "baseline": 30
+  },
+  "W": {
+    "x0": 130,
+    "y0": 22,
+    "x1": 144,
+    "y1": 30,
+    "baseline": 30
+  },
+  "X": {
+    "x0": 149,
+    "y0": 22,
+    "x1": 157,
+    "y1": 30,
+    "baseline": 30
+  },
+  "Y": {
+    "x0": 162,
+    "y0": 22,
+    "x1": 171,
+    "y1": 33,
+    "baseline": 30
+  },
+  "Z": {
+    "x0": 176,
+    "y0": 22,
+    "x1": 181,
+    "y1": 30,
+    "baseline": 30
+  },
+  "\u0104": {
+    "x0": 4,
+    "y0": 41,
+    "x1": 13,
+    "y1": 51,
+    "baseline": 49
+  },
+  "\u0106": {
+    "x0": 18,
+    "y0": 38,
+    "x1": 25,
+    "y1": 49,
+    "baseline": 49
+  },
+  "\u0118": {
+    "x0": 30,
+    "y0": 41,
+    "x1": 37,
+    "y1": 51,
+    "baseline": 49
+  },
+  "\u0141": {
+    "x0": 42,
+    "y0": 41,
+    "x1": 47,
+    "y1": 49,
+    "baseline": 49
+  },
+  "\u0143": {
+    "x0": 52,
+    "y0": 38,
+    "x1": 62,
+    "y1": 49,
+    "baseline": 49
+  },
+  "\u00d3": {
+    "x0": 67,
+    "y0": 38,
+    "x1": 75,
+    "y1": 49,
+    "baseline": 49
+  },
+  "\u015a": {
+    "x0": 80,
+    "y0": 38,
+    "x1": 88,
+    "y1": 49,
+    "baseline": 49
+  },
+  "\u0179": {
+    "x0": 93,
+    "y0": 38,
+    "x1": 98,
+    "y1": 49,
+    "baseline": 49
+  },
+  "\u017b": {
+    "x0": 103,
+    "y0": 39,
+    "x1": 108,
+    "y1": 49,
+    "baseline": 49
+  },
+  "0": {
+    "x0": 4,
+    "y0": 58,
+    "x1": 9,
+    "y1": 63,
+    "baseline": 63
+  },
+  "1": {
+    "x0": 14,
+    "y0": 58,
+    "x1": 17,
+    "y1": 63,
+    "baseline": 63
+  },
+  "2": {
+    "x0": 22,
+    "y0": 58,
+    "x1": 26,
+    "y1": 63,
+    "baseline": 63
+  },
+  "3": {
+    "x0": 31,
+    "y0": 58,
+    "x1": 35,
+    "y1": 63,
+    "baseline": 63
+  },
+  "4": {
+    "x0": 40,
+    "y0": 58,
+    "x1": 46,
+    "y1": 63,
+    "baseline": 63
+  },
+  "5": {
+    "x0": 51,
+    "y0": 58,
+    "x1": 56,
+    "y1": 63,
+    "baseline": 63
+  },
+  "6": {
+    "x0": 61,
+    "y0": 56,
+    "x1": 67,
+    "y1": 63,
+    "baseline": 63
+  },
+  "7": {
+    "x0": 72,
+    "y0": 58,
+    "x1": 79,
+    "y1": 65,
+    "baseline": 63
+  },
+  "8": {
+    "x0": 84,
+    "y0": 58,
+    "x1": 89,
+    "y1": 63,
+    "baseline": 63
+  },
+  "9": {
+    "x0": 94,
+    "y0": 58,
+    "x1": 100,
+    "y1": 65,
+    "baseline": 63
+  },
+  "J": {
+    "x0": 109,
+    "y0": 6,
+    "x1": 116,
+    "y1": 17,
+    "baseline": 14
+  }
+}

@@ -1,0 +1,342 @@
+{
+  "_meta": {
+    "name": "italian-cutwork-uncial-10",
+    "description": "A Variety of Italian Cutwork (Boston, p. 28) ornate 10-row Uncial/Lombardic filet/cutwork capitals (A\u2013Z + Polish diacritics) paired with 7-row numerals (0\u20139).",
+    "source_image": "varietyitaliancu00bost__p028__c01_alphabet_numerals.png",
+    "source_publication": "A Variety of Italian Cutwork (Boston, p. 28; Archive.org varietyitaliancu00bost)",
+    "source_url": "https://archive.org/details/varietyitaliancu00bost",
+    "license": "Public Domain (historical pre-1929 needlework pattern book; digitized 1-bit bitmap data CC0-1.0)",
+    "sheet_size": [
+      206,
+      67
+    ],
+    "cap_height": 10,
+    "descender_depth": 5,
+    "constructed_glyphs": [
+      "\u0104",
+      "\u0106",
+      "\u0118",
+      "\u0141",
+      "\u0143",
+      "\u00d3",
+      "\u015a",
+      "\u0179",
+      "\u017b"
+    ]
+  },
+  "A": {
+    "x0": 4,
+    "y0": 4,
+    "x1": 16,
+    "y1": 13,
+    "baseline": 13
+  },
+  "B": {
+    "x0": 21,
+    "y0": 4,
+    "x1": 32,
+    "y1": 13,
+    "baseline": 13
+  },
+  "C": {
+    "x0": 37,
+    "y0": 4,
+    "x1": 45,
+    "y1": 13,
+    "baseline": 13
+  },
+  "D": {
+    "x0": 50,
+    "y0": 4,
+    "x1": 59,
+    "y1": 13,
+    "baseline": 13
+  },
+  "E": {
+    "x0": 64,
+    "y0": 4,
+    "x1": 70,
+    "y1": 13,
+    "baseline": 13
+  },
+  "F": {
+    "x0": 75,
+    "y0": 4,
+    "x1": 84,
+    "y1": 13,
+    "baseline": 13
+  },
+  "G": {
+    "x0": 89,
+    "y0": 4,
+    "x1": 96,
+    "y1": 13,
+    "baseline": 13
+  },
+  "H": {
+    "x0": 101,
+    "y0": 4,
+    "x1": 111,
+    "y1": 13,
+    "baseline": 13
+  },
+  "I": {
+    "x0": 116,
+    "y0": 4,
+    "x1": 121,
+    "y1": 13,
+    "baseline": 13
+  },
+  "J": {
+    "x0": 126,
+    "y0": 4,
+    "x1": 134,
+    "y1": 13,
+    "baseline": 13
+  },
+  "K": {
+    "x0": 139,
+    "y0": 4,
+    "x1": 151,
+    "y1": 13,
+    "baseline": 13
+  },
+  "L": {
+    "x0": 156,
+    "y0": 4,
+    "x1": 164,
+    "y1": 13,
+    "baseline": 13
+  },
+  "M": {
+    "x0": 169,
+    "y0": 4,
+    "x1": 183,
+    "y1": 13,
+    "baseline": 13
+  },
+  "N": {
+    "x0": 4,
+    "y0": 18,
+    "x1": 16,
+    "y1": 27,
+    "baseline": 27
+  },
+  "O": {
+    "x0": 21,
+    "y0": 18,
+    "x1": 30,
+    "y1": 27,
+    "baseline": 27
+  },
+  "P": {
+    "x0": 35,
+    "y0": 18,
+    "x1": 43,
+    "y1": 27,
+    "baseline": 27
+  },
+  "Q": {
+    "x0": 48,
+    "y0": 18,
+    "x1": 58,
+    "y1": 29,
+    "baseline": 27
+  },
+  "R": {
+    "x0": 63,
+    "y0": 18,
+    "x1": 76,
+    "y1": 27,
+    "baseline": 27
+  },
+  "S": {
+    "x0": 81,
+    "y0": 18,
+    "x1": 89,
+    "y1": 27,
+    "baseline": 27
+  },
+  "T": {
+    "x0": 94,
+    "y0": 18,
+    "x1": 104,
+    "y1": 27,
+    "baseline": 27
+  },
+  "U": {
+    "x0": 109,
+    "y0": 18,
+    "x1": 119,
+    "y1": 27,
+    "baseline": 27
+  },
+  "V": {
+    "x0": 124,
+    "y0": 18,
+    "x1": 134,
+    "y1": 27,
+    "baseline": 27
+  },
+  "W": {
+    "x0": 139,
+    "y0": 18,
+    "x1": 153,
+    "y1": 27,
+    "baseline": 27
+  },
+  "X": {
+    "x0": 158,
+    "y0": 18,
+    "x1": 170,
+    "y1": 27,
+    "baseline": 27
+  },
+  "Y": {
+    "x0": 175,
+    "y0": 18,
+    "x1": 186,
+    "y1": 32,
+    "baseline": 27
+  },
+  "Z": {
+    "x0": 191,
+    "y0": 18,
+    "x1": 201,
+    "y1": 27,
+    "baseline": 27
+  },
+  "\u0104": {
+    "x0": 4,
+    "y0": 40,
+    "x1": 16,
+    "y1": 51,
+    "baseline": 49
+  },
+  "\u0106": {
+    "x0": 21,
+    "y0": 37,
+    "x1": 29,
+    "y1": 49,
+    "baseline": 49
+  },
+  "\u0118": {
+    "x0": 34,
+    "y0": 40,
+    "x1": 40,
+    "y1": 51,
+    "baseline": 49
+  },
+  "\u0141": {
+    "x0": 45,
+    "y0": 40,
+    "x1": 53,
+    "y1": 49,
+    "baseline": 49
+  },
+  "\u0143": {
+    "x0": 58,
+    "y0": 37,
+    "x1": 70,
+    "y1": 49,
+    "baseline": 49
+  },
+  "\u00d3": {
+    "x0": 75,
+    "y0": 37,
+    "x1": 84,
+    "y1": 49,
+    "baseline": 49
+  },
+  "\u015a": {
+    "x0": 89,
+    "y0": 37,
+    "x1": 97,
+    "y1": 49,
+    "baseline": 49
+  },
+  "\u0179": {
+    "x0": 102,
+    "y0": 37,
+    "x1": 112,
+    "y1": 49,
+    "baseline": 49
+  },
+  "\u017b": {
+    "x0": 117,
+    "y0": 38,
+    "x1": 127,
+    "y1": 49,
+    "baseline": 49
+  },
+  "0": {
+    "x0": 4,
+    "y0": 56,
+    "x1": 9,
+    "y1": 62,
+    "baseline": 62
+  },
+  "1": {
+    "x0": 14,
+    "y0": 56,
+    "x1": 16,
+    "y1": 62,
+    "baseline": 62
+  },
+  "2": {
+    "x0": 21,
+    "y0": 56,
+    "x1": 25,
+    "y1": 62,
+    "baseline": 62
+  },
+  "3": {
+    "x0": 30,
+    "y0": 56,
+    "x1": 33,
+    "y1": 62,
+    "baseline": 62
+  },
+  "4": {
+    "x0": 38,
+    "y0": 56,
+    "x1": 43,
+    "y1": 62,
+    "baseline": 62
+  },
+  "5": {
+    "x0": 48,
+    "y0": 56,
+    "x1": 52,
+    "y1": 62,
+    "baseline": 62
+  },
+  "6": {
+    "x0": 57,
+    "y0": 56,
+    "x1": 61,
+    "y1": 62,
+    "baseline": 62
+  },
+  "7": {
+    "x0": 66,
+    "y0": 56,
+    "x1": 71,
+    "y1": 62,
+    "baseline": 62
+  },
+  "8": {
+    "x0": 76,
+    "y0": 56,
+    "x1": 79,
+    "y1": 62,
+    "baseline": 62
+  },
+  "9": {
+    "x0": 84,
+    "y0": 56,
+    "x1": 88,
+    "y1": 62,
+    "baseline": 62
+  }
+}

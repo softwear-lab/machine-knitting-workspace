@@ -1,0 +1,344 @@
+{
+  "_meta": {
+    "name": "mab-gothic-lower-7",
+    "description": "Vintage red-on-cream cross-stitch narrow Gothic lowercase alphabet (a\u2013z + Polish diacritics) and matching 7-row numerals (0\u20139) from Harvard Library plate mab_31962004370171 p. 5.",
+    "source_image": "mab_31962004370171__p005__c01_alphabet.png",
+    "source_publication": "Vintage red-on-cream cross-stitch/embroidery alphabet plate (Harvard Library barcode 31962004370171, p. 5)",
+    "source_url": "https://drive.google.com/file/d/1WJPFhI8vp4FdmKe0IQmr-14WloQ35Nsu/view",
+    "license": "Public Domain (19th-century Harvard Library digitized needlework pattern plate; digitized 1-bit bitmap data CC0-1.0)",
+    "sheet_size": [
+      121,
+      69
+    ],
+    "x_height": 7,
+    "ascender_height": 10,
+    "descender_depth": 4,
+    "constructed_glyphs": [
+      "j",
+      "\u0105",
+      "\u0107",
+      "\u0119",
+      "\u0142",
+      "\u0144",
+      "\u00f3",
+      "\u015b",
+      "\u017a",
+      "\u017c"
+    ]
+  },
+  "a": {
+    "x0": 4,
+    "y0": 7,
+    "x1": 8,
+    "y1": 13,
+    "baseline": 13
+  },
+  "b": {
+    "x0": 13,
+    "y0": 4,
+    "x1": 16,
+    "y1": 13,
+    "baseline": 13
+  },
+  "c": {
+    "x0": 21,
+    "y0": 7,
+    "x1": 25,
+    "y1": 13,
+    "baseline": 13
+  },
+  "d": {
+    "x0": 30,
+    "y0": 4,
+    "x1": 33,
+    "y1": 13,
+    "baseline": 13
+  },
+  "e": {
+    "x0": 38,
+    "y0": 7,
+    "x1": 41,
+    "y1": 13,
+    "baseline": 13
+  },
+  "f": {
+    "x0": 46,
+    "y0": 4,
+    "x1": 50,
+    "y1": 13,
+    "baseline": 13
+  },
+  "g": {
+    "x0": 55,
+    "y0": 7,
+    "x1": 59,
+    "y1": 17,
+    "baseline": 13
+  },
+  "h": {
+    "x0": 64,
+    "y0": 4,
+    "x1": 67,
+    "y1": 17,
+    "baseline": 13
+  },
+  "i": {
+    "x0": 72,
+    "y0": 4,
+    "x1": 74,
+    "y1": 13,
+    "baseline": 13
+  },
+  "j": {
+    "x0": 79,
+    "y0": 4,
+    "x1": 81,
+    "y1": 17,
+    "baseline": 13
+  },
+  "k": {
+    "x0": 87,
+    "y0": 4,
+    "x1": 91,
+    "y1": 13,
+    "baseline": 13
+  },
+  "l": {
+    "x0": 96,
+    "y0": 4,
+    "x1": 97,
+    "y1": 13,
+    "baseline": 13
+  },
+  "m": {
+    "x0": 102,
+    "y0": 7,
+    "x1": 110,
+    "y1": 13,
+    "baseline": 13
+  },
+  "n": {
+    "x0": 4,
+    "y0": 24,
+    "x1": 9,
+    "y1": 30,
+    "baseline": 30
+  },
+  "o": {
+    "x0": 14,
+    "y0": 24,
+    "x1": 17,
+    "y1": 30,
+    "baseline": 30
+  },
+  "p": {
+    "x0": 22,
+    "y0": 24,
+    "x1": 26,
+    "y1": 33,
+    "baseline": 30
+  },
+  "q": {
+    "x0": 31,
+    "y0": 24,
+    "x1": 34,
+    "y1": 33,
+    "baseline": 30
+  },
+  "r": {
+    "x0": 39,
+    "y0": 24,
+    "x1": 43,
+    "y1": 30,
+    "baseline": 30
+  },
+  "s": {
+    "x0": 48,
+    "y0": 24,
+    "x1": 51,
+    "y1": 30,
+    "baseline": 30
+  },
+  "t": {
+    "x0": 56,
+    "y0": 22,
+    "x1": 58,
+    "y1": 30,
+    "baseline": 30
+  },
+  "u": {
+    "x0": 63,
+    "y0": 24,
+    "x1": 68,
+    "y1": 30,
+    "baseline": 30
+  },
+  "v": {
+    "x0": 73,
+    "y0": 24,
+    "x1": 77,
+    "y1": 30,
+    "baseline": 30
+  },
+  "w": {
+    "x0": 82,
+    "y0": 24,
+    "x1": 89,
+    "y1": 30,
+    "baseline": 30
+  },
+  "x": {
+    "x0": 94,
+    "y0": 24,
+    "x1": 98,
+    "y1": 34,
+    "baseline": 30
+  },
+  "y": {
+    "x0": 103,
+    "y0": 24,
+    "x1": 107,
+    "y1": 33,
+    "baseline": 30
+  },
+  "z": {
+    "x0": 112,
+    "y0": 24,
+    "x1": 116,
+    "y1": 34,
+    "baseline": 30
+  },
+  "\u0105": {
+    "x0": 4,
+    "y0": 42,
+    "x1": 8,
+    "y1": 50,
+    "baseline": 48
+  },
+  "\u0107": {
+    "x0": 13,
+    "y0": 39,
+    "x1": 17,
+    "y1": 48,
+    "baseline": 48
+  },
+  "\u0119": {
+    "x0": 22,
+    "y0": 42,
+    "x1": 25,
+    "y1": 50,
+    "baseline": 48
+  },
+  "\u0142": {
+    "x0": 30,
+    "y0": 39,
+    "x1": 32,
+    "y1": 48,
+    "baseline": 48
+  },
+  "\u0144": {
+    "x0": 37,
+    "y0": 39,
+    "x1": 42,
+    "y1": 48,
+    "baseline": 48
+  },
+  "\u00f3": {
+    "x0": 47,
+    "y0": 39,
+    "x1": 50,
+    "y1": 48,
+    "baseline": 48
+  },
+  "\u015b": {
+    "x0": 55,
+    "y0": 39,
+    "x1": 58,
+    "y1": 48,
+    "baseline": 48
+  },
+  "\u017a": {
+    "x0": 63,
+    "y0": 39,
+    "x1": 67,
+    "y1": 52,
+    "baseline": 48
+  },
+  "\u017c": {
+    "x0": 72,
+    "y0": 40,
+    "x1": 76,
+    "y1": 52,
+    "baseline": 48
+  },
+  "0": {
+    "x0": 4,
+    "y0": 58,
+    "x1": 7,
+    "y1": 64,
+    "baseline": 64
+  },
+  "1": {
+    "x0": 12,
+    "y0": 57,
+    "x1": 14,
+    "y1": 64,
+    "baseline": 64
+  },
+  "2": {
+    "x0": 19,
+    "y0": 58,
+    "x1": 22,
+    "y1": 64,
+    "baseline": 64
+  },
+  "3": {
+    "x0": 27,
+    "y0": 58,
+    "x1": 30,
+    "y1": 64,
+    "baseline": 64
+  },
+  "4": {
+    "x0": 35,
+    "y0": 58,
+    "x1": 39,
+    "y1": 64,
+    "baseline": 64
+  },
+  "5": {
+    "x0": 44,
+    "y0": 58,
+    "x1": 48,
+    "y1": 64,
+    "baseline": 64
+  },
+  "6": {
+    "x0": 53,
+    "y0": 57,
+    "x1": 56,
+    "y1": 64,
+    "baseline": 64
+  },
+  "7": {
+    "x0": 61,
+    "y0": 58,
+    "x1": 65,
+    "y1": 64,
+    "baseline": 64
+  },
+  "8": {
+    "x0": 70,
+    "y0": 58,
+    "x1": 73,
+    "y1": 64,
+    "baseline": 64
+  },
+  "9": {
+    "x0": 78,
+    "y0": 58,
+    "x1": 81,
+    "y1": 64,
+    "baseline": 64
+  }
+}
