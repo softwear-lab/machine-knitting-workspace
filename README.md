@@ -25,6 +25,7 @@ A workbench of CLI tools, AI agent skills, and cloud environment setup for machi
 - `pdf-pattern-book-extractor` — Audits scanned knitting, cross-stitch, filet crochet, or embroidery PDF books for public-domain/license status and duplicates, then extracts individual scanner-ready chart PNGs with contact-sheet QA.
 - `drive-chart-triage` — Visually classifies extracted pattern/chart PNGs in Google Drive (e.g., separating alphabet/monogram plates from pictorial charts) and sorts them into subfolders with resumable checkpointing.
 - `kh930-chart-prep` — Pattern preparation, float validation, mirroring reminders, and KR-850 DBJ color-separation workflows.
+- `kh930-pdd-upload` — Python 3 PDD1 / FB-100 serial floppy upload workflow (`tools/kh930_pdd_upload.py`), L-Carriage lace + Memo compilation, emulator vs. AYAB limitations, and reference licenses.
 - `garment-shaping-calc` — Gauge conversion and Brother Row Counter (`RC`) shaping workflows, including flat single-bed short-row sock schedules (cuff-down and toe-up).
 - `km-book-index` — Fast lookup workflow for scanned reference PDFs using a cached `KM_BOOKS_INDEX.md` index (bring your own Google Drive folder/file IDs).
 

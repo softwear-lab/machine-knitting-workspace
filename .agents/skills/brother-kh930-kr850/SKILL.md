@@ -29,6 +29,8 @@ Typical library books supported by this workflow:
 
 - **`km-book-index`**: Fast lookup into scanned reference PDFs via `KM_BOOKS_INDEX.md` and `tools/km_book_index.py`.
 - **`kh930-chart-prep`**: Pattern analysis, dithering, mirroring, Fair Isle float checking, SVG grids, and KR-850 DBJ color separations via `tools/kh930_chart_prep.py`.
+- **`kh930-pdd-upload`**: Python 3 PDD1 / FB-100 serial floppy emulation, KH-930 2 KB track packing, L-Carriage `.lace` compilation + Memo prompts, and emulator vs. AYAB trade-offs via `tools/kh930_pdd_upload.py`.
+- **`kh930-stitch-library`**: Modular KH-930 + KR-850 stitch recipes with SVG swatches, technical bed diagrams, and 1-bit charts.
 - **`garment-shaping-calc`**: Swatch gauge metrics and Brother row-by-row shaping schedules (tapers, short-row shoulders, curved armholes/necklines) via `tools/garment_shaping.py`.
 - **Preinstalled libraries**:
   - PDF/OCR: `poppler-utils`, `tesseract-ocr`, `pymupdf`, `pytesseract`

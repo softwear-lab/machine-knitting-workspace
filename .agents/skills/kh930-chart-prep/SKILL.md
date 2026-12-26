@@ -51,10 +51,14 @@ python3 tools/kh930_chart_prep.py dbj-sep design.png \
   --mirror
 ```
 
+## Uploading Prepared Charts to the KH-930 (`kh930-pdd-upload` Skill)
+
+Once your 1-bit PNG/BMP chart (or DBJ separation) is ready, use the **`kh930-pdd-upload`** skill (`tools/kh930_pdd_upload.py`) to pack it into 2,048-byte KH-930 track `.dat` files (with automatic multi-track splitting and optional L-Carriage Memo prompts) and upload it over an FTDI `TTL-232R-5V` serial cable via `551` floppy emulation — keeping 100% original KH-930 electronics without AYAB.
+
 ## Reference Format Docs (Offline KH-930 Track Inspection)
 
 Cloned by `.agents/environment.json` into `tools/kh930-ref/`:
 - `tools/kh930-ref/adafruit-knitting_machine` (`brother.py`, `dumppattern.py`, `insertpattern.py`, `PDDemulate.py`)
 - `tools/kh930-ref/knittington` (`doc/diskimage_format.txt`, `doc/kh940_format.txt`, `doc/lace_format.rst`)
 
-Note: Cloud environments do not attach directly to a local USB/FTDI serial cable—generate 1-bit PNG/BMP charts (for `img2track` / BrotherLink) or `.dat` track files here, and run the serial upload step locally.
+Note: Cloud environments do not attach directly to a local USB/FTDI serial cable—generate 1-bit PNG/BMP charts or `.dat` track files here (`kh930_pdd_upload.py pack`), and run the serial upload step (`kh930_pdd_upload.py upload` or `serve`) locally.
