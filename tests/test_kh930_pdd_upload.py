@@ -258,3 +258,98 @@ def test_cli_pack_and_inspect(
     out_insp = capsys.readouterr().out
     assert "Pattern 901: 4 sts x 4 rows" in out_insp
     assert "██" in out_insp
+
+
+def test_memo_nibble_encode_decode_roundtrip() -> None:
+    grid = np.zeros((5, 8), dtype=np.uint8)
+    memos = (
+        pdd.MEMO_NORMAL_LACE,
+        pdd.MEMO_NORMAL_LACE,
+        pdd.MEMO_K_CARRIAGE,
+        pdd.MEMO_FINE_LACE,
+        pdd.MEMO_K_CARRIAGE,
+    )
+    track = pdd.build_kh930_track([(901, grid, memos)])
+    entries = pdd.parse_kh930_track(track)
+    assert len(entries) == 1
+    assert entries[0].memos == memos
+
+
+def test_parse_memo_spec_string_and_file(tmp_path: Path) -> None:
+    parsed = pdd.parse_memo_spec("L*, L, K2, F*, 0, 4", expected_rows=6)
+    assert parsed == (0xA, 0xA, 0x2, 0xB, 0x0, 0x4)
+
+    memo_file = tmp_path / "sample.memo"
+    memo_file.write_text("L* # pass 1\nK2 # pass 2\nF* # pass 3\n", encoding="utf-8")
+    assert pdd.parse_memo_spec(str(memo_file), expected_rows=3) == (0xA, 0x2, 0xB)
+
+    with pytest.raises(ValueError, match="Memo length"):
+        pdd.parse_memo_spec("L, K2", expected_rows=4)
+
+
+def test_compile_lace_normal_and_fine_plus_validation() -> None:
+    lace_src = "# Simple eyelet & fine-lace test\n..>..<..\n../..\\..\n........"
+    grid, memos = pdd.compile_lace_text(lace_src)
+    assert grid.shape[1] == 8
+    # Bottom line "........" -> 1 K2 pass
+    # Middle line "../..\\.." -> 2 transfer passes + 1 empty fine pass + 1 K2 = 4 passes
+    # Top line "..>..<.." -> 2 transfer passes + 1 empty normal pass + 1 K2 = 4 passes
+    assert grid.shape[0] == 9
+    assert memos == (
+        pdd.MEMO_K_CARRIAGE,
+        pdd.MEMO_FINE_LACE,
+        pdd.MEMO_FINE_LACE,
+        pdd.MEMO_FINE_LACE,
+        pdd.MEMO_K_CARRIAGE,
+        pdd.MEMO_NORMAL_LACE,
+        pdd.MEMO_NORMAL_LACE,
+        pdd.MEMO_NORMAL_LACE,
+        pdd.MEMO_K_CARRIAGE,
+    )
+
+    # Invalid adjacent double transfer must be rejected
+    with pytest.raises(ValueError, match="invalid adjacent transfer"):
+        pdd.compile_lace_text("..<<....\n")
+    with pytest.raises(ValueError, match="invalid adjacent transfer"):
+        pdd.compile_lace_text("..//....\n")
+
+
+def test_lace_auto_split_snaps_to_k_carriage_boundaries() -> None:
+    # Build a 160-stitch wide lace chart with 30 lace rows -> 120 passes (~2460 B -> 3 tracks)
+    row_pattern = ("..>..<.." * 20)[:160]
+    lace_src = "\n".join([row_pattern] * 30)
+    grid, memos = pdd.compile_lace_text(lace_src)
+    assert grid.shape == (120, 160)
+
+    bands = pdd.split_grid_for_tracks(grid, memos=memos)
+    assert len(bands) >= 3
+    for _, _, band_grid, band_memos in bands:
+        assert band_memos is not None
+        assert len(band_memos) == band_grid.shape[0]
+        # Every band must end cleanly on a K-Carriage knit pass (never mid-L-Carriage transfer)
+        assert band_memos[-1] == pdd.MEMO_K_CARRIAGE
+
+
+def test_cli_compile_lace_and_pack_inspect(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    lace_file = tmp_path / "eyelet.lace"
+    lace_file.write_text("..>..<..\n........\n", encoding="utf-8")
+
+    out_png = tmp_path / "eyelet.png"
+    assert (
+        pdd.main(["compile-lace", str(lace_file), "-o", str(out_png), "--ascii"]) == 0
+    )
+    assert out_png.is_file()
+    assert out_png.with_suffix(".memo").is_file()
+
+    # Packing the .lace file directly should preserve memos in the KH-930 track
+    disk_dir = tmp_path / "disk"
+    assert pdd.main(["pack", str(lace_file), "--disk-dir", str(disk_dir)]) == 0
+    capsys.readouterr()
+
+    assert pdd.main(["inspect", str(disk_dir / "file-01.dat"), "--ascii"]) == 0
+    insp_out = capsys.readouterr().out
+    assert "+ memos" in insp_out
+    assert "[L*]" in insp_out
+    assert "[K2]" in insp_out
